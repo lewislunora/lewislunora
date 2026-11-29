@@ -239,6 +239,8 @@ nav::before{
   border-radius:100px;background:rgba(0,212,255,.06);
   backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:.5rem
 }
+.oc-announce{font-size:12px;letter-spacing:.06em;color:rgba(0,212,255,.85);margin-bottom:.9rem;
+  padding:.3rem 1rem;border:1px dashed rgba(0,212,255,.28);border-radius:8px;display:inline-block}
 .hero-badge::before{
   content:'';width:7px;height:7px;border-radius:50%;
   background:#00d4ff;box-shadow:0 0 10px #00d4ff;animation:badge-pulse 2s infinite
@@ -923,9 +925,10 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
 <section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-float" id="heroFloat" aria-hidden="true"></div>
+  <div class="oc-announce" data-oc="announcement">🕐 先把下面的客服玩一玩 · 真的會回你</div>
   <div class="hero-badge" id="heroBadge">🕐 先把下面的客服玩一玩 · 真的會回你</div>
-  <h1><span class="line1">員工下班了，客戶沒下班</span><span class="line2">AI 幫你值這班機</span></h1>
-  <p>我是 <b>Lewis Lunora</b> — 10+ 年 DevOps 架構師 × AI 整合。下面這個客服你打一句話它就會回，這就是我幫一人公司裝的系統：24/7 不漏單、能查價格、能發文。</p>
+  <h1><span class="line1" data-oc="hero_line1">員工下班了，客戶沒下班</span><span class="line2" data-oc="hero_line2">AI 幫你值這班機</span></h1>
+  <p data-oc-html="hero_desc">我是 <b>Lewis Lunora</b> — 10+ 年 DevOps 架構師 × AI 整合。下面這個客服你打一句話它就會回，這就是我幫一人公司裝的系統：24/7 不漏單、能查價格、能發文。</p>
   <a class="ticker" href="/thoughts/" id="ticker">
     <span class="ticker-tag">今日自動更新</span>
     <span class="ticker-track" id="tickerTrack">載入中…</span>
@@ -1352,7 +1355,7 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
       <a href="student/">學生賺分平台</a>
       <a href="community/">社群討論</a>
     </div>
-    <div class="footer-copy">© 2026 翔川 Neo｜曜科技</div>
+    <div class="footer-copy" data-oc="footer_copy">© 2026 翔川 Neo｜曜科技</div>
   </div>
   <div class="footer-counter" id="visitCounter"></div>
 </footer>
@@ -1745,6 +1748,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js?v=20261005').catch(function(){});
 }
 </script>
+<script src="site-config.js" defer></script>
 <script src="analytics-beacon.js" defer></script>
 <script defer src="spirit.js?v=20261129"></script>
 </body>

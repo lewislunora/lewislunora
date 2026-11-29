@@ -221,6 +221,7 @@ h1{font-size:1.6rem;letter-spacing:.02em;margin-bottom:.5rem}
 </div>
 </div>
 
+<script src="site-config.js" defer></script>
 <script src="analytics-beacon.js" defer></script>
 <script defer src="spirit.js?v=20261129"></script>
 <script>
@@ -271,6 +272,14 @@ h1{font-size:1.6rem;letter-spacing:.02em;margin-bottom:.5rem}
   bc.addEventListener('click', function(){ pause(); comic.classList.add('on'); video.classList.remove('on'); bc.classList.add('on'); bv.classList.remove('on'); });
   bv.addEventListener('click', function(){ comic.classList.remove('on'); video.classList.add('on'); bc.classList.remove('on'); bv.classList.add('on'); render(); start(); });
   render();
+
+  document.addEventListener('oc-config', function(e){
+    var cfg = e.detail || {}, caps = cfg.showcase_captions || [];
+    for(var i=0;i<Math.min(caps.length, scenes.length);i++) scenes[i].t = caps[i];
+    document.querySelectorAll('.panel .cap').forEach(function(el,i){ if(caps[i]) el.textContent = caps[i]; });
+    if(cfg.share_text) shareText = cfg.share_text;
+    render();
+  });
 
   var url = /\.github\.io/i.test(location.hostname)
     ? 'https://lewislunora.github.io/lewislunora/showcase.html'

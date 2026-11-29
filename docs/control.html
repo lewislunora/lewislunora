@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>控制台 — 翔川 Neo 雙站同步</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b1c;--card:#0e1530;--border:rgba(255,255,255,.1);--text:#e8ecf4;--muted:rgba(232,236,244,.5);--cyan:#00d4ff;--purple:#7b68ee;--green:#22c55e;--red:#ef4444;--orange:#f59e0b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:4rem}
+.wrap{max-width:940px;margin:0 auto;padding:1.5rem 1rem}
+header{text-align:center;margin-bottom:1.4rem}
+.kicker{font-size:.72rem;letter-spacing:.18em;color:var(--cyan);border:1px solid rgba(0,212,255,.3);border-radius:99px;padding:.25rem .8rem}
+h1{font-size:1.6rem;margin:.6rem 0 .3rem}
+.sub{font-size:.85rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+.card h2{font-size:1.05rem;color:var(--cyan);margin-bottom:.8rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:.5rem 1rem;font-size:.86rem;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#061022;border-color:transparent;font-weight:800}
+section.tab{display:none}
+section.tab.on{display:block}
+label{display:block;font-size:.8rem;color:var(--muted);margin:.7rem 0 .25rem}
+input,textarea,select{width:100%;background:#080d20;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.55rem .7rem;font-size:.88rem;font-family:inherit}
+textarea{min-height:80px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:1rem}
+button.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#061022;border:none;border-radius:9px;padding:.6rem 1.1rem;font-weight:800;font-size:.88rem;cursor:pointer}
+button.ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:.55rem .9rem;font-size:.85rem;cursor:pointer}
+button.mini{padding:.25rem .55rem;font-size:.76rem;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer}
+button.danger{border-color:rgba(239,68,68,.5);color:#ff9a9a}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:.78rem;color:var(--muted);margin-top:.5rem}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.7rem .8rem}
+.stat .k{font-size:.72rem;color:var(--muted)}
+.stat .v{font-size:.9rem;font-weight:700;word-break:break-all;margin-top:.15rem}
+.ok{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+tr:hover{background:rgba(0,212,255,.03)}
+.badge{font-size:.7rem;border-radius:99px;padding:.1rem .5rem;background:rgba(255,255,255,.08)}
+.badge.live{background:rgba(34,197,94,.16);color:#7ee2a0}
+.badge.draft{background:rgba(245,158,11,.16);color:#ffc66d}
+.badge.scheduled{background:rgba(0,212,255,.14);color:#7fe4ff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;align-items:center;justify-content:center;padding:1rem}
+.modal.show{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;width:min(680px,96vw);max-height:88vh;overflow:auto}
+.modal h3{color:var(--cyan);margin-bottom:.6rem}
+code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;padding:.1rem .35rem;font-size:.82rem;color:#9fe8ff}
+pre{background:#050917;border:1px solid var(--border);border-radius:9px;padding:.8rem;font-size:.8rem;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#12203f;border:1px solid var(--border);border-radius:10px;padding:.7rem 1.1rem;font-size:.88rem;z-index:200;display:none;max-width:92vw}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">OPENCODE CONTROL BUS</span>
+  <h1>翔川控制台 · 雙站同步</h1>
+  <div class="sub">瀏覽器改內容 → Render 資料庫 → OpenCode 巡邏 → 推送 Render ＋ GitHub Pages</div>
+</header>
+
+<div id="authBox" class="card">
+  <h2>🔐 管理員登入</h2>
+  <div id="authMsg" class="hint">正在檢查登入狀態…</div>
+  <form id="loginForm" style="display:none">
+    <label>Email</label><input id="email" type="email" autocomplete="username" required>
+    <label>密碼</label><input id="password" type="password" autocomplete="current-password" required>
+    <div class="row"><button class="primary" type="submit">登入</button>
+      <a class="ghost" href="/login.html" style="text-decoration:none">去登入頁</a></div>
+  </form>
+</div>
+
+<div id="console" style="display:none">
+  <div class="card">
+    <h2>📡 部署狀態 <span id="who" style="float:right;font-size:.75rem;color:var(--muted);font-weight:400"></span></h2>
+    <div class="status-grid">
+      <div class="stat"><div class="k">最近部署</div><div class="v" id="stDeploy">—</div></div>
+      <div class="stat"><div class="k">部署時間</div><div class="v" id="stTime">—</div></div>
+      <div class="stat"><div class="k">Render 主站</div><div class="v" id="stRender">—</div></div>
+      <div class="stat"><div class="k">GH Pages 鏡站</div><div class="v" id="stGh">—</div></div>
+    </div>
+    <div class="hint" id="stNote"></div>
+  </div>
+
+  <div class="tabs">
+    <button data-tab="static" class="on">✍️ 共用文案</button>
+    <button data-tab="db">🗂 頁面／文章</button>
+    <button data-tab="social">📣 社群排程</button>
+    <button data-tab="opencode">🤖 OpenCode</button>
+  </div>
+
+  <!-- 共用文案 -->
+  <section id="tab-static" class="tab on">
+    <div class="card">
+      <h2>兩站共用的靜態內容</h2>
+      <div class="hint">存到 Render 資料庫後按「部署」；OpenCode 巡邏會把這份設定寫進 <code>docs/data/site-config.json</code> 並推送，兩站同時生效。</div>
+      <div class="grid">
+        <div><label>首頁公告條</label><input id="f-announcement"></div>
+        <div><label>頁尾版權</label><input id="f-footer_copy"></div>
+        <div><label>標題第一行</label><input id="f-hero_line1"></div>
+        <div><label>標題第二行</label><input id="f-hero_line2"></div>
+      </div>
+      <label>首頁主文案（可用 &lt;b&gt;）</label><textarea id="f-hero_desc"></textarea>
+      <label>角色卡頁說明（可用 &lt;br&gt;）</label><textarea id="f-character_intro"></textarea>
+      <label>短劇六格字幕（每行一格）</label><textarea id="f-captions" style="min-height:130px"></textarea>
+      <label>分享文案</label><textarea id="f-share_text"></textarea>
+      <div class="row">
+        <button class="primary" id="btnSave">💾 只存檔</button>
+        <button class="primary" id="btnDeploy">🚀 存檔並部署到兩站</button>
+        <button class="ghost" id="btnLoadDb">↺ 從 Render 載入</button>
+      </div>
+      <div class="hint" id="staticMsg"></div>
+    </div>
+  </section>
+
+  <!-- DB 頁面／文章 -->
+  <section id="tab-db" class="tab">
+    <div class="card">
+      <h2>頁面（Render 資料庫）</h2>
+      <div class="row"><button class="primary" id="btnNewPage">＋ 新增頁面</button><button class="ghost" id="btnReloadPages">↺ 重新載入</button></div>
+      <table><thead><tr><th>標題</th><th>Slug</th><th>狀態</th><th>操作</th></tr></thead><tbody id="pageList"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>文章／內容（Render 資料庫）</h2>
+      <div class="row"><button class="primary" id="btnNewContent">＋ 新增文章</button><button class="ghost" id="btnReloadContent">↺ 重新載入</button></div>
+      <table><thead><tr><th>標題</th><th>狀態</th><th>平台</th><th>操作</th></tr></thead><tbody id="contentList"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 社群排程 -->
+  <section id="tab-social" class="tab">
+    <div class="card">
+      <h2>新增排程貼文</h2>
+      <div class="hint">由 Render 既有的 scheduler 準時發佈；這裡只負責寫入佇列。</div>
+      <label>標題</label><input id="s-title">
+      <label>內文</label><textarea id="s-body"></textarea>
+      <label>平台（逗號分隔：telegram, facebook, twitter, threads）</label><input id="s-platforms" value="telegram">
+      <div class="grid">
+        <div><label>發佈時間</label><input id="s-at" type="datetime-local"></div>
+        <div><label>語言／分類</label><input id="s-meta" value="zh-TW/general" placeholder="zh-TW/general"></div>
+      </div>
+      <div class="row"><button class="primary" id="btnSchedule">＋ 加入排程</button></div>
+      <div class="hint" id="socialMsg"></div>
+    </div>
+    <div class="card">
+      <h2>待發佈佇列</h2>
+      <table><thead><tr><th>標題</th><th>時間</th><th>狀態</th><th></th></tr></thead><tbody id="scheduleList"></tbody></table>
+    </div>
+  </section>
+
+  <!-- OpenCode -->
+  <section id="tab-opencode" class="tab">
+    <div class="card">
+      <h2>自動化怎麼跑</h2>
+      <pre>① 你在這個控制台改內容 → 按「🚀 存檔並部署到兩站」
+② Render 立刻把 DB 快照寫回 docs/data/db_backup.json
+③ OpenCode 排程巡邏（每 15 分鐘）讀到部署請求
+④ 寫入 site-config.json → git commit → push → 兩站更新</pre>
+      <div class="hint">排程已由 OpenCode automation 建立。你也可以直接在 OpenCode 對話下令：</div>
+      <pre id="cmdBox">執行雙站部署巡邏</pre>
+      <div class="row"><button class="ghost" id="btnCopyCmd">📋 複製指令</button><button class="ghost" id="btnCheckNow">🔄 重新整理狀態</button></div>
+    </div>
+    <div class="card">
+      <h2>本機指令（手動）</h2>
+      <pre>cd /Users/wesley/Downloads/lewislunora
+python3 xiangchuan/scripts/oc_control.py</pre>
+      <div class="hint">若排程沒跑，手動執行上面這行即可。操作說明：<a href="/CONTROL-GUIDE.md" style="color:var(--cyan)">CONTROL-GUIDE.md</a></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div id="modal" class="modal"><div class="box">
+  <h3 id="modalTitle">編輯</h3>
+  <div id="modalFields"></div>
+  <div class="row"><button class="primary" id="modalSave">儲存</button><button class="ghost" id="modalCancel">取消</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var API = /github\.io/i.test(location.hostname) ? 'https://lewislunora.onrender.com' : '';
+var me = null, pendingDeploy = null;
+
+function toast(msg, bad){
+  var t=document.getElementById('toast'); t.textContent=msg;
+  t.style.borderColor = bad ? 'rgba(239,68,68,.6)' : 'rgba(0,212,255,.5)';
+  t.style.display='block';
+  clearTimeout(toast._t); toast._t=setTimeout(function(){t.style.display='none';},3200);
+}
+async function api(path, opts){
+  opts = opts || {};
+  var r = await fetch(API + path, {
+    method: opts.method || 'GET',
+    headers: Object.assign({'Content-Type':'application/json'}, opts.headers || {}),
+    credentials: 'include',
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  if(!r.ok){ var e = await r.json().catch(function(){return{};}); throw new Error(e.detail || e.message || r.statusText); }
+  return r.json();
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+// ── 登入 ──
+(async function(){
+  if(API) document.getElementById('authMsg').textContent = '你正在鏡站，編輯功能會連到 Render 主站（第三方 Cookie 可能被瀏覽器擋住，建議直接用主站網址）。';
+  try{
+    var d = await api('/api/admin/check');
+    if(!d.admin) throw new Error('not admin');
+    me = d.user; boot();
+  }catch(e){
+    document.getElementById('authMsg').textContent = API ? '請到 Render 主站登入：' : '請登入管理員帳號。';
+    document.getElementById('loginForm').style.display='block';
+  }
+})();
+
+document.getElementById('loginForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  try{
+    var d = await api('/api/auth/login', {method:'POST', body:{email:document.getElementById('email').value, password:document.getElementById('password').value}});
+    var url = API + '/api/auth/set-cookie?token=' + encodeURIComponent(d.token) + '&next=' + encodeURIComponent('/control.html');
+    location.href = url;
+  }catch(err){ toast('登入失敗：'+err.message, true); }
+});
+
+function boot(){
+  document.getElementById('authBox').style.display='none';
+  document.getElementById('console').style.display='block';
+  document.getElementById('who').textContent = me ? (me.email || me.name || '') : '';
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');});
+      document.querySelectorAll('section.tab').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById('tab-'+b.dataset.tab).classList.add('on');
+      if(b.dataset.tab==='db'){ loadPages(); loadContent(); }
+      if(b.dataset.tab==='social'){ loadSchedule(); }
+    });
+  });
+  loadStatus(); loadStatic();
+  bindStatic(); bindDb(); bindSocial();
+  document.getElementById('btnCheckNow').addEventListener('click', loadStatus);
+  document.getElementById('btnCopyCmd').addEventListener('click', function(){
+    copy('執行雙站部署巡邏'); toast('指令已複製，貼到 OpenCode 對話');
+  });
+}
+
+function copy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(function(){}); return; }
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+}
+
+// ── 部署狀態 ──
+async function loadStatus(){
+  try{
+    var r = await fetch('/data/control-status.json?t='+Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('尚無部署紀錄');
+    var d = await r.json();
+    document.getElementById('stDeploy').textContent = d.deploy_id || '—';
+    document.getElementById('stTime').textContent = d.applied_at || '—';
+    document.getElementById('stRender').innerHTML = '<a href="https://lewislunora.onrender.com/showcase.html" target="_blank" rel="noopener" style="color:var(--cyan)">開啟 ↗</a>';
+    document.getElementById('stGh').innerHTML = '<a href="https://lewislunora.github.io/lewislunora/showcase.html" target="_blank" rel="noopener" style="color:var(--cyan)">開啟 ↗</a>';
+    document.getElementById('stNote').textContent = (d.state==='done'?'✅ 已部署 · ':'⚠️ ')+(d.note||'')+(d.commit?' · '+d.commit:'');
+    pendingDeploy = d.deploy_id || null;
+  }catch(e){
+    document.getElementById('stNote').textContent = '⚠️ 尚無部署紀錄，按「🚀 存檔並部署到兩站」開始。';
+  }
+}
+
+// ── 共用文案 ──
+var TEXT_FIELDS = ['announcement','footer_copy','hero_line1','hero_line2','hero_desc','character_intro','share_text'];
+function collectStatic(){
+  var cfg = {version:1};
+  TEXT_FIELDS.forEach(function(k){ cfg[k] = document.getElementById('f-'+k).value; });
+  cfg.showcase_captions = document.getElementById('f-captions').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  return cfg;
+}
+async function loadStatic(){
+  try{
+    var d = await api('/api/site-settings/control_static');
+    var cfg = d && Object.keys(d).length ? d : null;
+    if(!cfg){
+      var r = await fetch('/data/site-config.json?t='+Date.now(), {cache:'no-store'});
+      cfg = r.ok ? await r.json() : {};
+    }
+    TEXT_FIELDS.forEach(function(k){ document.getElementById('f-'+k).value = cfg[k] || ''; });
+    document.getElementById('f-captions').value = (cfg.showcase_captions || []).join('\n');
+  }catch(e){ document.getElementById('staticMsg').textContent = '載入失敗：'+e.message; }
+}
+async function saveStatic(){
+  var cfg = collectStatic();
+  if(cfg.showcase_captions.length < 6) throw new Error('短劇字幕至少要 6 行');
+  await api('/api/site-settings', {method:'PUT', body:{key:'control_static', value:JSON.stringify(cfg)}});
+  return cfg;
+}
+function bindStatic(){
+  document.getElementById('btnSave').addEventListener('click', async function(){
+    try{ await saveStatic(); toast('已存到 Render 資料庫（尚未部署）'); }
+    catch(e){ toast(e.message, true); }
+  });
+  document.getElementById('btnLoadDb').addEventListener('click', loadStatic);
+  document.getElementById('btnDeploy').addEventListener('click', async function(){
+    var btn=this; btn.disabled=true; btn.textContent='部署中…';
+    try{
+      await saveStatic();
+      var id = Date.now();
+      await api('/api/site-settings', {method:'PUT', body:{key:'control_deploy', value:JSON.stringify({
+        id:id, note:(me&&me.email)||'管理員', requested_at:new Date().toISOString()
+      })}});
+      var snap = await api('/api/control/snapshot', {method:'POST'});
+      toast('快照已建立，等待 OpenCode 巡邏…');
+      for(var i=0;i<24;i++){
+        await new Promise(function(res){setTimeout(res,2500);});
+        try{
+          var r = await fetch('/data/control-status.json?t='+Date.now(), {cache:'no-store'});
+          if(r.ok){ var d = await r.json(); if(d.deploy_id===id){ toast('✅ 兩站已部署完成'); loadStatus(); break; } }
+        }catch(e){}
+        if(i===23) toast('巡邏尚未完成，稍後按「重新整理狀態」', true);
+      }
+      if(!snap.auto_push) toast('⚠️ Render 未設定 GITHUB_TOKEN，快照不會自動進 repo', true);
+    }catch(e){ toast(e.message, true); }
+    btn.disabled=false; btn.textContent='🚀 存檔並部署到兩站';
+  });
+}
+
+// ── DB 頁面／文章 ──
+var editing = null;
+function openModal(title, fields, onSave){
+  editing = onSave;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalFields').innerHTML = fields.map(function(f){
+    var v = esc(f.value || '');
+    if(f.type==='textarea') return '<label>'+esc(f.label)+'</label><textarea data-k="'+f.key+'">'+v+'</textarea>';
+    if(f.type==='select') return '<label>'+esc(f.label)+'</label><select data-k="'+f.key+'">'+
+      (f.options||[]).map(function(o){return '<option value="'+esc(o)+'"'+(o===f.value?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';
+    return '<label>'+esc(f.label)+'</label><input data-k="'+f.key+'" value="'+v+'">';
+  }).join('');
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('show'); editing=null; }
+function modalData(){ var o={}; document.querySelectorAll('#modalFields [data-k]').forEach(function(el){o[el.dataset.k]=el.value;}); return o; }
+document.getElementById('modalCancel').addEventListener('click', closeModal);
+document.getElementById('modalSave').addEventListener('click', async function(){
+  if(!editing) return;
+  try{ await editing(modalData()); closeModal(); }
+  catch(e){ toast(e.message, true); }
+});
+
+function bindDb(){
+  document.getElementById('btnReloadPages').addEventListener('click', loadPages);
+  document.getElementById('btnReloadContent').addEventListener('click', loadContent);
+  document.getElementById('btnNewPage').addEventListener('click', function(){
+    openModal('新增頁面', [
+      {key:'slug',label:'Slug',value:''},{key:'title',label:'標題',value:''},
+      {key:'description',label:'描述',value:''},{key:'body',label:'內文（HTML / Markdown）',type:'textarea',value:''},
+      {key:'status',label:'狀態',type:'select',value:'draft',options:['draft','published','archived']}
+    ], async function(d){
+      await api('/api/pages',{method:'POST',body:d}); toast('頁面已建立'); loadPages();
+    });
+  });
+  document.getElementById('btnNewContent').addEventListener('click', function(){
+    openModal('新增文章', [
+      {key:'title',label:'標題',value:''},{key:'body',label:'內文',type:'textarea',value:''},
+      {key:'platforms',label:'平台（逗號分隔）',value:'telegram'},
+      {key:'scheduled_at',label:'排程時間（YYYY-MM-DD HH:MM，留空即草稿）',value:''},
+      {key:'language',label:'語言',value:'zh-TW'},{key:'category',label:'分類',value:'general'},
+      {key:'status',label:'狀態',type:'select',value:'draft',options:['draft','scheduled','published']}
+    ], async function(d){
+      d.platforms = d.platforms.split(',').map(function(s){return s.trim();}).filter(Boolean);
+      await api('/api/content',{method:'POST',body:d}); toast('文章已建立'); loadContent();
+    });
+  });
+}
+async function loadPages(){
+  try{
+    var d = await api('/api/pages?per_page=200');
+    document.getElementById('pageList').innerHTML = d.items.length ? d.items.map(function(p){
+      return '<tr><td>'+esc(p.title)+'</td><td><code>'+esc(p.slug)+'</code></td><td><span class="badge '+esc(p.status)+'">'+esc(p.status)+'</span></td><td>'+
+        '<button class="mini" data-act="edit" data-id="'+p.id+'">編輯</button> '+
+        (p.status==='published'?'<button class="mini" data-act="unpublish" data-id="'+p.id+'">下架</button>':'<button class="mini" data-act="publish" data-id="'+p.id+'">發佈</button>')+
+        ' <button class="mini danger" data-act="del" data-id="'+p.id+'">刪除</button></td></tr>';
+    }).join('') : '<tr><td colspan="4">尚無頁面</td></tr>';
+    document.querySelectorAll('#pageList button').forEach(function(b){ b.onclick = function(){ pageAction(b.dataset.act, b.dataset.id); }; });
+  }catch(e){ toast('頁面載入失敗：'+e.message, true); }
+}
+async function pageAction(act, id){
+  try{
+    if(act==='del'){ if(!confirm('確定刪除？')) return; await api('/api/pages/'+id,{method:'DELETE'}); }
+    else if(act==='publish'||act==='unpublish'){ await api('/api/pages/'+id+'/'+act,{method:'POST'}); }
+    else{
+      var p = await api('/api/pages/'+id);
+      openModal('編輯頁面', [
+        {key:'slug',label:'Slug',value:p.slug},{key:'title',label:'標題',value:p.title},
+        {key:'description',label:'描述',value:p.description},{key:'body',label:'內文',type:'textarea',value:p.body},
+        {key:'status',label:'狀態',type:'select',value:p.status,options:['draft','published','archived']}
+      ], async function(d){ await api('/api/pages/'+id,{method:'PUT',body:d}); toast('已儲存'); loadPages(); });
+      return;
+    }
+    toast('完成'); loadPages();
+  }catch(e){ toast(e.message, true); }
+}
+async function loadContent(){
+  try{
+    var d = await api('/api/content?per_page=200');
+    document.getElementById('contentList').innerHTML = d.items.length ? d.items.map(function(c){
+      var pf = Array.isArray(c.platforms)?c.platforms.join(','):'';
+      try{ if(typeof c.platforms==='string') pf=JSON.parse(c.platforms).join(','); }catch(e){}
+      return '<tr><td>'+esc(c.title)+'</td><td><span class="badge '+esc(c.status)+'">'+esc(c.status)+'</span></td><td>'+esc(pf)+'</td><td>'+
+        '<button class="mini" data-act="edit" data-id="'+c.id+'">編輯</button> '+
+        (c.status==='published'?'':'<button class="mini" data-act="publish" data-id="'+c.id+'">發佈</button>')+
+        ' <button class="mini danger" data-act="del" data-id="'+c.id+'">刪除</button></td></tr>';
+    }).join('') : '<tr><td colspan="4">尚無文章</td></tr>';
+    document.querySelectorAll('#contentList button').forEach(function(b){ b.onclick=function(){ contentAction(b.dataset.act,b.dataset.id); }; });
+  }catch(e){ toast('文章載入失敗：'+e.message, true); }
+}
+async function contentAction(act, id){
+  try{
+    if(act==='del'){ if(!confirm('確定刪除？')) return; await api('/api/content/'+id,{method:'DELETE'}); }
+    else if(act==='publish'){ await api('/api/content/'+id+'/publish',{method:'POST'}); }
+    else{
+      var c = await api('/api/content/'+id);
+      openModal('編輯文章', [
+        {key:'title',label:'標題',value:c.title},{key:'body',label:'內文',type:'textarea',value:c.body},
+        {key:'platforms',label:'平台（逗號分隔）',value:Array.isArray(c.platforms)?c.platforms.join(','):''},
+        {key:'scheduled_at',label:'排程時間',value:c.scheduled_at||''},
+        {key:'status',label:'狀態',type:'select',value:c.status,options:['draft','scheduled','published']}
+      ], async function(d){ d.platforms=d.platforms.split(',').map(function(s){return s.trim();}).filter(Boolean); await api('/api/content/'+id,{method:'PUT',body:d}); toast('已儲存'); loadContent(); });
+      return;
+    }
+    toast('完成'); loadContent();
+  }catch(e){ toast(e.message, true); }
+}
+
+// ── 社群排程 ──
+function bindSocial(){
+  document.getElementById('btnSchedule').addEventListener('click', async function(){
+    var at = document.getElementById('s-at').value;
+    var meta = document.getElementById('s-meta').value.split('/');
+    try{
+      await api('/api/content',{method:'POST',body:{
+        title:document.getElementById('s-title').value,
+        body:document.getElementById('s-body').value,
+        platforms:document.getElementById('s-platforms').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+        scheduled_at: at ? at.replace('T',' ') : '',
+        status: at ? 'scheduled' : 'draft',
+        language: meta[0]||'zh-TW', category: meta[1]||'general'
+      }});
+      document.getElementById('socialMsg').textContent='✅ 已加入排程'; loadSchedule();
+    }catch(e){ document.getElementById('socialMsg').textContent='失敗：'+e.message; }
+  });
+}
+async function loadSchedule(){
+  try{
+    var d = await api('/api/content?per_page=200');
+    var items = d.items.filter(function(c){ return c.status==='scheduled' || c.status==='draft'; });
+    document.getElementById('scheduleList').innerHTML = items.length ? items.map(function(c){
+      return '<tr><td>'+esc(c.title)+'</td><td>'+esc(c.scheduled_at||'—')+'</td><td><span class="badge '+esc(c.status)+'">'+esc(c.status)+'</span></td><td><button class="mini danger" data-id="'+c.id+'">取消</button></td></tr>';
+    }).join('') : '<tr><td colspan="4">目前沒有待發佈項目</td></tr>';
+    document.querySelectorAll('#scheduleList button').forEach(function(b){ b.onclick=async function(){
+      if(!confirm('取消這筆排程？')) return;
+      try{ await api('/api/content/'+b.dataset.id,{method:'DELETE'}); loadSchedule(); toast('已取消'); }
+      catch(e){ toast(e.message,true); }
+    };});
+  }catch(e){ toast(e.message, true); }
+}
+})();
+</script>
+</body>
+</html>

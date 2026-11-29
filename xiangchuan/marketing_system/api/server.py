@@ -3452,6 +3452,41 @@ def put_site_settings(request: Request, body: SiteSettingsBody):
     return {"status": "ok", "key": key}
 
 
+# ─── OpenCode 控制台橋樑 ────────────────────────────────────────
+# 控制台寫 site_settings → 立即快照進 repo → 本機 OpenCode 巡邏讀取並推送兩站
+
+@app.post("/api/control/snapshot")
+def control_snapshot(request: Request):
+    """立即把 DB 快照寫回 repo（不必等 scheduler 的 30 分鐘）。"""
+    _require_admin(request)
+    from ..database import _dump_to_json
+    try:
+        _dump_to_json()
+    except Exception as e:
+        logger.warning(f"control snapshot failed: {e}")
+        raise HTTPException(500, f"快照失敗: {e}")
+    return {
+        "status": "ok",
+        "at": datetime.now().isoformat(timespec="seconds"),
+        "auto_push": bool(os.environ.get("GITHUB_TOKEN")),
+    }
+
+
+@app.get("/api/control/state")
+def control_state(request: Request):
+    """讓控制台顯示目前待部署的請求與上次更新時間。"""
+    _require_admin(request)
+    out = {}
+    for key in ("control_static", "control_deploy"):
+        row = fetch_one("SELECT value, updated_at FROM site_settings WHERE key=?", (key,))
+        try:
+            out[key] = json.loads(row["value"]) if row and row["value"] else {}
+        except Exception:
+            out[key] = {}
+        out[key + "_at"] = row["updated_at"] if row else None
+    return out
+
+
 @app.get("/api/site-settings/{key}/history")
 def site_settings_history(request: Request, key: str, limit: int = 20):
     _require_admin(request)
