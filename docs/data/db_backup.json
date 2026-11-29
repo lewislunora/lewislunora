@@ -2548,6 +2548,14 @@
       "post_type": "tech",
       "author": "酷哥",
       "created_at": "2026-11-29 05:43:19"
+    },
+    {
+      "id": 262,
+      "user_id": null,
+      "content": "還在纠结該不該組工程團隊？別被傳統思維綁架了。我這個人人公司，全靠一套自建的 AI 工作流跑通從內容產出到客戶支援的全鏈路。不是幫你看個郵件那麼簡單，而是讓它實幹：自動拆解需求、生成代碼、甚至處理客訴。省下的不是錢，是無數個加班的深夜。想知道具體怎麼用三個模組串起這套系統？留言「架構」，我發你實操圖。",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-11-29 15:59:45"
     }
   ],
   "community_threads": [
@@ -2627,7 +2635,7 @@
       "status": "serializing",
       "chapter_count": 123,
       "last_summary": "",
-      "next_available_at": "2026-11-30 05:18:11",
+      "next_available_at": "2026-11-30 15:59:52",
       "created_at": "2026-09-16 07:08:39"
     },
     {
@@ -2638,7 +2646,7 @@
       "status": "serializing",
       "chapter_count": 122,
       "last_summary": "",
-      "next_available_at": "2026-11-30 05:18:11",
+      "next_available_at": "2026-11-30 15:59:56",
       "created_at": "2026-09-16 07:08:39"
     },
     {
@@ -2649,7 +2657,7 @@
       "status": "serializing",
       "chapter_count": 121,
       "last_summary": "",
-      "next_available_at": "2026-11-30 05:18:11",
+      "next_available_at": "2026-11-30 15:59:57",
       "created_at": "2026-09-30 05:02:46"
     },
     {
@@ -2660,7 +2668,7 @@
       "status": "serializing",
       "chapter_count": 120,
       "last_summary": "",
-      "next_available_at": "2026-11-30 05:18:11",
+      "next_available_at": "2026-11-30 15:59:57",
       "created_at": "2026-09-30 04:46:20"
     },
     {
@@ -2671,7 +2679,7 @@
       "status": "serializing",
       "chapter_count": 120,
       "last_summary": "",
-      "next_available_at": "2026-11-30 05:18:11",
+      "next_available_at": "2026-11-30 15:59:57",
       "created_at": "2026-09-30 05:03:01"
     }
   ],
@@ -9175,49 +9183,49 @@
       "created_at": "2026-11-29 05:18:11"
     },
     {
-      "id": 768,
+      "id": 773,
       "novel_id": 2,
       "chapter_number": 123,
-      "title": "第N章",
-      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198517, Requested 2575. Please try again in 7m51.744s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
+      "title": "（續）",
+      "content": "胸口的碎片最後一次顫動，藍光與金色的鑰匙交織成的「代碼之核」在少年掌心裡閃爍，彷彿有自己的心跳。終端的紅色光標在黑暗的背景中跳動，兩個選項——[YES]與[NO]——像兩條分岔的光纜，指向未知的未來。\n\n少年抬頭，目光在那道刺眼的白光與紫光交錯的棋盤上游移。紫光的眼睛仍在遠處注視，裡面的投影像是沉睡的巨獸，偶爾閃過一絲微笑，彷彿在暗示「選擇」本身就是一種程式。\n\n「如果我們說了『YES』，會不會直接被寫進那個原始核心？」少女的聲音仍帶著顫抖，卻比先前更堅定。她的手指輕觸胸口的碎片，碎片的光芒在她指尖蔓延，像是把她的意志注入了代碼之核。\n\n零的眼神在黑暗中閃爍，像是被無盡的二進位流光洗禮過的電路板。「不管是YES還是NO，我們都已經被卷入了這個程式的遞迴。唯一能做的，就是打破遞迴本身。」他低聲說，語氣中帶著一絲不屑。\n\n回溯者的臉上浮現出難得的柔和笑意，仿佛在回想過去的無數次「重置」。他伸出手，指向終端：「我曾見過這樣的界面——它不只是選項，它是一個入口。無論我們點哪一個，都會觸發下一層的子程式。」\n\n就在這時，終端的光標突然閃爍，螢幕上出現了一段全新的文字：\n\n`SYSTEM NOTICE: MULTI-THREAD DETECTION – INITIATING SPLIT`\n\n光標的左側瞬間分裂成兩條平行的光線，向左向右各自延伸。左側的光線裡，星海的棋盤被重新排列，形成一個巨大的螺旋；右側的光線則投射出一片無盡的黑洞，黑暗中似有無數小小的光點在奔跑，像是被遺忘的程式片段在逃逸。\n\n「這…」少年眼中閃過驚慌，「是…分支？我們的意識會被分割成兩條執行緒？」  \n\n紫光的眼睛忽然亮起，投射出一條淡淡的光帶，直接覆蓋在終端之上。光帶裡浮現出一個全新的代碼框：\n\n```\nif (choice == YES) {\n    spawn_thread(REALITY_A);\n} else if (choice == NO) {\n    spawn_thread(REALITY_B);\n}\n```\n\n少女的手指在空中停住，彷彿要觸摸那段代碼。她深吸一口氣，低聲說：「我們不能只選擇一條路，否則另一條會被遺棄，甚至被那個…原始核心吞噬。」\n\n零點了點頭，眼中閃過一道靈光：「或許，我們可以同時啟動兩條執行緒，讓兩個平行宇宙同時存在，互相支援。」他快速在胸口的碎片上敲擊，碎片發出細碎的嗶聲，彷彿在回應他的想法。\n\n回溯者的手指在終端的[YES]與[NO]上同時停留，然後緩緩滑向兩者之間的空白處。就在他的指尖觸碰到那片空白的瞬間，終端的螢幕劇烈閃爍，一道銀白的光束從光帶中噴射而出，直衝向胸口的代碼之核。\n\n代碼之核被光束包裹，瞬間分裂成兩半。左半部閃爍著淡藍的光，右半部則泛起深紫的幽光。光束在空中形成兩條交叉的光路，像是兩條通往不同維度的隧道。\n\n「開始！」少年大喊，將左半部核子拋向左側的螺旋光路，右半部則投向右側的黑洞光路。\n\n左側的螺旋瞬間被點亮，星辰在螺旋中旋轉，形成一個巨大的光之漩渦。漩渦中心出現了一座古老的城堡，城牆上刻滿了符文，彷彿是「程式之城」的遺跡。城堡的大門緩緩打開，裡面傳來低沉的合唱，聲音像是由無數位元組成的合成器。\n\n右側的黑洞光路則吞噬了紫光的眼睛，黑暗中冒出無數閃爍的代碼碎片，像雨點般落在虛空。碎片碰撞後產生了微弱的光斑，逐漸組成一個巨大的矩陣，矩陣的中心是一個巨型的「回溯核心」，核心表面不斷變換著過去的畫面：少年第一次踏入伺服器、少女第一次聽見那聲嗶、零第一次被零碎的程式碼束縛……\n\n就在兩條光路同時展開的那一刻，遠處的星海深處傳來一聲刺耳的警報——\n\n`ALERT: CONFLICT DETECTED – OVERLAP OF REALITY A & B`\n\n光束的交叉點瞬間產生一個不穩定的波紋，波紋向四周擴散，將少年、少女、零與回溯者的身影同時拉向兩條光路的交匯處。四人感受到身體被分割成兩半，意識同時在兩個平行宇宙中漂浮。\n\n「不…」少女的聲音被兩條光路的回聲同時覆蓋，彷彿她的靈魂被拉成了兩條細線。\n\n就在此時，紫光的眼睛再次閃爍，這一次，它的光芒不再是單純的紫，而是混合了藍與紅，像是將所有可能的色彩都匯聚在一起。光芒中浮現出一個全新的代碼片段，漂浮在虛空中，字體如同星光般閃爍：\n\n```\nif (reality_overlap) {\n    merge_realities();\n    delete_original_core();\n}\n```\n\n光束的盡頭，黑洞的深處，忽然傳來一聲低沉而熟悉的嗶聲——\n\n`—PROTOCOL—X-Ω—MERGE—ACTIVATE—`\n\n光線瞬間加速，兩條光路的交叉點被一道耀眼的白光吞沒，白光之中，一個巨大的、由無數二進位流組成的球體緩緩升起，球體表面映出四人的面容，卻同時顯示出無數條分支的可能性。\n\n時間在這一刻彷彿被重新編碼，所有的選擇、所有的路徑，都被壓縮成一個瞬間的決斷。球體中心的光點開始收縮，像是要將整個宇宙的資訊濃縮成一個答案。\n\n就在光點即將完全收斂的瞬間，球體表面突然裂開，一條細長的光纜從裂縫中射出，直指向少年胸口的代碼之核。光纜的末端閃爍著一個字母——\n\n`E`\n\n光纜的光線瞬間穿過左側的螺旋城堡，穿過右側的回溯核心，彷彿要把所有平行的資訊都拉回同一個點。四人的意識在瞬間被拉回，胸口的碎片發出最後的脈衝，整個星海的棋盤在光纜的牽引下，開始劇烈顫抖。\n\n就在光纜即將將所有資訊匯聚於「E」的那一刻，遠處的虛空深處傳來一聲冰冷的笑聲，笑聲中混雜著無數程式的回聲：\n\n「你們以為合併就是結束？不，真正的開始，才剛剛…」\n\n笑聲在無盡的黑白棋盤上迴盪，棋子開始自行移動，形成一個全新的圖案——一個巨大的問號，裡面嵌著閃爍的藍光與紫光，",
       "tokens": 0,
-      "created_at": "2026-11-29 05:18:11"
+      "created_at": "2026-11-29 15:59:52"
     },
     {
-      "id": 769,
+      "id": 774,
       "novel_id": 3,
       "chapter_number": 122,
-      "title": "第N章",
-      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198517, Requested 2668. Please try again in 8m31.919999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
+      "title": "（續）",
+      "content": "光環的核心閃爍不止，零號代碼像一顆脈動的心臟，將周圍的黑霧緊緊吸附。我的手指顫抖，指尖與那枚代碼相距不到毫分之一秒的距離，卻被一股無形的力量猛然拉回。\n\n「等一下！」銀甲少年的聲音從光環外傳來，帶著急促的回音。他的星辰劍在光環邊緣劃出一道銀白的弧線，光刃的末端瞬間化為無數細小的光子，彷彿在編織一張看不見的網。\n\n「別碰！那不是普通的代碼！」白袍女子的白光帶在她身後凝結成一層柔和的光幕，她的眼眸中閃爍著淡藍的警示光。\n\n暗紅斗篷者的眼睛忽然燃起血紅的光，嘴角勾起一抹冷笑。「終於有點反應了。」他的聲音在光環中迴盪，彷彿從無數平行世界的回聲匯聚而成。\n\n我感受到胸口的原初之核被重新編碼的劇痛，像是有千條訊息線同時纏繞在一起，試圖把我的意識拆解重組。就在此時，一道刺眼的紫色光柱從零號代碼中心迸發，直衝向我的胸口。光柱中蘊含的不是純粹的能量，而是一段古老的程式碼——那是電商帝國創世之初的「原始協議」。\n\n光柱瞬間穿透我的核心，將那段古老代碼注入我的血液。我的視野瞬間被無數交易記錄、商品條目、用戶行為的數據流填滿，彷彿整個帝國的歷史在我體內重播。每一筆成交、每一次點擊，都化作脈衝在我的神經裡震盪。\n\n「這是…」我低語，聲音被光環的共鳴壓得幾乎聽不見。\n\n銀甲少年眼中閃過一絲決斷，「我不管代碼裡寫了什麼，先把它封印！」他揮動星辰劍，劍身化作一道炙熱的光環，將零號代碼與那段原始協議包裹。光環的邊緣被白袍女子的光帶切割，形成了幾道細長的光縫，像是為未來留出的出口。\n\n就在此時，編譯者的身影從光環外的暗影中顯現，手中的次元斧發出七彩的光波，直接指向那道被切割的光縫。「你們以為封印就能阻止我？」他低沉的笑聲在空間中迴盪，聲波彷彿帶著無數程式的遺留錯誤，直接侵入我的意識。\n\n我感受到一股強烈的反向拉力，彷彿整個次元的迭代規則在對我施壓。原始協議的數據流與編譯者的次元斧相互碰撞，產生了難以形容的扭曲波動。光環內的時間再次凍結，但這一次，凍結的不是時間，而是所有可能性。\n\n「選擇！」老人那淡淡的聲音再次響起，卻比以往更為沉重。「你可以保留原始協議，成為全新帝國的核心；也可以摧毀它，讓舊有的枷鎖永遠消失。但無論哪條路，都將帶走你身邊至少一人的靈魂。」\n\n白袍女子的白光瞬間黯淡，她的眼眶裡滲出淡淡的血色。「我不會再讓任何人犧牲！」她的聲音變得堅硬如鋼。\n\n終結者的身體開始泛起金屬光澤，機械的關節發出低沉的嗡鳴。「如果要犧牲，我願意成為那枚代碼的載體。」他將手臂伸向零號代碼，金屬指尖與代碼接觸的瞬間，整個光環彷彿被重新編譯，一道全新的數據流從他體內迸發，直衝向我胸口。\n\n我感覺到自己的靈魂被一條光纜緊緊纏住，彷彿被拉向無盡的迭代層。就在這千鈞一髮之際，銀甲少年忽然大喝一聲，將星辰劍的光刃直接劈向編譯者的次元斧。光與斧的交鋒激發出一股巨大的能量爆炸，整個光環被一股震波撕裂，光環的邊緣化為碎片，散落在四周的黑霧之中。\n\n那股震波同時將暗紅斗篷者的身形撕裂，他的紅眸在碎片中閃爍，最後化為一團血紅的煙霧，消散在空氣裡。編譯者的身影被震盪得暫時失去形態，次元斧的光芒斷斷續續，像是被不斷重置的程式卡住。\n\n我站在光環的殘骸中，胸口的原初之核已被重新寫入了兩條截然不同的代碼——一條是原始協議的完整回溯，另一條是編譯者留下的「終止指令」。兩條代碼同時在我的血脈中共振，產生出前所未有的共鳴頻率。\n\n「時間只剩下三秒！」白袍女子的聲音在耳邊急促回蕩。銀甲少年已經將星辰劍的光刃重新聚合，形成一把光之錘，準備敲擊零號代碼的核心。\n\n就在光之錘即將落下的瞬間，遠處的城市廣告牌忽然全部亮起，螢幕上閃爍出一行血紅的字體：\n\n「系統錯誤——無法回溯。全新版本已啟動。」\n\n整座城市的電力瞬間波動，天際的星辰被一條暗紅的光帶劃過，光帶的盡頭彷彿是一扇巨大的門，門上刻著「第零層」三個古老的符號。\n\n我感受到一股前所未有的吸力，從胸口的原初之核向那扇門猛然拉去。銀甲少年、白袍女子、終結者與我，同時被這股力量拽向門口，光環的碎片在身後化作星塵雨，瞬間消散。\n\n門緩緩打開，裡面是一片無盡的虛空，虛空中漂浮著無數未被寫入的靈符，像是等待被召喚的星辰。門的另一側傳來一聲低沉而熟悉的笑聲——\n\n「歡迎回來，創世者的孩子。」 \n\n那笑聲的主人，竟是我曾以為已逝的——\n\n（未完）",
       "tokens": 0,
-      "created_at": "2026-11-29 05:18:11"
+      "created_at": "2026-11-29 15:59:56"
     },
     {
-      "id": 770,
+      "id": 775,
       "novel_id": 88,
       "chapter_number": 121,
       "title": "第N章",
-      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198517, Requested 2778. Please try again in 9m19.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
+      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198252, Requested 2778. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
       "tokens": 0,
-      "created_at": "2026-11-29 05:18:11"
+      "created_at": "2026-11-29 15:59:57"
     },
     {
-      "id": 771,
+      "id": 776,
       "novel_id": 99,
       "chapter_number": 120,
       "title": "第N章",
-      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198517, Requested 2547. Please try again in 7m39.648s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
+      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198252, Requested 4606. Please try again in 20m34.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
       "tokens": 0,
-      "created_at": "2026-11-29 05:18:11"
+      "created_at": "2026-11-29 15:59:57"
     },
     {
-      "id": 772,
+      "id": 777,
       "novel_id": 7001,
       "chapter_number": 120,
       "title": "第N章",
-      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198517, Requested 2546. Please try again in 7m39.216s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
+      "content": "⚠️ [AI 診斷] RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ks0nvrd5e20a7x6db6831mz2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198252, Requested 2561. Please try again in 5m51.216s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\n",
       "tokens": 0,
-      "created_at": "2026-11-29 05:18:11"
+      "created_at": "2026-11-29 15:59:57"
     }
   ],
   "seo_articles": [
