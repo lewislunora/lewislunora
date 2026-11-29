@@ -29,7 +29,7 @@ from ..platforms.twitter_connector import TwitterConnector
 from ..platforms.instagram_connector import InstagramConnector
 from ..platforms.browser_automation import ThreadsConnector, DcardConnector, XiaohongshuConnector
 from ..config import (
-    PLATFORMS, DATA_DIR, DOCS_DIR,
+    PLATFORMS, DATA_DIR, DOCS_DIR, DATABASE_BACKUP_PATH,
     TELEGRAM_BOT_TOKEN, LINE_NOTIFY_TOKEN,
     LINE_CHANNEL_ACCESS_TOKEN, FACEBOOK_PAGE_TOKEN, INSTAGRAM_ACCESS_TOKEN,
 )
@@ -3457,11 +3457,34 @@ def put_site_settings(request: Request, body: SiteSettingsBody):
 
 @app.post("/api/control/snapshot")
 def control_snapshot(request: Request):
-    """立即把 DB 快照寫回 repo（不必等 scheduler 的 30 分鐘）。"""
+    """把控制用的 site_settings 合併進 repo 上的 DB 快照並立即推送。
+
+    不走 _dump_to_json()，避免「backup 內容比現 DB 多」的保護機制
+    在 DB 剛還原時跳過整份快照，讓部署請求消失了。
+    """
     _require_admin(request)
-    from ..database import _dump_to_json
+    from ..database import _try_git_push
+
     try:
-        _dump_to_json()
+        if DATABASE_BACKUP_PATH.exists():
+            data = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
+        else:
+            data = {}
+        if not isinstance(data, dict):
+            data = {}
+        rows = data.setdefault("site_settings", [])
+        for key in ("control_static", "control_deploy"):
+            row = fetch_one("SELECT key, value, updated_at FROM site_settings WHERE key=?", (key,))
+            if not row:
+                continue
+            entry = {"key": key, "value": row["value"], "updated_at": str(row["updated_at"])}
+            rows[:] = [r for r in rows if r.get("key") != key]
+            rows.append(entry)
+        DATABASE_BACKUP_PATH.parent.mkdir(parents=True, exist_ok=True)
+        DATABASE_BACKUP_PATH.write_text(
+            json.dumps(data, ensure_ascii=False, default=str, indent=2), encoding="utf-8"
+        )
+        _try_git_push()
     except Exception as e:
         logger.warning(f"control snapshot failed: {e}")
         raise HTTPException(500, f"快照失敗: {e}")

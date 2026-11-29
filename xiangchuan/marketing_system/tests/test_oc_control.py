@@ -160,3 +160,13 @@ class TestControlEndpoints:
         resp = admin_client.post("/api/control/snapshot")
         assert resp.status_code == 200
         assert resp.json()["status"] == "ok"
+
+    def test_snapshot_merges_control_keys_into_backup(self, admin_client):
+        import marketing_system.config as cfg
+
+        admin_client.put("/api/site-settings", json={"key": "control_static", "value": '{"hero_line1":"A"}'})
+        admin_client.put("/api/site-settings", json={"key": "control_deploy", "value": '{"id": 5}'})
+        assert admin_client.post("/api/control/snapshot").status_code == 200
+        data = json.loads(cfg.DATABASE_BACKUP_PATH.read_text("utf-8"))
+        keys = {r.get("key") for r in data.get("site_settings", [])}
+        assert {"control_static", "control_deploy"} <= keys
