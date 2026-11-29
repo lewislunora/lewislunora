@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎲 今日角色卡｜翔川 Neo</title>
+<meta name="description" content="輸入名字，30 秒抽一張專屬角色卡。可複製分享找朋友一起玩。">
+<link rel="canonical" href="https://lewislunora.onrender.com/play.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;
+  background:radial-gradient(900px 600px at 15% -10%,#1b2a5e 0%,transparent 60%),
+             radial-gradient(800px 500px at 100% 0%,#3a1d55 0%,transparent 55%),#0a0e27;
+  color:#e8ecf4;min-height:100vh;padding:2rem 1rem 4rem}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:1.7rem;margin-bottom:.3rem}
+.sub{color:rgba(232,236,244,.55);font-size:.92rem;line-height:1.7;margin-bottom:1.4rem}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(0,212,255,.18);border-radius:18px;padding:1.3rem;
+  box-shadow:0 14px 45px rgba(0,0,0,.32)}
+label{display:block;font-size:.82rem;color:rgba(232,236,244,.6);margin-bottom:.35rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;background:rgba(255,255,255,.07);border:1px solid rgba(0,212,255,.32);
+  color:#fff;border-radius:11px;padding:.72rem .9rem;font-size:1rem}
+input::placeholder{color:rgba(255,255,255,.28)}
+button{background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#061022;border:none;
+  border-radius:11px;padding:.72rem 1.15rem;font-weight:800;font-size:.92rem;cursor:pointer}
+button.ghost{background:rgba(255,255,255,.07);color:#e8ecf4;border:1px solid rgba(255,255,255,.18)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.card{display:none;margin-top:1.3rem;border-radius:18px;padding:1.5rem;
+  background:linear-gradient(155deg,rgba(0,212,255,.14),rgba(123,104,238,.16));
+  border:1px solid rgba(123,104,238,.32);animation:pop .25s ease-out}
+.card.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.ico{font-size:2.6rem;line-height:1}
+.title{font-size:1.25rem;font-weight:800;color:#fff}
+.who{font-size:.78rem;color:rgba(232,236,244,.5);margin-top:.2rem}
+.item{display:flex;gap:.6rem;padding:.55rem 0;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem;line-height:1.6}
+.item b{color:#00d4ff;flex:0 0 4.6rem;font-weight:700}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:.5rem;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00d4ff,#ff7b9c);border-radius:99px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:1.2rem}
+.note{font-size:.78rem;color:rgba(232,236,244,.42);margin-top:1rem;line-height:1.7}
+.foot{text-align:center;margin-top:2rem;font-size:.8rem;color:rgba(232,236,244,.45)}
+.foot a{color:#00d4ff;text-decoration:none;margin:0 .5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎲 今日角色卡</h1>
+  <div class="sub">輸入一個名字，馬上知道你今天是什麼角色。<br>每天不同、名字不同也不同——複製給朋友，看誰抽到最扯的。</div>
+
+  <div class="panel">
+    <label for="nick">想抽誰的名字？</label>
+    <div class="row">
+      <input id="nick" maxlength="24" placeholder="例如：站長、小明、老闆" autocomplete="off">
+      <button id="go">抽一張</button>
+      <button id="again" class="ghost" style="display:none">換一張</button>
+    </div>
+
+    <div class="card" id="card" aria-live="polite">
+      <div class="head">
+        <div class="ico" id="ico">🎭</div>
+        <div>
+          <div class="title" id="title"></div>
+          <div class="who" id="who"></div>
+        </div>
+      </div>
+      <div class="item"><b>特質</b><span id="trait"></span></div>
+      <div class="item"><b>超能力</b><span id="power"></span></div>
+      <div class="item"><b>今日適合</b><span id="doing"></span></div>
+      <div class="item"><b>幸運指數</b><span id="luck"></span></div>
+      <div class="bar"><i id="luckbar"></i></div>
+      <div class="actions">
+        <button id="copy">📋 複製結果</button>
+        <button id="share" class="ghost">↗️ 分享給朋友</button>
+      </div>
+    </div>
+
+    <div class="note">完全在瀏覽器裡算，不用登入、不傳資料、不花 AI 額度。</div>
+  </div>
+
+  <div class="foot">
+    <a href="/">回首頁</a>·<a href="/affiliate.html">工具推薦</a>
+    <br>© 2026 翔川 Neo｜曜科技
+  </div>
+</div>
+
+<script src="analytics-beacon.js" defer></script>
+<script defer src="spirit.js?v=20261129"></script>
+<script>
+(function () {
+  'use strict';
+  var TITLES = [
+    ['🧙', '被低估的直覺派軍師'], ['🦊', '笑裡藏刀的公關狐'], ['🐙', '八線並行的事實上達人'],
+    ['🦾', '手動就能解決問題的工程師'], ['🐼', '情緒穩定的佛系隊友'], ['🦁', '會議室裡的溫和霸主'],
+    ['🐝', '到處串場的情報蜜蜂'], ['🦉', '半夜突然想通的最大值主義者'], ['🐧', '外表冷靜內心碎碎念'],
+    ['🦄', '提案永遠多一個的夢想家'], ['🐢', '慢半拍但從不踩雷'], ['🔥', '熱情到別人先累的火花']
+  ];
+  var TRAITS = [
+    '看似隨和，其實標準很高', '嘴上說隨便，心裡有排行榜', '熱心但記憶力只記重要的事',
+    '冷靜得像已讀不回，其實在想很深的問題', '很會安慰人，但不擅長被安慰',
+    '喜歡把複雜的事講成一句話', '對細節有誠實的偏執', '遇到混亂反而特別清醒'
+  ];
+  var POWERS = [
+    '把別人的混亂整理成三行字', '在 deadline 前一小時突然開竅', '用一句話讓會議結束',
+    '記得每個人的咖啡口味', '把壞消息講成好消息', '同時回四個群組還不詞不達意',
+    '把想法變成別人願意跟著做的東西', '在最重要的時候選擇不說話'
+  ];
+  var DOINGS = [
+    '把擱置很久的事給它一個結尾', '跟一個好久沒聯絡的人說句話', '拒絕一件其實不想做的事',
+    '把草稿整理成可以給人看的版本', '早點睡，明天再決策', '公開稱讚一位默默做事的同事',
+    '把最有把握的那件事先做完', '替自己留一小時不回訊息'
+  ];
+  var LINES = [
+    '你不是沒效率，是還沒開始。', '別人的節奏不是你的截止日期。',
+    '目前為止都還算順，繼續。', '今天適合低調地把事情做完。',
+    '你比自己以為的更會收尾。', '先做最難的那個，其他都會變簡單。'
+  ];
+
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function pick(arr, seed, tag) { return arr[hash(seed + '|' + tag) % arr.length]; }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function pageUrl(name) {
+    var base = /\.github\.io/i.test(location.hostname)
+      ? 'https://lewislunora.github.io/lewislunora/play.html'
+      : location.origin + '/play.html';
+    return name ? base + '?n=' + encodeURIComponent(name) : base;
+  }
+  function textOf(c) {
+    return '🎲 我的今日角色卡（翔川 Neo）\n' +
+      c.ico + ' ' + c.title + '\n' +
+      '特質：' + c.trait + '\n' +
+      '超能力：' + c.power + '\n' +
+      '今日適合：' + c.doing + '\n' +
+      '幸運指數：' + c.luck + '%\n' +
+      c.line + '\n' +
+      '來抽你的 → ' + pageUrl(c.name);
+  }
+
+  var salt = 0, current = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function roll(name) {
+    var seed = name + '|' + today() + '|' + salt;
+    var t = pick(TITLES, seed, 'title');
+    var luck = 60 + hash(seed + '|luck') % 40;
+    current = {
+      name: name, ico: t[0], title: t[1],
+      trait: pick(TRAITS, seed, 'trait'),
+      power: pick(POWERS, seed, 'power'),
+      doing: pick(DOINGS, seed, 'doing'),
+      line: pick(LINES, seed, 'line'),
+      luck: luck
+    };
+    $('ico').textContent = current.ico;
+    $('title').textContent = current.title;
+    $('who').textContent = name + ' 的今日角色卡 · ' + today();
+    $('trait').textContent = current.trait;
+    $('power').textContent = current.power;
+    $('doing').textContent = current.doing;
+    $('luck').textContent = luck + '%';
+    $('luckbar').style.width = luck + '%';
+    $('card').classList.add('show');
+    $('again').style.display = '';
+    try { history.replaceState(null, '', pageUrl(name)); } catch (e) {}
+  }
+
+  $('go').addEventListener('click', function () {
+    var n = $('nick').value.trim().slice(0, 24) || '匿名朋友';
+    salt = 0; roll(n);
+  });
+  $('again').addEventListener('click', function () {
+    var n = $('nick').value.trim().slice(0, 24) || '匿名朋友';
+    salt++; roll(n);
+  });
+  $('nick').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
+
+  $('copy').addEventListener('click', function () {
+    if (!current) return;
+    var text = textOf(current);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { $('copy').textContent = '✅ 已複製，去貼給朋友'; },
+        function () { fallbackCopy(text); });
+    } else fallbackCopy(text);
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); $('copy').textContent = '✅ 已複製，去貼給朋友'; }
+    catch (e) { $('copy').textContent = '⚠️ 請手動選取文字複製'; }
+    document.body.removeChild(ta);
+  }
+  $('share').addEventListener('click', function () {
+    if (!current || !navigator.share) return;
+    navigator.share({ title: '我的今日角色卡', text: textOf(current), url: pageUrl(current.name) })
+      .catch(function () {});
+  });
+  if (!navigator.share) $('share').style.display = 'none';
+
+  var pre = new URLSearchParams(location.search).get('n');
+  if (pre) { $('nick').value = pre.slice(0, 24); roll($('nick').value); }
+})();
+</script>
+</body>
+</html>

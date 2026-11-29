@@ -22,6 +22,7 @@
     ['🌍 翻譯', '/翻譯 en:你好（需登入）'],
     ['💡 靈感', '/靈感 一人公司'],
     ['🖼️ 生圖', '/生圖 一隻貓（需登入）'],
+    ['🎲 角色卡', '/角色卡（可複製分享）'],
     ['📊 狀態', '/狀態'],
     ['❓ 協助', '/help']
   ];
@@ -112,13 +113,21 @@
     var chips = [
       ['🧮 計算', '計算 (1+2)*3'], ['📝 筆記', '筆記 列表'], ['⏰ 提醒', '提醒 列表'],
       ['🌐 搜尋', '搜尋 空氣品質'], ['🌍 翻譯', '翻譯 en:你好'], ['💡 靈感', '靈感 一人公司'],
-      ['📊 狀態', '狀態'], ['❓ 功能', '/help']
+      ['🎲 角色卡', '', 'play'], ['📊 狀態', '狀態'], ['❓ 功能', '/help']
     ];
     chips.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = c[0];
-      b.addEventListener('click', function () { ask(c[1]); });
+      b.addEventListener('click', function () {
+        if (c[2] === 'play') {
+          window.open((/\.github\.io/i.test(location.hostname)
+            ? 'https://lewislunora.github.io/lewislunora/play.html'
+            : '/play.html'), '_blank', 'noopener');
+          return;
+        }
+        ask(c[1]);
+      });
       p.querySelector('.spirit-chips').appendChild(b);
     });
 
@@ -230,6 +239,7 @@
       return { k: 'idea', q: m[1] };
     if ((m = t.match(/^\/?(?:生圖|生图|image)\s*[:：]?\s*(.+)$/i)))
       return { k: 'image', q: m[1] };
+    if (/^\/?(?:角色卡|今日角色|抽卡|play)\s*$/i.test(t)) return { k: 'playcard' };
     if (/^\/?(?:狀態|状态|status)\s*$/i.test(t)) return { k: 'status' };
     return { k: 'fallback', q: t };
   }
@@ -242,6 +252,13 @@
 
   var handlers = {
     help: function () { return Promise.resolve(HELP); },
+
+    playcard: function () {
+      var url = /\.github\.io/i.test(location.hostname)
+        ? 'https://lewislunora.github.io/lewislunora/play.html'
+        : '/play.html';
+      return Promise.resolve('🎲 去 ' + url + ' 抽一張今日角色卡，結果可以複製分享給朋友。');
+    },
 
     calc: function (r) {
       return post('/api/tools/calculate', { expression: r.q }).then(function (j) {
