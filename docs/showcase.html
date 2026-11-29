@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凌晨兩點的情書｜翔川短劇實驗室</title>
+<meta name="description" content="一部 AI 提示卡做出來的 30 秒動態分鏡與 6 格漫畫。情境劇廣告，非真實顧客證言。">
+<link rel="canonical" href="https://lewislunora.onrender.com/showcase.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;
+  background:#070b1c;color:#e8ecf4;line-height:1.65;padding-bottom:4rem}
+.wrap{max-width:520px;margin:0 auto}
+header{padding:2.2rem 1.2rem 1.4rem;text-align:center}
+.kicker{display:inline-block;font-size:.72rem;letter-spacing:.18em;color:#00d4ff;
+  border:1px solid rgba(0,212,255,.35);border-radius:99px;padding:.25rem .8rem;margin-bottom:.8rem}
+h1{font-size:1.6rem;letter-spacing:.02em;margin-bottom:.5rem}
+.desc{font-size:.88rem;color:rgba(232,236,244,.55)}
+.desc b{color:#ffc7dd}
+.tabs{display:flex;gap:8px;justify-content:center;padding:0 1rem 1.2rem}
+.tabs button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:rgba(232,236,244,.7);border-radius:99px;padding:.5rem 1.1rem;font-size:.86rem;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#061022;border-color:transparent;font-weight:800}
+.section{display:none}
+.section.on{display:block}
+.panel{position:relative;margin:0 1rem 1rem;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);background:#0d1430}
+.art{display:block;width:100%;aspect-ratio:3/4}
+.panel .cap{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1rem .9rem;
+  background:linear-gradient(transparent,rgba(4,7,20,.94));font-size:1rem;font-weight:700;
+  text-shadow:0 2px 10px #000}
+.panel .num{position:absolute;top:.7rem;right:.9rem;font-size:.7rem;
+  color:rgba(255,255,255,.5);background:rgba(0,0,0,.4);border-radius:99px;padding:.15rem .55rem}
+.stage{position:relative;margin:0 1rem 1rem;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(123,104,238,.35);background:#050917}
+.stage .art{aspect-ratio:9/16}
+.stage .cap{position:absolute;left:0;right:0;bottom:64px;padding:2.6rem 1.1rem 1rem;text-align:center;
+  background:linear-gradient(transparent,rgba(4,7,20,.95));font-size:1.05rem;font-weight:700;
+  text-shadow:0 2px 12px #000;transition:opacity .3s}
+.stage .brandtag{position:absolute;top:.8rem;left:.9rem;font-size:.7rem;letter-spacing:.12em;
+  color:rgba(255,255,255,.45)}
+.ctrl{display:flex;align-items:center;gap:10px;padding:.7rem .9rem;background:rgba(8,12,30,.97);
+  border-top:1px solid rgba(255,255,255,.08)}
+.ctrl button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#fff;
+  border-radius:9px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.bar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00d4ff,#ff7b9c)}
+.clock{font-size:.72rem;color:rgba(255,255,255,.5);white-space:nowrap}
+.video-note{padding:.85rem 1.1rem;font-size:.8rem;color:rgba(232,236,244,.55)}
+.meta{margin:1.5rem 1rem;padding:1.1rem;border-radius:14px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);font-size:.85rem;color:rgba(232,236,244,.6)}
+.meta b{color:#00d4ff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:1.4rem 1rem}
+.actions button,.actions a{background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#061022;
+  border:none;border-radius:11px;padding:.7rem 1.2rem;font-weight:800;font-size:.9rem;
+  text-decoration:none;cursor:pointer}
+.actions .ghost{background:rgba(255,255,255,.07);color:#e8ecf4;border:1px solid rgba(255,255,255,.18)}
+.disclosure{margin:1.5rem 1rem;font-size:.74rem;color:rgba(232,236,244,.4);line-height:1.8}
+.foot{text-align:center;font-size:.8rem;color:rgba(232,236,244,.4);margin-top:1.5rem}
+.foot a{color:#00d4ff;text-decoration:none;margin:0 .4rem}
+</style>
+</head>
+<body>
+
+<!-- 全部場景都用 SVG 畫，不依賴任何外部生圖服務 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="gWarm"><stop offset="0" stop-color="#ffce85" stop-opacity=".85"/><stop offset="1" stop-color="#ffce85" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gNight" x2="0" y2="1"><stop stop-color="#0b1330"/><stop offset="1" stop-color="#070b1c"/></linearGradient>
+  <linearGradient id="gSun" x2="0" y2="1"><stop stop-color="#ffd79a"/><stop offset="1" stop-color="#ffeecb"/></linearGradient>
+  <linearGradient id="gBrand" x2="0" y2="1"><stop stop-color="#10255a"/><stop offset="1" stop-color="#1a1040"/></linearGradient>
+  <linearGradient id="gCyan" x2="0" y2="1"><stop stop-color="#163a63"/><stop offset="1" stop-color="#0e1c3c"/></linearGradient>
+</defs>
+
+<symbol id="s1" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="url(#gNight)"/>
+  <ellipse cx="248" cy="310" rx="145" ry="165" fill="url(#gWarm)"/>
+  <rect x="0" y="352" width="360" height="128" fill="#131b3a"/>
+  <rect x="18" y="332" width="150" height="42" rx="14" fill="#1e274c"/>
+  <rect x="224" y="252" width="62" height="108" rx="10" fill="#eaf2ff"/>
+  <rect x="230" y="258" width="50" height="96" rx="6" fill="#cfe2ff"/>
+  <rect x="236" y="270" width="34" height="7" rx="3.5" fill="#7b68ee"/>
+  <rect x="236" y="286" width="38" height="5" rx="2.5" fill="#9fb6d8"/>
+  <rect x="236" y="298" width="28" height="5" rx="2.5" fill="#9fb6d8"/>
+  <circle cx="296" cy="268" r="5" fill="#00d4ff"/><circle cx="296" cy="288" r="4" fill="#ff7b9c"/>
+  <path d="M0 480 L360 480" stroke="#26305a" stroke-width="2"/>
+</symbol>
+
+<symbol id="s2" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="url(#gNight)"/>
+  <ellipse cx="180" cy="250" rx="170" ry="190" fill="url(#gWarm)" opacity=".5"/>
+  <rect x="112" y="110" width="142" height="252" rx="18" fill="#1b2548" stroke="#4de2ff" stroke-width="2"/>
+  <rect x="124" y="130" width="118" height="212" rx="8" fill="url(#gCyan)"/>
+  <rect x="136" y="152" width="80" height="8" rx="4" fill="#ffce85" opacity=".9"/>
+  <rect x="136" y="172" width="94" height="6" rx="3" fill="#7fa8d8" opacity=".8"/>
+  <rect x="136" y="188" width="66" height="6" rx="3" fill="#7fa8d8" opacity=".6"/>
+  <path d="M0 480 C40 420 90 400 150 396 C185 394 205 420 220 480 Z" fill="#0d1430"/>
+  <path d="M150 396 C160 370 180 352 206 346 L232 366 C212 382 198 402 192 430 Z" fill="#1b2448"/>
+  <g fill="#ffce85"><circle cx="242" cy="330" r="3"/><circle cx="260" cy="310" r="2"/><circle cx="228" cy="300" r="2.5"/><circle cx="272" cy="344" r="2"/></g>
+</symbol>
+
+<symbol id="s3" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="url(#gNight)"/>
+  <ellipse cx="180" cy="300" rx="170" ry="150" fill="url(#gWarm)"/>
+  <rect x="0" y="360" width="360" height="120" fill="#141d3e"/>
+  <rect x="24" y="338" width="130" height="40" rx="14" fill="#20294f"/>
+  <rect x="240" y="320" width="62" height="104" rx="10" fill="#eaf2ff"/>
+  <rect x="246" y="326" width="50" height="92" rx="6" fill="#cfe2ff"/>
+  <g fill="#00d4ff"><rect x="252" y="338" width="36" height="6" rx="3"/><rect x="252" y="352" width="28" height="6" rx="3"/></g>
+  <g fill="#ff9fc0"><rect x="266" y="372" width="30" height="6" rx="3"/><rect x="266" y="386" width="22" height="6" rx="3"/></g>
+  <g opacity=".9"><rect x="30" y="170" width="126" height="48" rx="14" fill="#18345c" stroke="#00d4ff" stroke-opacity=".45"/>
+  <rect x="44" y="186" width="88" height="6" rx="3" fill="#8fc8ff"/><rect x="44" y="200" width="60" height="5" rx="2.5" fill="#6d94c4"/></g>
+  <g opacity=".85"><rect x="196" y="118" width="132" height="48" rx="14" fill="#2a1e4a" stroke="#ff7b9c" stroke-opacity=".4"/>
+  <rect x="210" y="134" width="94" height="6" rx="3" fill="#ffc0d6"/><rect x="210" y="148" width="64" height="5" rx="2.5" fill="#c08aa8"/></g>
+</symbol>
+
+<symbol id="s4" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="#101a38"/>
+  <rect x="34" y="46" width="292" height="250" rx="8" fill="url(#gSun)"/>
+  <path d="M34 200 L326 120 L326 296 L34 296 Z" fill="#c9a87c" opacity=".22"/>
+  <rect x="176" y="46" width="8" height="250" fill="#101a38"/>
+  <rect x="34" y="166" width="292" height="7" fill="#101a38"/>
+  <rect x="0" y="380" width="360" height="100" fill="#182247"/>
+  <circle cx="176" cy="318" r="28" fill="#121a36"/>
+  <path d="M138 480 C138 410 152 352 176 346 C200 352 214 410 214 480 Z" fill="#121a36"/>
+  <rect x="196" y="360" width="42" height="66" rx="7" fill="#eaf2ff" transform="rotate(-12 196 360)"/>
+  <g fill="#ffce85" opacity=".7"><circle cx="250" cy="330" r="3"/><circle cx="268" cy="310" r="2"/><circle cx="282" cy="286" r="2"/></g>
+</symbol>
+
+<symbol id="s5" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="url(#gNight)"/>
+  <ellipse cx="250" cy="250" rx="180" ry="180" fill="url(#gWarm)" opacity=".45"/>
+  <circle cx="106" cy="230" r="38" fill="#0c1330"/>
+  <path d="M44 480 C44 390 66 300 106 286 C146 300 168 390 168 480 Z" fill="#0c1330"/>
+  <rect x="196" y="250" width="136" height="94" rx="8" fill="#1b2548" stroke="#4de2ff" stroke-opacity=".5"/>
+  <rect x="210" y="264" width="108" height="66" rx="4" fill="#0f1b3c"/>
+  <g fill="#00d4ff" opacity=".8">
+    <rect x="216" y="270" width="16" height="10" rx="2"/><rect x="238" y="270" width="16" height="10" rx="2"/>
+    <rect x="260" y="270" width="16" height="10" rx="2"/><rect x="282" y="270" width="16" height="10" rx="2"/>
+    <rect x="216" y="288" width="16" height="10" rx="2"/><rect x="238" y="288" width="16" height="10" rx="2"/>
+    <rect x="260" y="288" width="16" height="10" rx="2"/><rect x="282" y="288" width="16" height="10" rx="2"/>
+    <rect x="216" y="306" width="16" height="10" rx="2"/><rect x="238" y="306" width="16" height="10" rx="2"/>
+  </g>
+  <rect x="184" y="344" width="160" height="10" rx="5" fill="#2a345e"/>
+  <g fill="#ffce85"><circle cx="150" cy="222" r="3"/><circle cx="164" cy="246" r="2"/></g>
+</symbol>
+
+<symbol id="s6" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="url(#gBrand)"/>
+  <ellipse cx="180" cy="240" rx="170" ry="180" fill="#00d4ff" opacity=".07"/>
+  <text x="180" y="216" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="800">員工下班了</text>
+  <text x="180" y="268" text-anchor="middle" fill="#00d4ff" font-size="34" font-weight="800">客戶沒下班</text>
+  <rect x="120" y="300" width="120" height="2" fill="#ffffff" opacity=".25"/>
+  <text x="180" y="340" text-anchor="middle" fill="#ffffff" opacity=".55" font-size="15">翔川 Neo · AI 值夜班</text>
+</symbol>
+
+<symbol id="s7" viewBox="0 0 360 480">
+  <rect width="360" height="480" fill="url(#gBrand)"/>
+  <circle cx="180" cy="196" r="58" fill="none" stroke="#00d4ff" stroke-width="3" opacity=".7"/>
+  <text x="180" y="212" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800">翔川</text>
+  <text x="180" y="318" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">AI，幫你值這班機</text>
+  <text x="180" y="360" text-anchor="middle" fill="#00d4ff" font-size="16">連結在 bio · 抽張角色卡</text>
+</symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <span class="kicker">翔川短劇實驗室 · 001</span>
+  <h1>凌晨兩點的情書</h1>
+  <div class="desc">你以為店關了。<b>但客人還在打字。</b><br>一支 30 秒的 AI 分鏡短劇，和它的 6 格漫畫版。</div>
+</header>
+
+<div class="tabs">
+  <button id="tab-comic" class="on" type="button">📚 看漫畫</button>
+  <button id="tab-video" type="button">▶️ 看短劇</button>
+</div>
+
+<div id="comic" class="section on">
+  <div class="panel"><svg class="art" viewBox="0 0 360 480"><use href="#s1"/></svg><span class="num">1 / 6</span><div class="cap">你以為，深夜的店，關了。</div></div>
+  <div class="panel"><svg class="art" viewBox="0 0 360 480"><use href="#s2"/></svg><span class="num">2 / 6</span><div class="cap">但客人還在打字。</div></div>
+  <div class="panel"><svg class="art" viewBox="0 0 360 480"><use href="#s3"/></svg><span class="num">3 / 6</span><div class="cap">凌晨兩點，有一台 AI，替他回了這一班機。</div></div>
+  <div class="panel"><svg class="art" viewBox="0 0 360 480"><use href="#s4"/></svg><span class="num">4 / 6</span><div class="cap">天亮，訂單已經坐在桌上。</div></div>
+  <div class="panel"><svg class="art" viewBox="0 0 360 480"><use href="#s5"/></svg><span class="num">5 / 6</span><div class="cap">他不知道，是它值了夜班。</div></div>
+  <div class="panel"><svg class="art" viewBox="0 0 360 480"><use href="#s6"/></svg><span class="num">6 / 6</span><div class="cap">員工下班了，客戶沒下班。</div></div>
+</div>
+
+<div id="video" class="section">
+  <div class="stage">
+    <svg class="art" viewBox="0 0 360 480"><use id="stageUse" href="#s1"/></svg>
+    <span class="brandtag">翔川短劇實驗室 · 001</span>
+    <div class="cap" id="stageCap">你以為，深夜的店，關了。</div>
+    <div class="ctrl">
+      <button id="play" type="button">⏸ 暫停</button>
+      <div class="bar"><i id="progress"></i></div>
+      <span class="clock" id="clock">00/30</span>
+      <button id="restart" type="button">↺</button>
+    </div>
+  </div>
+  <div class="video-note">7 格動態分鏡 · 30 秒 · 9:16 直式。<br>這是<b>低成本驗證版</b>：同一份提示卡可直接貼進可灵／海螺做成真正 AI 影片。</div>
+</div>
+
+<div class="meta">
+  <b>製作方式：</b>劇本 → 逐格提示卡 → 分鏡绘制 → 旁白字幕。<br>
+  提示卡由本站 <code>scripts/drama_generator.py</code> 產生，可直接貼進 Bing／可灵／剪映重做一支。<br>
+  <b>測的就是這件事：</b>這種東西，有人願意看完並分享嗎？
+</div>
+
+<div class="actions">
+  <button id="copy" type="button">📋 複製分享文案</button>
+  <a class="ghost" href="/play.html">🎲 先抽張角色卡</a>
+  <a class="ghost" href="/affiliate.html">🛠 用得到的工具</a>
+</div>
+
+<div class="disclosure">
+  ⚠️ 本作品為<b>情境劇廣告</b>，角色、對話、訂單皆為示意，非真實顧客證言。部分工具連結可能為聯盟連結，你一樣價錢、本站可能取得小額回饋，不影響推薦。
+</div>
+
+<div class="foot">
+  <a href="/">回首頁</a>·<a href="/community/">去社群聊聊</a>
+  <br>© 2026 翔川 Neo｜曜科技
+</div>
+</div>
+
+<script src="analytics-beacon.js" defer></script>
+<script defer src="spirit.js?v=20261129"></script>
+<script>
+(function(){
+  'use strict';
+  var comic = document.getElementById('comic'), video = document.getElementById('video');
+  var bc = document.getElementById('tab-comic'), bv = document.getElementById('tab-video');
+  var playing = false, started = 0, elapsed = 0, raf = null;
+  var scenes = [
+    {s:'s1', t:'你以為，深夜的店，關了。', d:4},
+    {s:'s2', t:'但客人還在打字。', d:4},
+    {s:'s3', t:'凌晨兩點，有一台 AI，替他回了這一班機。', d:6},
+    {s:'s4', t:'天亮，訂單已經坐在桌上。', d:5},
+    {s:'s5', t:'他不知道，是它值了夜班。', d:4},
+    {s:'s6', t:'員工下班了，客戶沒下班。', d:4},
+    {s:'s7', t:'AI，幫你值這班機。看 bio 連結。', d:3}
+  ];
+  var total = scenes.reduce(function(a,x){ return a + x.d; }, 0);
+  var use = document.getElementById('stageUse'), cap = document.getElementById('stageCap');
+  var prog = document.getElementById('progress'), clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var idx = 0;
+
+  function render(){
+    use.setAttribute('href', '#' + scenes[idx].s);
+    cap.textContent = scenes[idx].t;
+    cap.style.opacity = '0';
+    requestAnimationFrame(function(){ cap.style.opacity = '1'; });
+  }
+  function tick(now){
+    if(!playing) return;
+    elapsed = (now - started) / 1000;
+    if(elapsed >= total){ elapsed = 0; started = now; idx = 0; }
+    var acc = 0, next = 0;
+    for(var i=0;i<scenes.length;i++){ acc += scenes[i].d; if(elapsed < acc){ next = i; break; } }
+    if(next !== idx){ idx = next; render(); }
+    prog.style.width = (elapsed / total * 100).toFixed(1) + '%';
+    clock.textContent = String(Math.floor(elapsed)).padStart(2,'0') + '/' + total;
+    raf = requestAnimationFrame(tick);
+  }
+  function start(){ if(playing) return; playing = true; started = performance.now() - elapsed*1000; playBtn.textContent='⏸ 暫停'; raf = requestAnimationFrame(tick); }
+  function pause(){ playing = false; if(raf) cancelAnimationFrame(raf); playBtn.textContent='▶️ 播放'; }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : start(); });
+  document.getElementById('restart').addEventListener('click', function(){ elapsed=0; idx=0; render(); prog.style.width='0'; if(!playing) start(); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) pause(); });
+
+  bc.addEventListener('click', function(){ pause(); comic.classList.add('on'); video.classList.remove('on'); bc.classList.add('on'); bv.classList.remove('on'); });
+  bv.addEventListener('click', function(){ comic.classList.remove('on'); video.classList.add('on'); bc.classList.remove('on'); bv.classList.add('on'); render(); start(); });
+  render();
+
+  var url = /\.github\.io/i.test(location.hostname)
+    ? 'https://lewislunora.github.io/lewislunora/showcase.html'
+    : location.origin + '/showcase.html';
+  var shareText = '我讓 AI 寫了支 30 秒短劇，最後一格有點戳 😮‍💨\n《凌晨兩點的情書》👉 ' + url +
+    '\n你猜客人半夜在幹嘛？看完跟我說你喜歡第幾格。';
+  document.getElementById('copy').addEventListener('click', function(){
+    var btn = this;
+    function done(){ btn.textContent = '✅ 已複製，貼去群組試試'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText).then(done, function(){ fallback(shareText, done, btn); });
+    } else fallback(shareText, done, btn);
+  });
+  function fallback(text, done, btn){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent='⚠️ 請手動複製'; }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
