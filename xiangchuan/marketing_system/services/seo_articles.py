@@ -126,6 +126,13 @@ def generate_seo_article(skip_existing: bool = True) -> dict | None:
         [slug, title, "維運", summary, html, topic],
     )
     logger.info(f"SEO 文章已產出：「{title}」（id={cid}）")
+    # 新文章立即通知 IndexNow / sitemap ping，失敗不影響文章入庫
+    try:
+        from .search_ping import MAIN_ORIGIN, notify_new_urls
+
+        notify_new_urls([f"{MAIN_ORIGIN}/thoughts/{slug}"])
+    except Exception as e:
+        logger.warning(f"搜尋引擎通知失敗: {e}")
     return fetch_one("SELECT * FROM seo_articles WHERE id=?", (cid,))
 
 

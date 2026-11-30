@@ -49,6 +49,24 @@ services:
         sync: false
       - key: SMS_WEBHOOK_TOKEN
         sync: false
+      # SEO/GEO：搜尋引擎驗證碼（選填，未填不影響網站）
+      # Google/Bing/Yandex/Baidu/Pinterest/Seznam 後台取得後填入，
+      # GitHub Actions 的 seo-geo job 會自動寫進兩站每個頁面的 <head>
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: BING_SITE_VERIFICATION
+        sync: false
+      - key: YANDEX_SITE_VERIFICATION
+        sync: false
+      - key: BAIDU_SITE_VERIFICATION
+        sync: false
+      - key: PINTEREST_SITE_VERIFICATION
+        sync: false
+      - key: SEZNAM_SITE_VERIFICATION
+        sync: false
+      # IndexNow：一次通知 Bing/Yandex/Seznam/Naver/Yep 等，key 可自行產生（例如 uuid）
+      - key: INDEXNOW_KEY
+        sync: false
       - key: PLAYWRIGHT_BROWSERS_PATH
         value: "/opt/render/.cache/ms-playwright"
     plan: free

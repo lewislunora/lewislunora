@@ -29,6 +29,27 @@ OG_IMAGE = f"{MAIN_ORIGIN}/assets/og-image.png"
 MANIFEST_NAME = "seo-geo-manifest.json"
 SAME_AS = ["https://github.com/lewislunora", "https://t.me/lewislunora"]
 
+# 搜尋引擎驗證 meta：值由環境變數帶入，填了才會出現
+VERIFICATION_META = {
+    "google": "google-site-verification",
+    "bing": "msvalidate.01",
+    "yandex": "yandex-verification",
+    "baidu": "baidu-site-verification",
+    "pinterest": "p:domain_verify",
+    "seznam": "seznam-wmt",
+}
+SECTION_LABELS = {
+    "guides": "指南",
+    "proposals": "提案",
+    "operations": "維運",
+    "product": "產品",
+    "social": "社群",
+    "thoughts": "文章",
+    "games": "遊戲",
+    "student": "學員專區",
+    "99u": "夥伴計畫",
+}
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TREES = (REPO_ROOT / "docs", REPO_ROOT / "xiangchuan" / "docs")
 SKIP_DIRS = {"admin"}
@@ -201,8 +222,29 @@ def page_date(head: str, body_html: str, page: Path, override: str | None = None
         return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
+def breadcrumb_for(rel: str, title: str, url: str) -> list[tuple[str, str]]:
+    """從檔案路徑產生 BreadcrumbList；首頁或單層頁面不需要。"""
+    parts = [p for p in Path(rel).parts if p not in ("index.html", "index.htm")]
+    if len(parts) < 2:
+        return []
+    crumbs = [("首頁", f"{MAIN_ORIGIN}/")]
+    acc = ""
+    for part in parts[:-1]:
+        acc += f"/{part}"
+        crumbs.append((SECTION_LABELS.get(part, part), f"{MAIN_ORIGIN}{acc}/"))
+    crumbs.append((title, url))
+    return crumbs
+
+
 def build_jsonld(
-    *, url: str, title: str, description: str, date: str, faq: list[dict[str, str]], article: bool
+    *,
+    url: str,
+    title: str,
+    description: str,
+    date: str,
+    faq: list[dict[str, str]],
+    article: bool,
+    breadcrumb: list[tuple[str, str]] | None = None,
 ) -> str:
     website = f"{MAIN_ORIGIN}/#website"
     org = f"{MAIN_ORIGIN}/#organization"
@@ -248,6 +290,23 @@ def build_jsonld(
         )
     graph.append(page_node)
 
+    if breadcrumb:
+        graph.append(
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{url}#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i,
+                        "name": name,
+                        "item": link,
+                    }
+                    for i, (name, link) in enumerate(breadcrumb, start=1)
+                ],
+            }
+        )
+
     if faq:
         graph.append(
             {
@@ -275,7 +334,11 @@ def is_noindex(head: str) -> bool:
 
 
 def process_html(
-    source: str, rel: str, page: Path, date_override: str | None = None
+    source: str,
+    rel: str,
+    page: Path,
+    date_override: str | None = None,
+    verifications: dict[str, str] | None = None,
 ) -> tuple[str, dict | None, list[str]]:
     """回傳 (新 HTML, 索引紀錄, 變更說明)。冪等：重跑同一頁不會再产生差異。"""
     stripped = BLOCK_RE.sub("", source)
@@ -303,6 +366,21 @@ def process_html(
     date = page_date(head, body, page, date_override)
 
     lines = [MARKER_START]
+    if not meta_value(head, name="robots"):
+        lines.append(
+            '<meta name="robots" content="index,follow,max-snippet:-1,'
+            'max-image-preview:large,max-video-preview:-1">'
+        )
+    if not any("rel=\"sitemap\"" in m.group(0).lower() for m in LINK_RE.finditer(head)):
+        lines.append(
+            f'<link rel="sitemap" type="application/xml" href="{MAIN_ORIGIN}/sitemap.xml">'
+        )
+    if not meta_value(head, prop="og:locale"):
+        lines.append('<meta property="og:locale" content="zh_TW">')
+    for engine, meta_name in VERIFICATION_META.items():
+        value = (verifications or {}).get(engine, "").strip()
+        if value and not meta_value(head, name=meta_name):
+            lines.append(f'<meta name="{meta_name}" content="{html_mod.escape(value, quote=True)}">')
     if not meta_value(head, name="description"):
         lines.append(f'<meta name="description" content="{html_mod.escape(description, quote=True)}">')
     if not meta_value(head, prop="og:title"):
@@ -320,7 +398,17 @@ def process_html(
     if not meta_value(head, name="twitter:card"):
         lines.append('<meta name="twitter:card" content="summary_large_image">')
     lines.append('<script type="application/ld+json" data-seo-geo="auto">')
-    lines.append(build_jsonld(url=url, title=title, description=description, date=date, faq=faq, article=article))
+    lines.append(
+        build_jsonld(
+            url=url,
+            title=title,
+            description=description,
+            date=date,
+            faq=faq,
+            article=article,
+            breadcrumb=breadcrumb_for(rel, title, url),
+        )
+    )
     lines.append("</script>")
     lines.append(MARKER_END)
 

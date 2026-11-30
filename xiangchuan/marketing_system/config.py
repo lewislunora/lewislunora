@@ -67,6 +67,21 @@ SMS_WEBHOOK_URL = os.environ.get("SMS_WEBHOOK_URL", "")
 SMS_WEBHOOK_TOKEN = os.environ.get("SMS_WEBHOOK_TOKEN", "")
 PHONE_DEFAULT_COUNTRY = os.environ.get("PHONE_DEFAULT_COUNTRY", "+886")
 
+# 搜尋引擎驗證碼：填了會由 seo_geo 引擎自動寫進兩站每個頁面的 <head>
+GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
+BING_SITE_VERIFICATION = os.environ.get("BING_SITE_VERIFICATION", "")
+YANDEX_SITE_VERIFICATION = os.environ.get("YANDEX_SITE_VERIFICATION", "")
+BAIDU_SITE_VERIFICATION = os.environ.get("BAIDU_SITE_VERIFICATION", "")
+PINTEREST_SITE_VERIFICATION = os.environ.get("PINTEREST_SITE_VERIFICATION", "")
+SEZNAM_SITE_VERIFICATION = os.environ.get("SEZNAM_SITE_VERIFICATION", "")
+
+# IndexNow：Bing / Yandex / Seznam / Naver / Yep / DuckDuckGo / Brave 共用
+# key 檔固定放在 /indexnow-<key>.txt，所以 key 一律加前綴，避免遮到 robots.txt
+_indexnow = os.environ.get("INDEXNOW_KEY", "").strip()
+INDEXNOW_KEY = (
+    _indexnow if _indexnow.startswith("indexnow-") else f"indexnow-{_indexnow}" if _indexnow else ""
+)
+
 BROWSER_HEADLESS = True
 BROWSER_TIMEOUT = 30000
 

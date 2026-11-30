@@ -21,6 +21,15 @@ XIANGCHUAN = Path(__file__).resolve().parents[2]
 if str(XIANGCHUAN) not in sys.path:
     sys.path.insert(0, str(XIANGCHUAN))
 
+from marketing_system.config import (  # noqa: E402
+    BAIDU_SITE_VERIFICATION,
+    BING_SITE_VERIFICATION,
+    GOOGLE_SITE_VERIFICATION,
+    INDEXNOW_KEY,
+    PINTEREST_SITE_VERIFICATION,
+    SEZNAM_SITE_VERIFICATION,
+    YANDEX_SITE_VERIFICATION,
+)
 from marketing_system.services.seo_geo import (  # noqa: E402
     MAIN_ORIGIN,
     MANIFEST_NAME,
@@ -32,6 +41,15 @@ from marketing_system.services.seo_geo import (  # noqa: E402
     render_llms,
     robot_lines,
 )
+
+VERIFICATIONS = {
+    "google": GOOGLE_SITE_VERIFICATION,
+    "bing": BING_SITE_VERIFICATION,
+    "yandex": YANDEX_SITE_VERIFICATION,
+    "baidu": BAIDU_SITE_VERIFICATION,
+    "pinterest": PINTEREST_SITE_VERIFICATION,
+    "seznam": SEZNAM_SITE_VERIFICATION,
+}
 
 
 def pull_articles(timeout: int = 15) -> list[dict]:
@@ -78,7 +96,9 @@ def main() -> None:
                 continue
             source = page.read_text(encoding="utf-8", errors="replace")
             git_path = (tree / rel).relative_to(REPO_ROOT).as_posix()
-            new_html, record, _ = process_html(source, rel, page, dates.get(git_path))
+            new_html, record, _ = process_html(
+                source, rel, page, dates.get(git_path), VERIFICATIONS
+            )
             if new_html != source:
                 changed[0] += 1
                 print(f"  {rel}")
@@ -103,6 +123,17 @@ def main() -> None:
             args.apply,
             changed,
         )
+
+    # IndexNow 驗證檔：IndexNow 規格要求 https://site/<key>.txt 內容等於 key
+    if INDEXNOW_KEY:
+        for tree in TREES:
+            if tree.is_dir():
+                write_if_changed(
+                    tree / f"indexnow-{INDEXNOW_KEY.removeprefix('indexnow-')}.txt",
+                    INDEXNOW_KEY + "\n",
+                    args.apply,
+                    changed,
+                )
 
     articles = pull_articles() if args.pull_api else []
     records = list(all_records.values())

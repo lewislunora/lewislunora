@@ -29,12 +29,12 @@ def test_content_pages_have_absolute_canonical():
 
 
 def test_content_pages_do_not_carry_noindex():
-    """Render 主站與 GitHub Pages 共用 repo/docs；內容頁一律不加 noindex，
-    否則主站也會被 Google 排出來。只有後台頁保留 noindex。"""
-    html = (DOCS_DIR / "social" / "index.html").read_text(encoding="utf-8")
-    assert 'name="robots"' not in html
-    html_home = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
-    assert 'name="robots"' not in html_home
+    """Render 主站與 GitHub Pages 共用 repo/docs；內容頁明確 index,follow，
+    不能出現 noindex，否則主站也會被 Google 排出來。只有後台頁保留 noindex。"""
+    for path in ("social/index.html", "index.html"):
+        html = (DOCS_DIR / path).read_text(encoding="utf-8")
+        assert 'name="robots" content="index,follow' in html
+        assert "noindex" not in html
 
 
 def test_admin_pages_carry_noindex():

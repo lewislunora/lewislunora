@@ -145,6 +145,14 @@ jobs:
 
       - name: 更新中繼資料、llms.txt 與 robots.txt
         working-directory: xiangchuan/marketing_system/scripts
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
+          YANDEX_SITE_VERIFICATION: ${{ secrets.YANDEX_SITE_VERIFICATION }}
+          BAIDU_SITE_VERIFICATION: ${{ secrets.BAIDU_SITE_VERIFICATION }}
+          PINTEREST_SITE_VERIFICATION: ${{ secrets.PINTEREST_SITE_VERIFICATION }}
+          SEZNAM_SITE_VERIFICATION: ${{ secrets.SEZNAM_SITE_VERIFICATION }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: python seo_geo.py --apply --pull-api
 
       - name: commit & push（只提交 SEO/GEO 產生的檔案）
@@ -157,6 +165,9 @@ jobs:
             docs/llms.txt docs/llms-full.txt docs/seo-geo-manifest.json docs/robots.txt \
             xiangchuan/docs/llms.txt xiangchuan/docs/llms-full.txt \
             xiangchuan/docs/seo-geo-manifest.json xiangchuan/docs/robots.txt
+          for f in docs/indexnow-*.txt xiangchuan/docs/indexnow-*.txt; do
+            [ -e "$f" ] && git add -- "$f"
+          done
           if git diff --cached --quiet; then
             echo "SEO/GEO: 無變更"
           else
@@ -173,6 +184,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: 等 Render 上線並驗證
         run: |
           ok=0
@@ -196,3 +215,12 @@ jobs:
             echo "$f -> $code"
             [ "$code" = "200" ] || echo "::warning::$f 尚未上線"
           done
+
+      - name: 通知搜尋引擎（IndexNow + sitemap ping）
+        continue-on-error: true
+        working-directory: xiangchuan/marketing_system/scripts
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          python -m pip install --quiet requests
+          python search_ping.py --hours 24

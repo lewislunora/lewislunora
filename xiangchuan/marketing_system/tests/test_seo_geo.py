@@ -96,6 +96,33 @@ class TestProcessHtml:
         assert record is None
         assert changes
 
+    def test_injects_robots_sitemap_and_locale(self, tmp_path):
+        new, _, _ = seo_geo.process_html(PAGE, "demo.html", _page(tmp_path))
+        assert '<meta name="robots" content="index,follow' in new
+        assert '<link rel="sitemap" type="application/xml"' in new
+        assert '<meta property="og:locale" content="zh_TW">' in new
+
+    def test_verification_meta_injected_and_escaped(self, tmp_path):
+        new, _, _ = seo_geo.process_html(
+            PAGE,
+            "demo.html",
+            _page(tmp_path),
+            verifications={"google": 'abc" onload="bad'},
+        )
+        assert '<meta name="google-site-verification" content="abc&quot; onload=&quot;bad">' in new
+        for engine in ("bing", "yandex", "baidu", "pinterest", "seznam"):
+            assert f'name="{seo_geo.VERIFICATION_META[engine]}"' not in new
+
+    def test_breadcrumb_jsonld_for_nested_page(self, tmp_path):
+        new, _, _ = seo_geo.process_html(PAGE, "guides/demo.html", _page(tmp_path))
+        raw = new.split('<script type="application/ld+json" data-seo-geo="auto">', 1)[1].split(
+            "</script>", 1
+        )[0]
+        graph = json.loads(raw)["@graph"]
+        crumb = next(n for n in graph if n["@type"] == "BreadcrumbList")
+        names = [item["name"] for item in crumb["itemListElement"]]
+        assert names == ["首頁", "指南", "維運實戰指南 - 翔川 Neo"]
+
 
 class TestLlms:
     def test_llms_contains_pages_and_articles(self):

@@ -32,6 +32,7 @@ from ..config import (
     PLATFORMS, DATA_DIR, DOCS_DIR, DATABASE_BACKUP_PATH,
     TELEGRAM_BOT_TOKEN, LINE_NOTIFY_TOKEN,
     LINE_CHANNEL_ACCESS_TOKEN, FACEBOOK_PAGE_TOKEN, INSTAGRAM_ACCESS_TOKEN,
+    INDEXNOW_KEY,
 )
 from ..services.email_service import send_contact_email, is_configured as smtp_configured
 from ..services.notification_service import notify_owner_async, send_telegram_notification
@@ -2082,6 +2083,29 @@ def serve_llms_full():
         articles = []
     text = render_llms(load_manifest(), articles, full=True)
     return Response(content=text, media_type="text/plain; charset=utf-8")
+
+
+@app.get("/indexnow-{key}.txt")
+def serve_indexnow_key(key: str):
+    """IndexNow 驗證檔；key 不符時不干擾其他靜態 .txt。"""
+    suffix = INDEXNOW_KEY.removeprefix("indexnow-") if INDEXNOW_KEY else ""
+    if not suffix or key != suffix:
+        raise HTTPException(404)
+    return Response(content=INDEXNOW_KEY, media_type="text/plain; charset=utf-8")
+
+
+class SeoSubmitRequest(BaseModel):
+    urls: list[str] | None = None
+
+
+@app.post("/api/seo/submit")
+def api_seo_submit(request: Request, body: SeoSubmitRequest | None = None):
+    """管理員手動通知所有搜尋引擎（IndexNow + sitemap ping）。"""
+    _require_admin(request)
+    from ..services.search_ping import indexnow_submit, ping_sitemap, sitemap_urls
+
+    urls = body.urls if body and body.urls else sitemap_urls()[:100]
+    return {"indexnow": indexnow_submit(urls), "ping": ping_sitemap()}
 
 
 class SEOGenerateRequest(BaseModel):
