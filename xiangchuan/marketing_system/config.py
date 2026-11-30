@@ -58,6 +58,15 @@ LINE_LOGIN_CHANNEL_ID = os.environ.get("LINE_LOGIN_CHANNEL_ID", "")
 LINE_LOGIN_CHANNEL_SECRET = os.environ.get("LINE_LOGIN_CHANNEL_SECRET", "")
 TELEGRAM_BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "")
 
+# 國際手機登入：SMS_PROVIDER 可選 twilio / webhook / none（未設定即關閉）
+SMS_PROVIDER = os.environ.get("SMS_PROVIDER", "twilio").strip().lower()
+TWILIO_ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID", "")
+TWILIO_AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "")
+TWILIO_FROM = os.environ.get("TWILIO_FROM", "")
+SMS_WEBHOOK_URL = os.environ.get("SMS_WEBHOOK_URL", "")
+SMS_WEBHOOK_TOKEN = os.environ.get("SMS_WEBHOOK_TOKEN", "")
+PHONE_DEFAULT_COUNTRY = os.environ.get("PHONE_DEFAULT_COUNTRY", "+886")
+
 BROWSER_HEADLESS = True
 BROWSER_TIMEOUT = 30000
 

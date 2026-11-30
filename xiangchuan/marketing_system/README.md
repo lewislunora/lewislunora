@@ -61,9 +61,9 @@ export LINE_NOTIFY_TOKEN="your-line-token"    # LINE 即時通知（選擇性）
 
 進站訊息會寫入 `incoming_messages` 表並觸發即時通知，可用 `GET /api/incoming-messages` 查看。
 
-## 社群登入（Gmail / Facebook / LINE / Telegram）
+## 社群登入（Gmail / Facebook / LINE / Telegram / 國際手機）
 
-網頁版 `docs/login.html` 提供五種第三方登入（Gmail / Facebook / Instagram / LINE / Telegram），統一走 `/api/auth/*`，登入後以 httpOnly cookie `token` 識別身份（沿用 `users` 表）。`/api/auth/me` 可用 cookie 或 `?token=` 查詢目前使用者。
+網頁版 `docs/login.html` 提供第三方登入與手機 OTP，統一走 `/api/auth/*`，登入後以 httpOnly cookie `token` 識別身份（沿用 `users` 表）。`/api/auth/me` 可用 cookie、`?token=` 或 `Authorization: Bearer` 查詢目前使用者；後者給 GH Pages 靜態後台用。雙站架構見 `docs/SITE-ARCHITECTURE.md`。
 
 ### 環境變數
 
@@ -75,6 +75,7 @@ export LINE_NOTIFY_TOKEN="your-line-token"    # LINE 即時通知（選擇性）
 | Instagram | `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET` | 見下方「Instagram 設定」 |
 | LINE | `LINE_LOGIN_CHANNEL_ID`, `LINE_LOGIN_CHANNEL_SECRET` | 見下方「LINE 設定」（注意：與 LINE Notify 不同） |
 | Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | 見下方「Telegram 設定」 |
+| 國際手機 | `SMS_PROVIDER`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`（或 `SMS_WEBHOOK_URL`） | `SMS_PROVIDER=twilio` 或 `webhook`；未填寫時自動關閉 |
 
 ### 各平台後台設定步驟
 

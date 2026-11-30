@@ -48,6 +48,8 @@ tr:hover{background:rgba(0,212,255,.03)}
 .stat-card .label{font-size:.8rem;color:var(--muted);margin-top:4px}
 .empty{text-align:center;padding:40px;color:var(--muted)}
 .search{padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.9rem;width:200px}
+.bridge-ok{color:var(--green)}
+.bridge-off{color:var(--orange)}
 </style>
 <link rel="canonical" href="https://lewislunora.onrender.com/admin/panel.html">
 </head>
@@ -72,6 +74,7 @@ tr:hover{background:rgba(0,212,255,.03)}
     <a href="/admin/monetize.html">💰 變現設定（聯盟/斗內）</a>
     <a href="/admin/novel-create.html">📖 小說創作管理</a>
     <a href="index.html" style="margin-top:20px">← 回到首頁</a>
+    <div id="bridgeStatus" style="padding:14px 20px;font-size:.72rem"></div>
   </nav>
 
   <div class="main">
@@ -155,12 +158,16 @@ tr:hover{background:rgba(0,212,255,.03)}
   </div>
 </div>
 
+<script src="../js/site-bridge.js"></script>
 <script>
-const API = '';
+const API = window.SiteBridge ? SiteBridge.API : '';
+if (window.SiteBridge) SiteBridge.watchStatus(document.getElementById('bridgeStatus'));
 
 (async function checkAdmin() {
   try {
-    const r = await fetch(API + '/api/admin/check', { credentials: 'include' });
+    const r = window.SiteBridge
+      ? await SiteBridge.api('/api/admin/check')
+      : await fetch(API + '/api/admin/check', { credentials: 'include' });
     const d = await r.json();
     if (!d.admin) {
       alert('需要管理員權限');
@@ -204,11 +211,10 @@ function loadTab(tab) {
 }
 
 async function api(path, opts = {}) {
-  const r = await fetch(API + path, {
-    headers: { 'Content-Type': 'application/json', ...opts.headers },
-    credentials: 'include',
-    ...opts
-  });
+  const init = { headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }, ...opts };
+  const r = window.SiteBridge
+    ? await SiteBridge.api(path, init)
+    : await fetch(API + path, Object.assign({ credentials: 'include' }, init));
   if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.detail || e.message || r.statusText); }
   return r.json();
 }

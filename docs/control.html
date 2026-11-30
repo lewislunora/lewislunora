@@ -181,10 +181,11 @@ python3 xiangchuan/scripts/oc_control.py</pre>
 </div></div>
 <div id="toast"></div>
 
+<script src="js/site-bridge.js"></script>
 <script>
 (function(){
 'use strict';
-var API = /github\.io/i.test(location.hostname) ? 'https://lewislunora.onrender.com' : '';
+var API = window.SiteBridge ? SiteBridge.API : (/github\.io/i.test(location.hostname) ? 'https://lewislunora.onrender.com' : '');
 var me = null, pendingDeploy = null;
 
 function toast(msg, bad){
@@ -195,12 +196,14 @@ function toast(msg, bad){
 }
 async function api(path, opts){
   opts = opts || {};
-  var r = await fetch(API + path, {
+  var init = {
     method: opts.method || 'GET',
     headers: Object.assign({'Content-Type':'application/json'}, opts.headers || {}),
-    credentials: 'include',
     body: opts.body ? JSON.stringify(opts.body) : undefined
-  });
+  };
+  var r = window.SiteBridge
+    ? await SiteBridge.api(path, init)
+    : await fetch(API + path, Object.assign({ credentials: 'include' }, init));
   if(!r.ok){ var e = await r.json().catch(function(){return{};}); throw new Error(e.detail || e.message || r.statusText); }
   return r.json();
 }
@@ -208,13 +211,13 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c
 
 // ── 登入 ──
 (async function(){
-  if(API) document.getElementById('authMsg').textContent = '你正在鏡站，編輯功能會連到 Render 主站（第三方 Cookie 可能被瀏覽器擋住，建議直接用主站網址）。';
+  if(API) document.getElementById('authMsg').textContent = '你正在副站後台，所有讀寫都會透過 Bearer token 連到 Render 主站；斷線時操作會暫存並自動重送。';
   try{
     var d = await api('/api/admin/check');
     if(!d.admin) throw new Error('not admin');
     me = d.user; boot();
   }catch(e){
-    document.getElementById('authMsg').textContent = API ? '請到 Render 主站登入：' : '請登入管理員帳號。';
+    document.getElementById('authMsg').textContent = '請登入管理員帳號（管理方式與主站共用）：';
     document.getElementById('loginForm').style.display='block';
   }
 })();
@@ -223,6 +226,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
   e.preventDefault();
   try{
     var d = await api('/api/auth/login', {method:'POST', body:{email:document.getElementById('email').value, password:document.getElementById('password').value}});
+    if (window.SiteBridge) SiteBridge.setToken(d.token);
     var url = API + '/api/auth/set-cookie?token=' + encodeURIComponent(d.token) + '&next=' + encodeURIComponent('/control.html');
     location.href = url;
   }catch(err){ toast('登入失敗：'+err.message, true); }

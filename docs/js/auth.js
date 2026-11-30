@@ -17,8 +17,24 @@
   var AUTH_API = apiOrigin() + '/api/auth';
   var currentUser = null;
 
+  function storeToken(token) {
+    if (window.SiteBridge) window.SiteBridge.setToken(token);
+    else { try { window.localStorage.setItem('neo_token', token); } catch (e) {} }
+  }
+
   function api(path, opts) {
-    return fetch(AUTH_API + path, Object.assign({ credentials: 'include' }, opts || {}));
+    opts = opts || {};
+    var headers = Object.assign({}, opts.headers || {});
+    var token = window.SiteBridge ? window.SiteBridge.getToken() : '';
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch(AUTH_API + path, Object.assign({ credentials: 'omit' }, opts, { headers: headers }));
+  }
+
+  async function phoneConfig() {
+    try {
+      var res = await api('/phone/config');
+      return res.ok ? await res.json() : { enabled: false };
+    } catch (e) { return { enabled: false }; }
   }
 
   async function me() {
@@ -75,6 +91,8 @@
     SITE_BASE: siteBase(),
     me: me,
     providers: providers,
+    phoneConfig: phoneConfig,
+    storeToken: storeToken,
     logout: logout,
     updateAuthUI: updateAuthUI,
     get user() { return currentUser; }

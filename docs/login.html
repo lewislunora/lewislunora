@@ -69,7 +69,32 @@ input:focus{border-color:#f59e0b}
         <label>密碼</label><input id="login-pass" type="password" placeholder="你的密碼" autocomplete="current-password">
       </div>
 
+      <div id="phone-mode" style="display:none">
+        <label>手機號碼</label>
+        <div style="display:flex;gap:8px">
+          <select id="phone-cc" style="max-width:110px">
+            <option value="+886">🇹🇼 +886</option>
+            <option value="+86">🇨🇳 +86</option>
+            <option value="+81">🇯🇵 +81</option>
+            <option value="+82">🇰🇷 +82</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+65">🇸🇬 +65</option>
+            <option value="+852">🇭🇰 +852</option>
+            <option value="+60">🇲🇾 +60</option>
+            <option value="+84">🇻🇳 +84</option>
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+49">🇩🇪 +49</option>
+          </select>
+          <input id="phone-num" type="tel" inputmode="tel" placeholder="912345678" style="flex:1">
+        </div>
+        <button class="btn btn-ghost" id="btn-send-otp" style="margin-top:8px">傳送驗證碼</button>
+        <label>驗證碼</label><input id="phone-code" inputmode="numeric" maxlength="6" placeholder="6 位數字">
+        <button class="btn btn-primary" id="btn-verify-otp">驗證並登入</button>
+      </div>
+
       <button class="btn btn-primary" id="btn-submit">登入</button>
+      <div style="text-align:center;margin-top:10px"><a href="#" id="btn-mode-switch">✆ 改用手機登入</a></div>
       <div class="msg" id="auth-msg"></div>
       <p class="hint">登入即表示你同意我們的《使用條款》與《隱私權政策》</p>
     </div>
@@ -95,6 +120,7 @@ input:focus{border-color:#f59e0b}
   <div class="legal" data-auth="out">翔川 Neo｜曜科技 · 使用條款 · 隱私權政策</div>
 </main>
 
+<script src="js/site-bridge.js"></script>
 <script src="js/auth.js"></script>
 <script>
 (function () {
@@ -112,6 +138,7 @@ input:focus{border-color:#f59e0b}
   }
 
   function setToken(token) {
+    Auth.storeToken(token);
     window.location.href = Auth.API_ORIGIN + '/api/auth/set-cookie?token=' + encodeURIComponent(token) + '&next=' + encodeURIComponent(next);
   }
 
@@ -136,10 +163,19 @@ input:focus{border-color:#f59e0b}
     });
   }
 
+  var phoneMode = false;
+  function renderMode() {
+    document.getElementById('phone-mode').style.display = phoneMode ? 'block' : 'none';
+    document.getElementById('email-mode-login').style.display = (phoneMode || regMode) ? 'none' : 'block';
+    document.getElementById('email-mode-reg').style.display = (!phoneMode && regMode) ? 'block' : 'none';
+    document.getElementById('btn-submit').style.display = phoneMode ? 'none' : 'block';
+    document.getElementById('btn-mode-switch').textContent = phoneMode ? '✉ 改用 Email 登入' : '✆ 改用手機登入';
+    emailInput = document.getElementById(phoneMode ? 'phone-num' : 'login-email');
+  }
+
   function setRegMode(mode) {
     regMode = mode;
-    document.getElementById('email-mode-login').style.display = mode ? 'none' : 'block';
-    document.getElementById('email-mode-reg').style.display = mode ? 'block' : 'none';
+    renderMode();
     document.getElementById('btn-submit').textContent = mode ? '註冊並登入' : '登入';
     document.getElementById('sub-text').innerHTML = mode
       ? '已經有帳號？<a href="#" id="btn-toggle">登入</a>'
@@ -168,7 +204,55 @@ input:focus{border-color:#f59e0b}
   emailInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('btn-submit').click(); });
   document.getElementById('login-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('btn-submit').click(); });
 
+  function phoneValue() {
+    var raw = (document.getElementById('phone-num').value || '').replace(/[\s\-()]/g, '');
+    var cc = document.getElementById('phone-cc').value;
+    if (raw.indexOf('+') === 0) return raw;
+    if (raw.indexOf('00') === 0) return '+' + raw.slice(2);
+    if (raw.charAt(0) === '0') raw = raw.slice(1);
+    return cc + raw;
+  }
+
+  document.getElementById('btn-mode-switch').addEventListener('click', function (e) {
+    e.preventDefault();
+    phoneMode = !phoneMode;
+    renderMode();
+    showMsg('', true);
+  });
+  document.getElementById('btn-send-otp').addEventListener('click', function () {
+    showMsg('寄送中…', true);
+    window.SiteBridge.apiJSON('/api/auth/phone/send', {
+      method: 'POST', body: { phone: phoneValue() }
+    }).then(function (d) {
+      showMsg('驗證碼已寄送至 ' + d.phone, true);
+    }).catch(function (e) {
+      showMsg(e.message || '寄送失敗', false);
+    });
+  });
+  document.getElementById('btn-verify-otp').addEventListener('click', function () {
+    var code = (document.getElementById('phone-code').value || '').trim();
+    if (!/^\d{6}$/.test(code)) { showMsg('請輸入 6 位驗證碼', false); return; }
+    showMsg('驗證中…', true);
+    window.SiteBridge.apiJSON('/api/auth/phone/verify', {
+      method: 'POST', body: { phone: phoneValue(), code: code }
+    }).then(function (d) {
+      setToken(d.token);
+    }).catch(function (e) {
+      showMsg(e.message || '驗證失敗', false);
+    });
+  });
+  ['phone-num', 'phone-code'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      if (id === 'phone-num') document.getElementById('btn-send-otp').click();
+      else document.getElementById('btn-verify-otp').click();
+    });
+  });
+
   Auth.providers().then(renderButtons);
+  Auth.phoneConfig().then(function (c) {
+    if (!c.enabled) document.getElementById('btn-mode-switch').style.display = 'none';
+  });
   setRegMode(false);
   Auth.me().then(function (u) {
     if (u) {

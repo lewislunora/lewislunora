@@ -436,6 +436,19 @@ CREATE TABLE IF NOT EXISTS social_identities (
             UNIQUE(provider, provider_id)
         );
 
+        CREATE TABLE IF NOT EXISTS phone_otps (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            phone TEXT NOT NULL,
+            code_hash TEXT NOT NULL,
+            salt TEXT NOT NULL,
+            ip TEXT DEFAULT '',
+            attempts INTEGER DEFAULT 0,
+            consumed INTEGER DEFAULT 0,
+            expires_at TEXT NOT NULL,
+            created_at TEXT DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_phone_otps_phone ON phone_otps(phone, created_at);
+
         CREATE TABLE IF NOT EXISTS licenses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             code TEXT NOT NULL UNIQUE,
@@ -728,7 +741,8 @@ CREATE TABLE IF NOT EXISTS social_identities (
     # Migration: add missing columns
     for col, col_def in [("email", "TEXT DEFAULT ''"), ("salt", "TEXT DEFAULT ''"), ("token", "TEXT DEFAULT ''"),
                          ("name", "TEXT DEFAULT ''"), ("avatar", "TEXT DEFAULT ''"), ("bio", "TEXT DEFAULT ''"),
-                         ("is_bot", "INTEGER DEFAULT 0"), ("persona", "TEXT DEFAULT ''")]:
+                         ("is_bot", "INTEGER DEFAULT 0"), ("persona", "TEXT DEFAULT ''"),
+                         ("phone_e164", "TEXT DEFAULT ''"), ("phone_verified", "INTEGER DEFAULT 0")]:
         try:
             conn.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
         except sqlite3.OperationalError:
@@ -753,6 +767,7 @@ CREATE TABLE IF NOT EXISTS social_identities (
         conn.execute("ALTER TABLE incoming_messages ADD COLUMN is_spam INTEGER DEFAULT 0")
     except sqlite3.OperationalError:
         pass
+    conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone_e164) WHERE phone_e164 != ''")
     conn.commit()
     conn.close()
 

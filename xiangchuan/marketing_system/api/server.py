@@ -54,6 +54,7 @@ from ..services.analytics import track_async, summary as analytics_summary
 from ..services.story_generator import AIStoryGenerator
 from ..services.serial_novel import SerialNovelEngine, free_chapter_limit
 from ..services import ai_tools, personal_tools as personal
+from ..services import phone_auth
 
 app = FastAPI(
     title="翔川 Neo｜曜科技 行銷自動化系統",
@@ -1228,6 +1229,15 @@ class AuthLogin(BaseModel):
     password: str
 
 
+class PhoneSend(BaseModel):
+    phone: str
+
+
+class PhoneVerify(BaseModel):
+    phone: str
+    code: str
+
+
 class LicenseGenerateRequest(BaseModel):
     plan: str = "pro"
     count: int = 1
@@ -1278,6 +1288,92 @@ def auth_me(request: Request, token: str = ""):
     if not u:
         raise HTTPException(401, "未登入")
     return _user_dict(u)
+
+
+@app.get("/api/auth/phone/config")
+def phone_config():
+    """讓前台決定是否顯示手機登入，避免在用戶端硬編碼。"""
+    return {
+        "enabled": phone_auth.is_configured(),
+        "provider": phone_auth.SMS_PROVIDER,
+        "default_country": phone_auth.PHONE_DEFAULT_COUNTRY,
+    }
+
+
+@app.post("/api/auth/phone/send")
+def phone_send(body: PhoneSend, request: Request):
+    if not phone_auth.is_configured():
+        raise HTTPException(503, "手機登入尚未開放")
+    try:
+        phone = phone_auth.normalize_phone(body.phone)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    ip = (request.headers.get("x-forwarded-for")
+          or (request.client.host if request.client else "")).split(",")[0].strip()
+    if not phone_auth.can_send(phone, ip):
+        raise HTTPException(429, "請稍後再索取驗證碼")
+    code = phone_auth.issue(phone, ip)
+    try:
+        phone_auth.send_sms(phone, code)
+    except Exception as e:
+        execute("DELETE FROM phone_otps WHERE phone=? AND consumed=0", (phone,))
+        logger.warning(f"phone sms failed: {e}")
+        raise HTTPException(502, f"簡訊寄送失敗: {e}")
+    return {"ok": True, "phone": phone_auth.masked(phone), "expires_in": phone_auth.OTP_TTL_SECONDS}
+
+
+@app.post("/api/auth/phone/verify")
+def phone_verify(body: PhoneVerify, request: Request):
+    if not phone_auth.is_configured():
+        raise HTTPException(503, "手機登入尚未開放")
+    try:
+        phone = phone_auth.normalize_phone(body.phone)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    ok, err = phone_auth.verify(phone, body.code)
+    if not ok:
+        raise HTTPException(400, err)
+
+    owner = fetch_one("SELECT id FROM users WHERE phone_e164=?", (phone,))
+    if owner:
+        user = fetch_one("SELECT id, token, is_active FROM users WHERE id=?", (owner["id"],))
+        if not user or not user["is_active"]:
+            raise HTTPException(403, "此帳號已停用")
+        execute("INSERT OR IGNORE INTO social_identities (user_id, provider, provider_id) VALUES (?,?,?)",
+                (owner["id"], "phone", phone))
+    else:
+        profile = {"provider_id": phone, "name": "用戶" + phone[-4:], "email": "", "avatar": ""}
+        try:
+            user = _login_or_register("phone", profile)
+            execute("UPDATE users SET phone_e164=?, phone_verified=1 WHERE id=? AND phone_e164=''",
+                    (phone, user["id"]))
+        except Exception as e:
+            if "UNIQUE" in str(e).upper():
+                raise HTTPException(400, "此手機已綁定其他帳號")
+            raise
+    resp = JSONResponse({"ok": True, "token": user["token"], "phone": phone_auth.masked(phone)})
+    _set_token_cookie(resp, user["token"], request)
+    return resp
+
+
+@app.post("/api/auth/phone/link")
+def phone_link(body: PhoneVerify, request: Request):
+    """已登入使用者把手機綁到同一個帳號（不建立新帳號）。"""
+    user = _require_user(request)
+    try:
+        phone = phone_auth.normalize_phone(body.phone)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    ok, err = phone_auth.verify(phone, body.code)
+    if not ok:
+        raise HTTPException(400, err)
+    owner = fetch_one("SELECT id FROM users WHERE phone_e164=?", (phone,))
+    if owner and owner["id"] != user["id"]:
+        raise HTTPException(400, "此手機已綁定其他帳號")
+    execute("UPDATE users SET phone_e164=?, phone_verified=1 WHERE id=?", (phone, user["id"]))
+    execute("INSERT OR IGNORE INTO social_identities (user_id, provider, provider_id) VALUES (?,?,?)",
+            (user["id"], "phone", phone))
+    return {"ok": True, "phone": phone_auth.masked(phone)}
 
 
 PLAN_LIMITS = {
@@ -1544,7 +1640,14 @@ def auth_providers(request: Request):
         if p == "telegram":
             item["authorize_url"] = f"{base}/api/auth/telegram/start"
         providers.append(item)
-    return {"providers": providers, "email_password": True}
+    return {
+        "providers": providers,
+        "email_password": True,
+        "phone": {
+            "enabled": phone_auth.is_configured(),
+            "default_country": phone_auth.PHONE_DEFAULT_COUNTRY,
+        },
+    }
 
 
 def _login_or_register(provider, profile):
@@ -2205,7 +2308,15 @@ def upvote_thread(thread_id: int):
 
 
 def _current_user(request: Request, token: str = ""):
-    """從 cookie 或 query token 取得目前登入使用者。未登入回傳 None。"""
+    """從 Bearer header、cookie 或 query token 取得登入使用者。
+
+    Bearer 是給 GH Pages 靜態後台用的：跨站第三方 Cookie 常被瀏覽器擋，
+    但 localStorage 的 token 可以透過 header 穩定帶過來。
+    """
+    if not token:
+        auth = request.headers.get("authorization", "")
+        if auth.lower().startswith("bearer "):
+            token = auth[7:].strip()
     if not token:
         token = request.cookies.get("token", "")
     if not token:
