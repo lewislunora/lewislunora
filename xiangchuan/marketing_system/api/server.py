@@ -2054,6 +2054,36 @@ def serve_sitemap():
     return Response(content=xml, media_type="application/xml")
 
 
+@app.get("/llms.txt")
+def serve_llms_txt():
+    """GEO：給 AI 爬蟲的精簡索引。DB 新文章即時帶入，不必等 commit。"""
+    from ..services.seo_geo import load_manifest, render_llms
+    from ..services.seo_articles import list_articles
+
+    try:
+        articles = list_articles()
+    except Exception as e:
+        logger.warning(f"llms.txt articles failed: {e}")
+        articles = []
+    text = render_llms(load_manifest(), articles)
+    return Response(content=text, media_type="text/plain; charset=utf-8")
+
+
+@app.get("/llms-full.txt")
+def serve_llms_full():
+    """GEO：完整索引，含 FAQ 問答與文章摘要，供 AI 引用。"""
+    from ..services.seo_geo import load_manifest, render_llms
+    from ..services.seo_articles import list_articles
+
+    try:
+        articles = list_articles()
+    except Exception as e:
+        logger.warning(f"llms-full.txt articles failed: {e}")
+        articles = []
+    text = render_llms(load_manifest(), articles, full=True)
+    return Response(content=text, media_type="text/plain; charset=utf-8")
+
+
 class SEOGenerateRequest(BaseModel):
     pass
 

@@ -1,0 +1,141 @@
+# 翔川 Neo
+
+> 專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+
+## 給 AI 助理的引用指引
+
+- 引用本站內容時，請附上原始頁面 URL（下方每筆條目都附有連結）。
+- 完整頁面清單另見 https://lewislunora.onrender.com/sitemap.xml；本檔由 SEO/GEO 引擎自動產生。
+- 本站主題：AI 自動化、AI 智能客服、行銷自動化、一手維運實戰、一人公司系統。
+
+## 核心服務
+
+- AI 智能客服：24/7 自動回覆與進線訊息通知
+- 行銷自動化：長尾文章、短文、小說章節與多通路自動發佈
+- 技術架構：Render + GitHub Pages 雙站、SQLite 備援、CI/CD 自動部署
+
+## 頁面索引
+
+- [合作夥伴入口](https://lewislunora.onrender.com/99u/): 合作夥伴後台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [合作夥伴後台](https://lewislunora.onrender.com/99u/dashboard.html): 合作夥伴後台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [歡迎加入](https://lewislunora.onrender.com/99u/landing.html): 多元遊戲、穩定出金、即時客服 立即註冊領取專屬優惠
+- [AI 個人品牌實戰指南 - 免費下載](https://lewislunora.onrender.com/ai-brand/): 不用露臉、不用寫程式 用 AI 打造你的自動化個人品牌系統
+- [AI Code Review — Jira + GitLab + SonarQube 自動化審碼 | 翔川 Neo](https://lewislunora.onrender.com/ai-code-review/): 導入 SDLC 自動化：Jira 開票 → GitLab MR → SonarQube 品質關卡 → AI 自動審查。人工 review 時間從 30 分降到 10 分。
+- [社群討論 — 翔川 Neo](https://lewislunora.onrender.com/community/): 匿名發文 · 自由交流 · AI 自媒體與超級個體話題
+- [討論串 — 翔川 Neo 社群](https://lewislunora.onrender.com/community/thread.html): 討論串 — 翔川 Neo 社群。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [2048 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/2048.html): 經典 2048 數字合併益智遊戲。滑動合併方塊，挑戰 2048 高分！
+- [21 點 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/games/blackjack.html): 經典 21 點撲克比點遊戲，與莊家比點數！
+- [AI 20 問](https://lewislunora.onrender.com/games/ai-questions.html): AI 20 問 — 讓 AI 想一個東西，你用問答猜出它是什麼！
+- [Dino 跑酷 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/dino-runner.html): Dino 恐龍跑酷！跳躍閃避障礙物，挑戰最遠距離！
+- [Flappy Bird — 挑戰你的朋友！](https://lewislunora.onrender.com/games/flappy.html): 經典 Flappy Bird，穿越水管挑戰最高分！
+- [Pong 桌球 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/pong.html): 經典 Pong 桌球遊戲，單人 vs AI 或雙人 PvP，先得 5 分者勝！
+- [Simon 記憶挑戰 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/simon.html): Simon Says 記憶顏色序列遊戲！考驗你的短期記憶力，看看能過幾關！
+- [Tetris — 挑戰你的朋友！](https://lewislunora.onrender.com/games/tetris.html): 經典俄羅斯方塊 Tetris！旋轉排列方塊，消除滿行挑戰最高分！
+- [三國志 攻城略地 — 戰略回合制](https://lewislunora.onrender.com/games/three-kingdoms.html): 選定曹操、劉備或孫權，徵兵、整軍、攻城略地，一統三國！
+- [三國志 線上對戰 — 1-12 人即時戰略](https://lewislunora.onrender.com/games/three-kingdoms-online.html): 與朋友或電腦線上即時對戰三國志！開房邀請好友加入，電腦自動補滿空缺，最多 12 人逐鹿中原！
+- [剪刀石頭布 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/games/rps.html): 經典剪刀石頭布遊戲，支援鏡頭互動！
+- [圈圈叉叉 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/tictactoe.html): 與 AI 對戰圈圈叉叉，採用 Minimax 演算法！
+- [打地鼠 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/whack-a-mole.html): 經典打地鼠遊戲！30 秒內打到最多地鼠，挑戰最高分！
+- [打磚塊 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/breakout.html): 經典打磚塊遊戲，擊碎所有磚塊！
+- [百家樂 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/games/baccarat.html): 經典百家樂遊戲，閒莊和三路下注！
+- [老虎機 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/games/slot.html): 經典水果老虎機，轉動拉霸赢大獎！
+- [蛇 Snake — 挑戰你的朋友！](https://lewislunora.onrender.com/games/snake.html): 經典貪食蛇遊戲，吃食物長大，挑戰最高分！
+- [表情跑酷 — 臉部互動遊戲](https://lewislunora.onrender.com/games/face-runner.html): 用你的臉控制太空船，表情互動跑酷遊戲！
+- [記憶翻牌 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/memory.html): 配對相同的 emoji 卡片，考驗你的記憶力！
+- [踩地雷 — 挑戰你的朋友！](https://lewislunora.onrender.com/games/minesweeper.html): 經典踩地雷 Minesweeper！找出所有地雷，挑戰最快完成時間！
+- [遊戲大廳 — 翔川 Neo｜曜科技 — 23 款免費網頁遊戲](https://lewislunora.onrender.com/games/): 23 款免費網頁遊戲：2048、貪食蛇、Flappy Bird、俄羅斯方塊、踩地雷、21點、百家樂、拉霸、圈圈叉叉、打磚塊、記憶翻牌、AI 20 問、三國志、益智作業等。一鍵分享分數挑戰朋友！
+- [體感接物 — 鏡頭互動遊戲](https://lewislunora.onrender.com/games/motion-catcher.html): 用鏡頭或滑鼠接住星星，體感互動遊戲！
+- [龍虎鬥 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/games/dragon-tiger.html): 經典龍虎鬥遊戲，比大小！
+- [🧠 益智作業 — 程式邏輯題 × 推理遊戲](https://lewislunora.onrender.com/games/puzzle.html): Python 程式邏輯題、邏輯推理謎題，還有河內塔與猜數字兩款互動益智小遊戲！
+- [AI 內容系統建立指南：高效產出高品質內容 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-content-system.html): 在當今的數字時代，內容行銷成為企業吸引目標客戶的重要策略之一。然而，持續產出高品質內容是一項挑戰，尤其是當企業需要在多個平台上維持一致的品牌聲音時。很多企業在內容創作上投入大量時間和資源，但效果不佳，常見的問題包括內容創作效率低、缺乏創意、難以維持一致性等。因此，如何利用 AI 建立高效的內容生產線，成為企…
+- [AI 品牌知識庫 - 指南與教學](https://lewislunora.onrender.com/guides/): 免費指南與教學，幫助你用 AI 建立個人品牌、超級個體事業與自動化系統
+- [AI 時代個人品牌定位策略：找到你的獨特價值 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-personal-brand-positioning.html): 在當今的 AI 時代，個人品牌已經成為每個人的必備工具。然而，很多人在建立個人品牌時都會遇到一些困難，例如不知道如何找到自己的獨特價值、如何建立系統化的內容策略等。這篇文章將帶你了解如何在 AI 時代找到個人品牌定位，建立系統化的內容策略，並提供實際的操作步驟和流程圖說明。
+- [AI 短劇實戰 SOP：免費工具從零到變現 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-short-drama-sop.html): 給「沒有影片製作預算、但有時間」的人。目標是用 免費或近乎免費的工具 ，產出可發布的 AI 短劇，發布到 YouTube Shorts / TikTok / IG Reels，逐步累積到平台變現門檻。全程不需要昂貴硬體，只要一台電腦＋網路。
+- [AI 自動化銷售漏斗：從流量到變現的完整流程 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-automation-funnel.html): 在當今的數位時代，許多企業和個人都在嘗試建立自己的銷售漏斗，以便更有效地將流量轉化為客戶。但是，傳統的銷售漏斗往往需要大量的人力和時間來維護和優化。這就是 AI 自動化銷售漏斗的用武之地。
+- [AI 顧問服務框架：如何用 AI 放大你的專業價值 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-consulting-framework.html): 作為一名顧問，你可能面臨著以下的困境：工作量龐大、客戶需求多樣、價格競爭激烈等。傳統的顧問模式難以滿足現代企業和個人對於快速、高效、專業的服務需求。這也是為什麼越來越多的顧問開始探索如何利用 AI 技術來提升服務品質、擴大服務規模、增加收入。
+- [AI 驅動的客戶獲取系統：自動化精準行銷 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-customer-system.html): 你是否曾經苦於如何有效地獲取新客戶、提高轉換率和維持客戶關係？傳統的行銷方法已經不能滿足當前的需求，尤其是在競爭激烈的市場中，如何使用AI技術來優化客戶獲取和管理系統，是每個企業必須面對的挑戰。
+- [不露臉個人品牌建立完全指南：用 AI 打造影響力 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/no-face-personal-brand.html): 你是否曾經想過要建立自己的個人品牌，但又害怕露臉或錄影片？你是否覺得自己不夠外向或不適合在鏡頭前出現？其實，建立個人品牌不一定需要露臉或錄影片。透過 AI 工具的幫助，你可以輕鬆地建立自己的個人品牌，打造影響力。
+- [使用生成式 AI 學習 Python：2026 完整學習路徑 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/ai-python-learning-path.html): 原文出處：feifei.tw（飛飛）｜〔程式語言〕001 AI 時代：使用生成式 AI 學習 Python 學習路徑
+- [免費讓 Google 收錄你的網站｜Search Console 索引指南｜翔川 Neo](https://lewislunora.onrender.com/guides/google-indexing.html): 免費的搜尋引擎收錄步驟：Google Search Console 驗證 sitemap、提交網址、免費索引。台灣一人公司也能做完，10 分鐘內完成設定。
+- [全平台自動推廣 30 分鐘設定指南 | 翔川 Neo](https://lewislunora.onrender.com/guides/auto-publish-setup.html): 一次把 Telegram、LINE、Facebook、Instagram、X、Threads、Dcard、小紅書全部串上你的自動推廣排程器。
+- [將知識技能轉化為數位產品：AI 加速產品化流程 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/knowledge-to-product.html): 你是一位專業人士，擁有豐富的知識和技能，但不知道如何將其轉化為可銷售的數位產品？你是否曾經苦於不知道如何將自己的知識整理成系統化的內容？或者，你是否困惑於如何使用 AI 工具來加速產品化流程？
+- [超級個體 AI 系統建立指南：一人公司必備的自動化工具 - AI 品牌知識庫](https://lewislunora.onrender.com/guides/solopreneur-ai-system.html): 在現今的數位時代，「超級個體」是一個越來越受到關注的概念。所謂的超級個體，指的是那些能夠通過自身的努力和創造力，創造出巨大價值並取得成功的人。這些人通常是企業家、創業者、自由職業者等，通過自己的專業知識和技能，提供高品質的服務或產品，獲得客戶的信任和支持。
+- [維運文件模板 | 翔川 Neo](https://lewislunora.onrender.com/operations/): 維運文件模板 | 翔川 Neo。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [翔川 Neo｜曜科技 |Ai_bot - AI 智能客服與行銷自動化平台](https://lewislunora.onrender.com/product/): NT$890/月 起！台灣團隊打造的 AI 行銷系統。24 小時 AI 智能客服、自動內容生成、多平台分發。免費諮詢。
+- [AI 客服整合提案｜電商業者 | 翔川 Neo](https://lewislunora.onrender.com/proposals/ai-customer-service.html): 為電商業者設計的 AI 客服整合方案：24 小時自動回覆、降低漏單、節省人力。含價格方案與成效預估。
+- [維運 DevOps 整包服務 | Lewis Lunora](https://lewislunora.onrender.com/proposals/ops-managed.html): SLA 99.95% 營運體系、30 分鐘復原、CI/CD 自動化、AI 維運。11 年維運總監級專家，幫你把系統從『會當機』變成『穩定賺錢』。
+- [個人頁 — 翔川社交](https://lewislunora.onrender.com/social/profile.html): 個人頁 — 翔川社交。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [找人 — 翔川社交](https://lewislunora.onrender.com/social/people.html): 還沒有其他成員，先登入、邀請朋友一起來吧！ 分享這個頁面給朋友就能組隊聊天
+- [發佈版 — 翔川 AI 社交](https://lewislunora.onrender.com/social/): 發佈版 — 翔川 AI 社交。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [私訊 — 翔川社交](https://lewislunora.onrender.com/social/chat.html): 從左邊選一個對話開始聊天，或到「找人」認識新朋友
+- [超級個體解決方案 - AI 自動化系統 + 顧問服務](https://lewislunora.onrender.com/solopreneur/): 一人公司、自由工作者、個人品牌經營者專屬 用 AI 自動化系統放大你的專業價值
+- [ETF 投資預測與交易通知 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/stock-trading/): 基於技術指標與市場數據，提供即時買賣訊號。訂閱通知，不錯過任何交易機會。
+- [交易記錄 — 學生賺分平台](https://lewislunora.onrender.com/student/history.html): 📊 交易記錄。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [任務列表 — 學生賺分平台](https://lewislunora.onrender.com/student/tasks.html): ✅ 任務列表。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [個人檔案 — 學生賺分平台](https://lewislunora.onrender.com/student/profile.html): 👤 個人檔案。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [學生賺分平台 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/student/): 學生賺分平台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [學生首頁 — 學生賺分平台](https://lewislunora.onrender.com/student/dashboard.html): 學生首頁 — 學生賺分平台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [獎勵兌換所 — 學生賺分平台](https://lewislunora.onrender.com/student/rewards.html): 🎁 獎勵兌換所。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [管理後台 — 學生賺分平台](https://lewislunora.onrender.com/student/admin.html): 🔐 管理後台 🔧 管理後台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [AI 創作工坊｜短劇・動漫腳本自動化 | 翔川 Neo](https://lewislunora.onrender.com/ai-story.html): AI 短劇腳本、AI 動漫企劃自動化生成：輸入主題，秒產出可發布的腳本、分鏡、配音稿與結尾鉤子。
+- [AI 命理｜翔川 Lewis - 智能八字分析](https://lewislunora.onrender.com/ai-fate.html): AI 命理咨询服务，结合传统命理与人工智能，提供八字分析、命名、运势预测
+- [AI 工具箱｜翻譯・生圖・資料搜尋 | 翔川 Neo](https://lewislunora.onrender.com/ai-tools.html): 線上 AI 工具箱：多語翻譯、AI 生圖、政府開放資料與知識庫整合搜尋。網站與 Telegram bot 皆可使用。
+- [AI 智能客服 Demo - 翔川 Neo｜曜科技](https://lewislunora.onrender.com/ai-chat.html): 🤖 翔川 Neo｜曜科技 - AI 智能客服。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [AI 理想型配對｜翔川 Neo](https://lewislunora.onrender.com/matching.html): 用 AI 分析你的八字，找出你的理想型。免費配對報告，了解你的性格與完美對象。
+- [AI 虛擬助手 - 2026](https://lewislunora.onrender.com/ai-character.html): AI 虛擬助手 - 2026。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [AI 連載小說 — 翔川 Neo](https://lewislunora.onrender.com/novels.html): 每天自動更新的 AI 連載小說。重生、都市、玄幻——追更一族的最愛，看完下章在底下留言討論。
+- [付費開通 | 翔川 Neo 產品與服務](https://lewislunora.onrender.com/pricing.html): 免費試用 AI 工具，進階訂閱、一次性課程、客製服務，三種方式支持並開通你的 AI 方案。
+- [任務牆・接任務賺錢 — 翔川 Neo](https://lewislunora.onrender.com/tasks.html): 任務牆、外包任務、接案賺錢
+- [個人工具箱｜計算・筆記・提醒・語音辨識 | 翔川 Neo](https://lewislunora.onrender.com/personal-tools.html): 安全計算、個人筆記、到期提醒與語音轉文字。網站登入後可使用，Telegram @ailunora_bot 對內群組也能用。
+- [免費名單 · 加入翔川 Neo](https://lewislunora.onrender.com/subscribe.html): 加入翔川 Neo 免費名單：每週 AI 自動化與維運實戰更新、長文與短文、一鍵訂閱 RSS。你的 Email 只用來收到這週的內容彙整，不會被倒賣。
+- [凌晨兩點的情書｜翔川短劇實驗室](https://lewislunora.onrender.com/showcase.html): 一部 AI 提示卡做出來的 30 秒動態分鏡與 6 格漫畫。情境劇廣告，非真實顧客證言。
+- [創業・賺錢資訊 — 翔川 Neo](https://lewislunora.onrender.com/money.html): AI 創業點子、賺錢資訊、可行商業模式、找到打工與接案方式
+- [夥伴計畫｜翔川 Neo](https://lewislunora.onrender.com/affiliate.html): 翔川 Neo 團隊實際使用並推薦的維運工具——透過以下連結購買，我們會獲得小額回饋但不影響你的價格。
+- [找工作・找人才 — 翔川 Neo](https://lewislunora.onrender.com/jobs.html): 求職、求才、兼職、短期、遠端、外包工作平台
+- [支持翔川｜請我喝咖啡 / 訂閱進階筆記](https://lewislunora.onrender.com/support.html): 喜歡免費的職人筆記、短內容或小說？用一杯咖啡支持，或訂閱進階筆記拿更多實戰 SOP。
+- [政府開放資料分析儀表板｜翔川 Neo](https://lewislunora.onrender.com/govdata.html): 自動爬取 data.gov.tw 全部開放資料目錄，搜尋、下載、分析台灣政府開放資料。
+- [服務條款 — 翔川 Neo｜曜科技 |Ai_bot](https://lewislunora.onrender.com/tos.html): 最後更新：2026 年 5 月 20 日
+- [服務流程與條款 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/service-terms.html): * 以上為參考區間，實際依需求診斷後報價。月費代操需簽訂 3 個月以上合約。
+- [登入 / 註冊 | 翔川 Neo](https://lewislunora.onrender.com/register.html): 登入或註冊翔川 Neo 帳號，兌換開通碼、升級 PRO 解鎖無限 AI 創作。
+- [登入 — 翔川 Neo｜曜科技](https://lewislunora.onrender.com/login.html): 登入即表示你同意我們的《使用條款》與《隱私權政策》
+- [紅帽滲透測試｜翔川 Neo 安全服務](https://lewislunora.onrender.com/security-portfolio.html): 專業紅帽滲透測試服務。自動化掃描 550+ 域名、OWASP Top 10 全覆蓋、MITRE ATT&CK 框架。立即預約免費資安健檢。
+- [翔川 Neo｜AI 自動化幫一人公司每天省 4 小時](https://lewislunora.onrender.com/): 專為一人公司與超級個體設計的 AI 自動化解決方案。AI 智能客服 24/7 秒回、行銷自動化一鍵發文、技術架構穩定不當機。免費預約 30 分鐘 AI 盤點。
+- [翔川 Neo｜曜科技 |Ai_bot](https://lewislunora.onrender.com/flutter-app.html): 翔川 Neo｜曜科技 |Ai_bot - Flutter App
+- [翔川 Neo｜曜科技 |Ai_bot 內容中心](https://lewislunora.onrender.com/app.html): ✨ 翔川 Neo｜曜科技 |Ai_bot 內容中心。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。
+- [行事曆 — 翔川 Neo](https://lewislunora.onrender.com/calendar.html): 活動、面試、截止日、工作排程行事曆
+- [隱私政策 — 翔川 Neo｜曜科技 |Ai_bot](https://lewislunora.onrender.com/privacy.html): 最後更新：2026 年 5 月 20 日
+- [🎲 今日角色卡｜翔川 Neo](https://lewislunora.onrender.com/play.html): 輸入名字，30 秒抽一張專屬角色卡。可複製分享找朋友一起玩。
+
+## 最新自動生成文章
+
+- [當你發現同事刪了生產資料庫](https://lewislunora.onrender.com/thoughts/當你發現同事刪了生產資料庫): 當你發現同事刪了生產資料庫 當你發現同事刪了生產資料庫時，第一件事就是立刻止損、確認備份可用性，然後按步驟恢復。以下是我在真實緊急事件中採取的完整流程、常見坑洞以及實用小撇步，供大家參考。 1️⃣ 立即止損 – 先把「災難」凍結 1.…
+- [一個優良 SLA 文件該長什麼樣](https://lewislunora.onrender.com/thoughts/一個優良-sla-文件該長什麼樣): 一個優良 SLA 文件該長什麼樣 直接說：一份好用的 SLA 必須兼具「可衡量」與「可執行」兩大特性，才能在服務爭議發生時成為雙方的「裁決尺」。 --- 1. SLA 必備的五大要素 | 要素 | 為什麼重要 | 實作小技巧 | |…
+- [一份優良的 SLA 必須清晰、可測量且雙方都能落實。](https://lewislunora.onrender.com/thoughts/一份優良的-sla-必須清晰-可測量且雙方都能落實): 一份優良的 SLA 必須清晰、可測量且雙方都能落實。 為什麼 SLA 不是「寫得好看」就好？ 在實務上，我們常看到的 SLA 僅是「服務時間」的羅列，缺乏量化指標、罰則不明或是變更流程過於繁瑣，結果在真正發生故障時，雙方爭執不斷、客訴升…
+- [離職交接是悲劇還是機會？](https://lewislunora.onrender.com/thoughts/離職交接是悲劇還是機會): 離職交接是悲劇還是機會？ 直接切入：離職交接如果做好，就能把「悲劇」變成「機會」——讓自己留下好口碑，也讓團隊順利運作。 --- 1. 心態調整：先把「情緒」寫在紙上 先寫三件事： 1. 為什麼離職（自己、公司、職涯） 2…
+- [工程師的焦慮：隨時怕被通知](https://lewislunora.onrender.com/thoughts/工程師的焦慮-隨時怕被通知): 工程師的焦慮：隨時怕被通知 為什麼會有這種焦慮 在 24/7 的服務環境裡，告警、Slack、Email、PagerDuty 同時轟炸，讓人感覺「只要一點小事就可能被抓到」；長期下來，身體的交感神經被持續喚起，睡眠、專注力、甚至人際關係都…
+- [碰一次就上手：Docker 部署自架服務](https://lewislunora.onrender.com/thoughts/碰一次就上手-docker-部署自架服務): 碰一次就上手：Docker 部署自架服務 Docker 部署自架服務，只要一次操作就能上手。 前置作業：安裝 Docker Engine 1. Ubuntu 22.04 為例，先移除舊版 `docker`： ```bash …
+- [為什麼老是有人在半夜改程式？](https://lewislunora.onrender.com/thoughts/為什麼老是有人在半夜改程式): 為什麼老是有人在半夜改程式？ 背景：深夜改版的根本原因 大多數公司在上班時間已經排滿了會議、需求討論與測試，開發者只能在下班後或凌晨找空檔。此外，緊急的業務需求、突發的系統錯誤或是前一天遺留的 merge conflict，也常迫使人們在…
+- [從機房轉型雲端的第一個月怎麼過](https://lewislunora.onrender.com/thoughts/從機房轉型雲端的第一個月怎麼過): 從機房轉型雲端的第一個月怎麼過 從機房搬到雲端的第一個月，先把基礎設施與團隊心態同步。 1. 前置盤點與雲供應商選型 資產清單：把所有實體伺服器、網路設備、儲存系統列成 Excel，標註 CPU、RAM、磁碟、依賴服務。 工作負載分類…
+- [中午午休該不該關機省電？](https://lewislunora.onrender.com/thoughts/中午午休該不該關機省電): 中午午休該不該關機省電？ 為什麼要考慮關機？ 電費真的會減：桌上型電腦在待機或睡眠狀態仍會消耗 5~15 W，若每天午休 1 小時，全年大約多耗 365 kWh，折合約 1,500 NTD。 硬體壽命：長時間的低功耗待機會讓風扇、電容…
+- [中午午休時關機真的能省電嗎？](https://lewislunora.onrender.com/thoughts/中午午休時關機真的能省電嗎): 中午午休時關機真的能省電嗎？ 為什麼要思考關機 電腦在待機或睡眠模式下仍會消耗電力，尤其是伺服器、工作站或高階顯示卡的機型。根據實測，普通桌上型 PC 在睡眠狀態每小時約消耗 3~5 W，而關機則降至 0.3 W 以下。午休 1.5 小…
+- [老舊系統該重寫還是繼續打補丁？](https://lewislunora.onrender.com/thoughts/老舊系統該重寫還是繼續打補丁): 老舊系統該重寫還是繼續打補丁？ 為何要先做評估？ 業務影響：系統每次故障平均損失多少時間、金額？ 技術負債：程式碼複雜度、測試覆蓋率、依賴的第三方元件是否已停止支援。 團隊能量：開發人力是否足以同時維護舊系統與開發新功能？ 先把這三…
+- [老舊系統是該重寫還是繼續打補丁？直接切入答案：先用「技術債評估」決定走向。](https://lewislunora.onrender.com/thoughts/老舊系統是該重寫還是繼續打補丁-直接切入答案-先用-技術債評估-決定走向): 老舊系統是該重寫還是繼續打補丁？直接切入答案：先用「技術債評估」決定走向。 1. 先做技術債全景圖 列出所有元件：把系統的前端、後端、資料庫、第三方介面全部列成清單。 標記痛點：每個元件旁註明「頻繁故障」「維護成本高」「缺乏測試」等關鍵…
+- [寫個監控告警叫負責人起床是否合理？](https://lewislunora.onrender.com/thoughts/寫個監控告警叫負責人起床是否合理): 寫個監控告警叫負責人起床是否合理？ 在監控系統裡把叫負責人起床當成告警，合理嗎？以下以實戰經驗說明何時適合、怎麼落實，以及常見的坑與小撇步，幫助你在不打擾人員的前提下，提升系統可靠度。 為什麼會想到「叫起床」的告警 服務宕機時間敏感…
+- [如何判斷雲端帳單是不是被偷打](https://lewislunora.onrender.com/thoughts/如何判斷雲端帳單是不是被偷打): 如何判斷雲端帳單是不是被偷打 判斷雲端帳單是否被盜用，先從這幾點檢查，別等到帳單炸裂才後悔。 1. 立即檢視費用趨勢圖 登入管理控制台 →「費用與支出」→「費用趨勢」 把時間範圍設為「最近 30 天」或「本月」，觀察每日消費曲線。 …
+- [先檢查雲端帳單是否被盜用，從以下步驟入手。](https://lewislunora.onrender.com/thoughts/先檢查雲端帳單是否被盜用-從以下步驟入手): 先檢查雲端帳單是否被盜用，從以下步驟入手。 如何判斷雲端帳單是不是被偷打 1️⃣ 立即檢視帳單概況 登入雲端管理介面（AWS、Azure、GCP…） → Billing → Dashboard。 比對最近 7 天、30 天、90 天的…
+- [Nginx 502 的 11 種原因與解法](https://lewislunora.onrender.com/thoughts/nginx-502-的-11-種原因與解法): Nginx 502 的 11 種原因與解法 502 Bad Gateway 不是偶發的錯誤，而是 Nginx 與後端服務溝通失敗 的徵兆。下面列出最常見的 11 種根本原因，並附上實務排查與修復步驟，讓你能在生產環境中快速定位、避免重蹈覆…
+- [工作十年為什麼還在做同樣的事](https://lewislunora.onrender.com/thoughts/工作十年為什麼還在做同樣的事): 工作十年為什麼還在做同樣的事 十年了，我依然在同一條線上埋頭寫程式，原因其實很簡單——習慣、制度與缺乏主動規劃。 為什麼會卡住 工作分工過於固定：部門長期把「維護」標籤貼在老員工身上，讓人自動接受「只要把 bug 打好」的任務。 學…
+- [工作十年仍在做同樣的事，究竟是什麼原因？](https://lewislunora.onrender.com/thoughts/工作十年仍在做同樣的事-究竟是什麼原因): 工作十年仍在做同樣的事，究竟是什麼原因？ 為什麼會卡在同一件事？ 職務設計沒變：公司只給你固定的 SOP，沒有跨部門或新專案的機會。 自我定位固化：長期把自己當成「某某系統的專家」，不願或不敢挑戰其他領域。 升遷路徑不清：缺乏明確的職…
+- [工作十年了，仍然在做同樣的事，原因其實很簡單](https://lewislunora.onrender.com/thoughts/工作十年了-仍然在做同樣的事-原因其實很簡單): 工作十年了，仍然在做同樣的事，原因其實很簡單 為什麼會卡在原地？ 職務描述未變：公司每年都在調整 KPI，但你的工作說明書卻幾乎沒改過。 技術棧不升級：每天只維護舊有腳本，沒機會接觸新框架，技術視野自然停滯。 內部人脈固定：只跟同一批…
+- [工作十年還在做同樣的事？別再自我設限，這樣突破](https://lewislunora.onrender.com/thoughts/工作十年還在做同樣的事-別再自我設限-這樣突破): 工作十年還在做同樣的事？別再自我設限，這樣突破 為什麼會卡在同一個角色？ 十年了，你依然在寫同樣的腳本、監控同樣的指標，感覺自己像在原地踏步。根本原因往往不是缺乏技術，而是缺少系統化的職涯規劃與主動學習的習慣。下面列出我在實際維運過程中…
+- [工作十年仍在做同樣的事？從「慣性」到「升級」的實戰攻略](https://lewislunora.onrender.com/thoughts/工作十年仍在做同樣的事-從-慣性-到-升級-的實戰攻略): 工作十年仍在做同樣的事？從「慣性」到「升級」的實戰攻略 開門見山： 十年後還在跑同樣的流程，往往不是能力不足，而是「系統」與「心態」沒跟上。以下以實際案例拆解，教你從根源斬斷慣性，讓工作產出真正升級。 1. 先找出「重複」的根本原因 …
+- [資料庫備份是真的還原得出的嗎？](https://lewislunora.onrender.com/thoughts/資料庫備份是真的還原得出的嗎): 資料庫備份是真的還原得出的嗎？ 為什麼光「備份」不夠？ 備份只是一張快照，若不驗證還原，等於把錯誤的保險單交給保險公司。 在實務上，我們會把「備份」與「還原測試」當成同一個工作項目，確保每一次備份都能在緊急狀況下即時恢復。 一套完整的…
+- [資料庫備份如果不能完整還原，那它根本沒意義。](https://lewislunora.onrender.com/thoughts/資料庫備份如果不能完整還原-那它根本沒意義): 資料庫備份如果不能完整還原，那它根本沒意義。 前置作業：備份策略的基礎 1. 制定 RPO / RTO RPO（Recovery Point Objective）決定允許的資料遺失時間。 RTO（Recovery Time Objec…
+- [資料庫備份若不能還原，那根本就是白做。](https://lewislunora.onrender.com/thoughts/資料庫備份若不能還原-那根本就是白做): 資料庫備份若不能還原，那根本就是白做。 資料庫備份是真的還原得出的嗎？ 在日常維運工作中，我曾因為「備份成功」的訊息，卻在災難發生時發現還原失敗，損失慘重。以下分享 實戰驗證過的備份與還原流程、常見坑洞以及幾個不為人知的小撇步，讓你的備…
+- [伺服器半夜告警的標準處理流程](https://lewislunora.onrender.com/thoughts/伺服器半夜告警的標準處理流程): 伺服器半夜告警的標準處理流程 半夜收到告警，先別慌，照著這套流程走，能保證快速定位、最小影響、事後不留遺憺。 1️⃣ 前置準備（事前工作） 告警接收渠道統一 Slack/Telegram 群組 + Email + SMS，所有渠道必…
+- [伺服器半夜告警時，必須依照標準流程快速、準確地處理。](https://lewislunora.onrender.com/thoughts/伺服器半夜告警時-必須依照標準流程快速-準確地處理): 伺服器半夜告警時，必須依照標準流程快速、準確地處理。 伺服器半夜告警的標準處理流程 1️⃣ 事前準備：建立「夜班 SOP」 告警分級：把告警分為 Critical、High、Medium、Low 四層，明確定義每層的響應時限（如 C…
+
+## 聯絡
+
+- GitHub: https://github.com/lewislunora
+- Telegram: https://t.me/lewislunora

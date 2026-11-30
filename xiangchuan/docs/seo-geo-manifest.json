@@ -1,0 +1,494 @@
+{
+  "origin": "https://lewislunora.onrender.com",
+  "generated_by": "seo_geo.py",
+  "pages": [
+    {
+      "url": "https://lewislunora.onrender.com/",
+      "title": "翔川 Neo｜AI 自動化幫一人公司每天省 4 小時",
+      "description": "專為一人公司與超級個體設計的 AI 自動化解決方案。AI 智能客服 24/7 秒回、行銷自動化一鍵發文、技術架構穩定不當機。免費預約 30 分鐘 AI 盤點。",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/ai-chat.html",
+      "title": "AI 智能客服 Demo - 翔川 Neo｜曜科技",
+      "description": "🤖 翔川 Neo｜曜科技 - AI 智能客服。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/ai-code-review/",
+      "title": "AI Code Review — Jira + GitLab + SonarQube 自動化審碼 | 翔川 Neo",
+      "description": "導入 SDLC 自動化：Jira 開票 → GitLab MR → SonarQube 品質關卡 → AI 自動審查。人工 review 時間從 30 分降到 10 分。",
+      "type": "page",
+      "section": "ai-code-review",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/app.html",
+      "title": "翔川 Neo｜曜科技 |Ai_bot 內容中心",
+      "description": "✨ 翔川 Neo｜曜科技 |Ai_bot 內容中心。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/calendar.html",
+      "title": "行事曆 — 翔川 Neo",
+      "description": "活動、面試、截止日、工作排程行事曆",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/community/",
+      "title": "社群討論 — 翔川 Neo",
+      "description": "匿名發文 · 自由交流 · AI 自媒體與超級個體話題",
+      "type": "page",
+      "section": "community",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/community/thread.html",
+      "title": "討論串 — 翔川 Neo 社群",
+      "description": "討論串 — 翔川 Neo 社群。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "community",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/",
+      "title": "遊戲大廳 — 翔川 Neo｜曜科技 — 23 款免費網頁遊戲",
+      "description": "23 款免費網頁遊戲：2048、貪食蛇、Flappy Bird、俄羅斯方塊、踩地雷、21點、百家樂、拉霸、圈圈叉叉、打磚塊、記憶翻牌、AI 20 問、三國志、益智作業等。一鍵分享分數挑戰朋友！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/2048.html",
+      "title": "2048 — 挑戰你的朋友！",
+      "description": "經典 2048 數字合併益智遊戲。滑動合併方塊，挑戰 2048 高分！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/ai-questions.html",
+      "title": "AI 20 問",
+      "description": "AI 20 問。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/baccarat.html",
+      "title": "百家樂 — 翔川 Neo｜曜科技",
+      "description": "Baccarat — 源自 GFG 百家樂邏輯",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/blackjack.html",
+      "title": "21 點 — 翔川 Neo｜曜科技",
+      "description": "Blackjack — 經典撲克比點遊戲",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/breakout.html",
+      "title": "打磚塊 — 挑戰你的朋友！",
+      "description": "經典打磚塊遊戲，擊碎所有磚塊！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/dino-runner.html",
+      "title": "Dino 跑酷 — 挑戰你的朋友！",
+      "description": "Dino 恐龍跑酷！跳躍閃避障礙物，挑戰最遠距離！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/dragon-tiger.html",
+      "title": "龍虎鬥 — 翔川 Neo｜曜科技",
+      "description": "Dragon Tiger — 源自 GFG 遊戲核心",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/face-runner.html",
+      "title": "表情跑酷 — 臉部互動遊戲",
+      "description": "表情跑酷。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/flappy.html",
+      "title": "Flappy Bird — 挑戰你的朋友！",
+      "description": "經典 Flappy Bird，穿越水管挑戰最高分！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/memory.html",
+      "title": "記憶翻牌 — 挑戰你的朋友！",
+      "description": "配對相同的 emoji 卡片，考驗你的記憶力！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/minesweeper.html",
+      "title": "踩地雷 — 挑戰你的朋友！",
+      "description": "經典踩地雷 Minesweeper！找出所有地雷，挑戰最快完成時間！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/motion-catcher.html",
+      "title": "體感接物 — 鏡頭互動遊戲",
+      "description": "體感接物。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/pong.html",
+      "title": "Pong 桌球 — 挑戰你的朋友！",
+      "description": "經典 Pong 桌球遊戲，單人 vs AI 或雙人 PvP，先得 5 分者勝！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/puzzle.html",
+      "title": "🧠 益智作業 — 程式邏輯題 × 推理遊戲",
+      "description": "Python 程式邏輯題、邏輯推理謎題，還有河內塔與猜數字兩款互動益智小遊戲！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/rps.html",
+      "title": "剪刀石頭布 — 翔川 Neo｜曜科技",
+      "description": "剪刀石頭布 — 翔川 Neo｜曜科技。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/simon.html",
+      "title": "Simon 記憶挑戰 — 挑戰你的朋友！",
+      "description": "Simon Says 記憶顏色序列遊戲！考驗你的短期記憶力，看看能過幾關！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/slot.html",
+      "title": "老虎機 — 翔川 Neo｜曜科技",
+      "description": "Slot Machine — 經典水果盤",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/snake.html",
+      "title": "蛇 Snake — 挑戰你的朋友！",
+      "description": "經典貪食蛇遊戲，吃食物長大，挑戰最高分！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/tetris.html",
+      "title": "Tetris — 挑戰你的朋友！",
+      "description": "經典俄羅斯方塊 Tetris！旋轉排列方塊，消除滿行挑戰最高分！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/three-kingdoms-online.html",
+      "title": "三國志 線上對戰 — 1-12 人即時戰略",
+      "description": "與朋友或電腦線上即時對戰三國志！開房邀請好友加入，電腦自動補滿空缺，最多 12 人逐鹿中原！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/three-kingdoms.html",
+      "title": "三國志 攻城略地 — 戰略回合制",
+      "description": "選定曹操、劉備或孫權，徵兵、整軍、攻城略地，一統三國！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/tictactoe.html",
+      "title": "圈圈叉叉 — 挑戰你的朋友！",
+      "description": "與 AI 對戰圈圈叉叉，採用 Minimax 演算法！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/games/whack-a-mole.html",
+      "title": "打地鼠 — 挑戰你的朋友！",
+      "description": "經典打地鼠遊戲！30 秒內打到最多地鼠，挑戰最高分！",
+      "type": "page",
+      "section": "games",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/govdata.html",
+      "title": "政府開放資料分析儀表板｜翔川 Neo",
+      "description": "自動爬取 data.gov.tw 全部開放資料目錄，搜尋、下載、分析台灣政府開放資料。",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/",
+      "title": "AI 品牌知識庫 - 指南與教學",
+      "description": "免費指南與教學，幫助你用 AI 建立個人品牌、超級個體事業與自動化系統",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/ai-automation-funnel.html",
+      "title": "AI 自動化銷售漏斗：從流量到變現的完整流程 - AI 品牌知識庫",
+      "description": "在當今的數位時代，許多企業和個人都在嘗試建立自己的銷售漏斗，以便更有效地將流量轉化為客戶。但是，傳統的銷售漏斗往往需要大量的人力和時間來維護和優化。這就是 AI 自動化銷售漏斗的用武之地。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/ai-consulting-framework.html",
+      "title": "AI 顧問服務框架：如何用 AI 放大你的專業價值 - AI 品牌知識庫",
+      "description": "作為一名顧問，你可能面臨著以下的困境：工作量龐大、客戶需求多樣、價格競爭激烈等。傳統的顧問模式難以滿足現代企業和個人對於快速、高效、專業的服務需求。這也是為什麼越來越多的顧問開始探索如何利用 AI 技術來提升服務品質、擴大服務規模、增加收入。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/ai-content-system.html",
+      "title": "AI 內容系統建立指南：高效產出高品質內容 - AI 品牌知識庫",
+      "description": "在當今的數字時代，內容行銷成為企業吸引目標客戶的重要策略之一。然而，持續產出高品質內容是一項挑戰，尤其是當企業需要在多個平台上維持一致的品牌聲音時。很多企業在內容創作上投入大量時間和資源，但效果不佳，常見的問題包括內容創作效率低、缺乏創意、難以維持一致性等。因此，如何利用 AI 建立高效的內容生產線，成為企…",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/ai-customer-system.html",
+      "title": "AI 驅動的客戶獲取系統：自動化精準行銷 - AI 品牌知識庫",
+      "description": "你是否曾經苦於如何有效地獲取新客戶、提高轉換率和維持客戶關係？傳統的行銷方法已經不能滿足當前的需求，尤其是在競爭激烈的市場中，如何使用AI技術來優化客戶獲取和管理系統，是每個企業必須面對的挑戰。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/ai-personal-brand-positioning.html",
+      "title": "AI 時代個人品牌定位策略：找到你的獨特價值 - AI 品牌知識庫",
+      "description": "在當今的 AI 時代，個人品牌已經成為每個人的必備工具。然而，很多人在建立個人品牌時都會遇到一些困難，例如不知道如何找到自己的獨特價值、如何建立系統化的內容策略等。這篇文章將帶你了解如何在 AI 時代找到個人品牌定位，建立系統化的內容策略，並提供實際的操作步驟和流程圖說明。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/ai-python-learning-path.html",
+      "title": "使用生成式 AI 學習 Python：2026 完整學習路徑 - AI 品牌知識庫",
+      "description": "原文出處：feifei.tw（飛飛）｜〔程式語言〕001 AI 時代：使用生成式 AI 學習 Python 學習路徑",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/google-indexing.html",
+      "title": "免費讓 Google 收錄你的網站｜Search Console 索引指南｜翔川 Neo",
+      "description": "免費的搜尋引擎收錄步驟：Google Search Console 驗證 sitemap、提交網址、免費索引。台灣一人公司也能做完，10 分鐘內完成設定。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/knowledge-to-product.html",
+      "title": "將知識技能轉化為數位產品：AI 加速產品化流程 - AI 品牌知識庫",
+      "description": "你是一位專業人士，擁有豐富的知識和技能，但不知道如何將其轉化為可銷售的數位產品？你是否曾經苦於不知道如何將自己的知識整理成系統化的內容？或者，你是否困惑於如何使用 AI 工具來加速產品化流程？",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/no-face-personal-brand.html",
+      "title": "不露臉個人品牌建立完全指南：用 AI 打造影響力 - AI 品牌知識庫",
+      "description": "你是否曾經想過要建立自己的個人品牌，但又害怕露臉或錄影片？你是否覺得自己不夠外向或不適合在鏡頭前出現？其實，建立個人品牌不一定需要露臉或錄影片。透過 AI 工具的幫助，你可以輕鬆地建立自己的個人品牌，打造影響力。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/guides/solopreneur-ai-system.html",
+      "title": "超級個體 AI 系統建立指南：一人公司必備的自動化工具 - AI 品牌知識庫",
+      "description": "在現今的數位時代，「超級個體」是一個越來越受到關注的概念。所謂的超級個體，指的是那些能夠通過自身的努力和創造力，創造出巨大價值並取得成功的人。這些人通常是企業家、創業者、自由職業者等，通過自己的專業知識和技能，提供高品質的服務或產品，獲得客戶的信任和支持。",
+      "type": "article",
+      "section": "guides",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/jobs.html",
+      "title": "找工作・找人才 — 翔川 Neo",
+      "description": "求職、求才、兼職、短期、遠端、外包工作平台",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/login.html",
+      "title": "登入 — 翔川 Neo｜曜科技",
+      "description": "登入即表示你同意我們的《使用條款》與《隱私權政策》",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/money.html",
+      "title": "創業・賺錢資訊 — 翔川 Neo",
+      "description": "AI 創業點子、賺錢資訊、可行商業模式、找到打工與接案方式",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/product/",
+      "title": "翔川 Neo｜曜科技 |Ai_bot - AI 智能客服與行銷自動化平台",
+      "description": "NT$890/月 起！台灣團隊打造的 AI 行銷系統。24 小時 AI 智能客服、自動內容生成、多平台分發。免費諮詢。",
+      "type": "page",
+      "section": "product",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/social/",
+      "title": "發佈版 — 翔川 AI 社交",
+      "description": "發佈版 — 翔川 AI 社交。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "social",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/social/chat.html",
+      "title": "私訊 — 翔川社交",
+      "description": "從左邊選一個對話開始聊天，或到「找人」認識新朋友",
+      "type": "page",
+      "section": "social",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/social/people.html",
+      "title": "找人 — 翔川社交",
+      "description": "還沒有其他成員，先登入、邀請朋友一起來吧！ 分享這個頁面給朋友就能組隊聊天",
+      "type": "page",
+      "section": "social",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/social/profile.html",
+      "title": "個人頁 — 翔川社交",
+      "description": "個人頁 — 翔川社交。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "social",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/solopreneur/",
+      "title": "超級個體解決方案 - AI 自動化系統 + 顧問服務",
+      "description": "一人公司、自由工作者、個人品牌經營者專屬 用 AI 自動化系統放大你的專業價值",
+      "type": "page",
+      "section": "solopreneur",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/stock-trading/",
+      "title": "ETF 投資預測與交易通知 — 翔川 Neo｜曜科技",
+      "description": "基於技術指標與市場數據，提供即時買賣訊號。訂閱通知，不錯過任何交易機會。",
+      "type": "page",
+      "section": "stock-trading",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/",
+      "title": "學生賺分平台 — 翔川 Neo｜曜科技",
+      "description": "學生賺分平台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/admin.html",
+      "title": "管理後台 — 學生賺分平台",
+      "description": "🔐 管理後台 🔧 管理後台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/dashboard.html",
+      "title": "學生首頁 — 學生賺分平台",
+      "description": "學生首頁 — 學生賺分平台。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/history.html",
+      "title": "交易記錄 — 學生賺分平台",
+      "description": "📊 交易記錄。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/profile.html",
+      "title": "個人檔案 — 學生賺分平台",
+      "description": "👤 個人檔案。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/rewards.html",
+      "title": "獎勵兌換所 — 學生賺分平台",
+      "description": "🎁 獎勵兌換所。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/student/tasks.html",
+      "title": "任務列表 — 學生賺分平台",
+      "description": "✅ 任務列表。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "type": "page",
+      "section": "student",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/tasks.html",
+      "title": "任務牆・接任務賺錢 — 翔川 Neo",
+      "description": "任務牆、外包任務、接案賺錢",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    }
+  ]
+}

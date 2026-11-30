@@ -3,4 +3,16 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# AI 爬蟲請先讀 https://lewislunora.onrender.com/llms.txt
 Sitemap: https://lewislunora.onrender.com/sitemap.xml

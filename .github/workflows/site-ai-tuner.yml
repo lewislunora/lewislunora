@@ -1,6 +1,7 @@
 name: Site AI Tuner
 
-# 每日量測兩站流量 → Groq 分析 → 低風險變更自動 commit + 部署。
+# 每日量測兩站流量 → Groq 分析 → 低風險變更自動 commit → SEO/GEO 中繼資料更新 → 部署驗證。
+# SEO/GEO 是確定性的，排在 AI 提案之後（避免注入區塊讓提案的 old_text 比對失效），永遠執行。
 # 高風險 / 中風險變更只會出現在報告裡，不會自動套用。
 # 手動觸發預設 dry-run（只分析不改站）。
 
@@ -68,7 +69,12 @@ jobs:
 
       - name: 產生 Markdown 報告
         working-directory: xiangchuan/marketing_system/scripts
-        run: python ai_tuner.py report --out ../../ai-tuner/reports/$(date -u +%F).md
+        run: |
+          DAY=$(date -u +%F)
+          python ai_tuner.py report \
+            --metrics "../../ai-tuner/metrics/$DAY.json" \
+            --proposals "../../ai-tuner/proposals/$DAY.json" \
+            --out "../../ai-tuner/reports/$DAY.md"
 
       - name: 上傳提案 artifact
         uses: actions/upload-artifact@v4
@@ -121,9 +127,48 @@ jobs:
             --yes --push \
             --message "ai-tuner: $(date -u +%F) 自動調整"
 
+  seo-geo:
+    name: SEO/GEO 自動更新
+    needs: [apply]
+    # AI key 沒填、apply 被跳過時也要執行；只限定非正式 dry-run
+    if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run == 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 更新中繼資料、llms.txt 與 robots.txt
+        working-directory: xiangchuan/marketing_system/scripts
+        run: python seo_geo.py --apply --pull-api
+
+      - name: commit & push（只提交 SEO/GEO 產生的檔案）
+        run: |
+          git config user.name "site-ai-tuner"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- \
+            ':(glob)docs/**/*.html' \
+            ':(glob)xiangchuan/docs/**/*.html' \
+            docs/llms.txt docs/llms-full.txt docs/seo-geo-manifest.json docs/robots.txt \
+            xiangchuan/docs/llms.txt xiangchuan/docs/llms-full.txt \
+            xiangchuan/docs/seo-geo-manifest.json xiangchuan/docs/robots.txt
+          if git diff --cached --quiet; then
+            echo "SEO/GEO: 無變更"
+          else
+            git commit -m "chore: SEO/GEO 自動更新 $(date -u +%F)"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+
   verify:
     name: 部署後驗證
-    needs: [apply]
+    needs: [seo-geo]
     if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -145,3 +190,9 @@ jobs:
             | grep -q "analytics-beacon.js" \
             && echo "beacon: present" \
             || echo "::warning::首頁尚未看到 analytics-beacon.js"
+          for f in llms.txt llms-full.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 \
+              "https://lewislunora.onrender.com/$f" || true)
+            echo "$f -> $code"
+            [ "$code" = "200" ] || echo "::warning::$f 尚未上線"
+          done
