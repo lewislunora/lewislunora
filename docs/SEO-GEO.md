@@ -1,5 +1,8 @@
 # SEO + GEO 全自動說明
 
+不想看文字可以直接用[搜尋引擎設定精靈](https://lewislunora.onrender.com/seo-setup.html)，
+逐步引導取得驗證碼、產生 IndexNow 金鑰、存入 GitHub Secrets 並自動檢測是否生效。
+
 本站不是 WordPress / Webflow 那類平台，而是自己寫的 FastAPI + 靜態 HTML 全端系統。
 SEO/GEO 由 `marketing_system/services/seo_geo.py` 統一處理，**新增頁面不必手動改中繼資料**。
 

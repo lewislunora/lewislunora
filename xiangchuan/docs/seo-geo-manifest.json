@@ -379,6 +379,31 @@
       "faq": []
     },
     {
+      "url": "https://lewislunora.onrender.com/seo-setup.html",
+      "title": "搜尋引擎自動化設定精靈 | 翔川 Neo",
+      "description": "逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。",
+      "type": "page",
+      "section": "首頁",
+      "faq": [
+        {
+          "q": "驗證碼會被寫進程式碼或暴露嗎？",
+          "a": "不會。驗證碼只存在 GitHub Secrets；產生出來的 meta 標籤本身是公開的（搜尋站就是靠它驗證），但不會出現在 repo 的原始碼裡。"
+        },
+        {
+          "q": "一定要六個站都填嗎？",
+          "a": "不用。全部都是選填，沒填的站就只做不需憑證的 sitemap／結構化資料／IndexNow。Google 與 Bing 建議優先。"
+        },
+        {
+          "q": "填完多久會生效？",
+          "a": "下一次 workflow 執行後，兩站每個頁面會自動帶上 meta；新文章則是產生當下就送 IndexNow。你也可以按上方手動觸發。"
+        },
+        {
+          "q": "DuckDuckGo / Brave / Yahoo 呢？",
+          "a": "這些站主要吃 Bing 索引，IndexNow 提交給 Bing 後會間接受益，不需要個別驗證。"
+        }
+      ]
+    },
+    {
       "url": "https://lewislunora.onrender.com/social/",
       "title": "發佈版 — 翔川 AI 社交",
       "description": "發佈版 — 翔川 AI 社交。專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",

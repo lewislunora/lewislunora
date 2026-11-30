@@ -92,6 +92,7 @@
 - [創業・賺錢資訊 — 翔川 Neo](https://lewislunora.onrender.com/money.html): AI 創業點子、賺錢資訊、可行商業模式、找到打工與接案方式
 - [夥伴計畫｜翔川 Neo](https://lewislunora.onrender.com/affiliate.html): 翔川 Neo 團隊實際使用並推薦的維運工具——透過以下連結購買，我們會獲得小額回饋但不影響你的價格。
 - [找工作・找人才 — 翔川 Neo](https://lewislunora.onrender.com/jobs.html): 求職、求才、兼職、短期、遠端、外包工作平台
+- [搜尋引擎自動化設定精靈 | 翔川 Neo](https://lewislunora.onrender.com/seo-setup.html): 逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。
 - [支持翔川｜請我喝咖啡 / 訂閱進階筆記](https://lewislunora.onrender.com/support.html): 喜歡免費的職人筆記、短內容或小說？用一杯咖啡支持，或訂閱進階筆記拿更多實戰 SOP。
 - [政府開放資料分析儀表板｜翔川 Neo](https://lewislunora.onrender.com/govdata.html): 自動爬取 data.gov.tw 全部開放資料目錄，搜尋、下載、分析台灣政府開放資料。
 - [服務條款 — 翔川 Neo｜曜科技 |Ai_bot](https://lewislunora.onrender.com/tos.html): 最後更新：2026 年 5 月 20 日

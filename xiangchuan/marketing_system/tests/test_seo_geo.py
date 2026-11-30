@@ -173,3 +173,18 @@ class TestEndpoints:
     def test_llms_endpoint_survives_missing_manifest(self, client, monkeypatch):
         monkeypatch.setattr(seo_geo, "load_manifest", lambda *a, **k: [])
         assert client.get("/llms.txt").status_code == 200
+
+    def test_config_status_reports_flags_without_values(self, client, tmp_path, monkeypatch):
+        from marketing_system.api import server
+
+        monkeypatch.setattr(server, "DOCS_DIR", tmp_path)
+        (tmp_path / "index.html").write_text(
+            '<meta name="google-site-verification" content="secret-value">', encoding="utf-8"
+        )
+        (tmp_path / "indexnow-abc.txt").write_text("indexnow-abc", encoding="utf-8")
+        data = client.get("/api/seo/config-status").json()
+        assert data["verifications"]["google"] is True
+        assert data["verifications"]["bing"] is False
+        assert data["indexnow"]["configured"] is True
+        assert data["indexnow"]["key_file"] == "/indexnow-abc.txt"
+        assert "secret-value" not in json.dumps(data, ensure_ascii=False)

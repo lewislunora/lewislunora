@@ -2022,6 +2022,7 @@ def serve_sitemap():
         ("/govdata", "0.8"), ("/product/", "0.9"), ("/social/", "0.7"),
         ("/ai-code-review/", "0.7"), ("/ai-brand/", "0.6"), ("/99u/", "0.6"),
         ("/matching.html", "0.6"), ("/app.html", "0.6"), ("/security-portfolio.html", "0.7"),
+        ("/seo-setup.html", "0.5"),
     ]
     # 自動帶入內容目錄下的頁面，避免新增文章卻忘了加進 sitemap（索引漏掉的常見原因）
     try:
@@ -2106,6 +2107,41 @@ def api_seo_submit(request: Request, body: SeoSubmitRequest | None = None):
 
     urls = body.urls if body and body.urls else sitemap_urls()[:100]
     return {"indexnow": indexnow_submit(urls), "ping": ping_sitemap()}
+
+
+@app.get("/api/seo/config-status")
+def api_seo_config_status():
+    """設定精靈用：只回是否已設定，不回傳任何驗證碼內容。"""
+    from ..services.seo_geo import VERIFICATION_META
+
+    try:
+        html = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        html = ""
+    verifications = {
+        engine: bool(
+            re.search(
+                r'<meta\b[^>]*\bname=["\']' + re.escape(meta_name) + r'["\']',
+                html,
+                re.I,
+            )
+        )
+        for engine, meta_name in VERIFICATION_META.items()
+    }
+    key_files = sorted(p.name for p in DOCS_DIR.glob("indexnow-*.txt") if p.is_file())
+    return {
+        "origin": "https://lewislunora.onrender.com",
+        "verifications": verifications,
+        "indexnow": {
+            "configured": bool(key_files),
+            "key_file": f"/{key_files[0]}" if key_files else None,
+        },
+        "endpoints": {
+            "sitemap": "/sitemap.xml",
+            "llms": "/llms.txt",
+            "llms_full": "/llms-full.txt",
+        },
+    }
 
 
 class SEOGenerateRequest(BaseModel):

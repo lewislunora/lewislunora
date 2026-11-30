@@ -92,6 +92,10 @@
 - [創業・賺錢資訊 — 翔川 Neo](https://lewislunora.onrender.com/money.html): AI 創業點子、賺錢資訊、可行商業模式、找到打工與接案方式
 - [夥伴計畫｜翔川 Neo](https://lewislunora.onrender.com/affiliate.html): 翔川 Neo 團隊實際使用並推薦的維運工具——透過以下連結購買，我們會獲得小額回饋但不影響你的價格。
 - [找工作・找人才 — 翔川 Neo](https://lewislunora.onrender.com/jobs.html): 求職、求才、兼職、短期、遠端、外包工作平台
+- [搜尋引擎自動化設定精靈 | 翔川 Neo](https://lewislunora.onrender.com/seo-setup.html): 逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。
+  - Q: 驗證碼會被寫進程式碼或暴露嗎？  A: 不會。驗證碼只存在 GitHub Secrets；產生出來的 meta 標籤本身是公開的（搜尋站就是靠它驗證），但不會出現在 repo 的原始碼裡。
+  - Q: 一定要六個站都填嗎？  A: 不用。全部都是選填，沒填的站就只做不需憑證的 sitemap／結構化資料／IndexNow。Google 與 Bing 建議優先。
+  - Q: 填完多久會生效？  A: 下一次 workflow 執行後，兩站每個頁面會自動帶上 meta；新文章則是產生當下就送 IndexNow。你也可以按上方手動觸發。
 - [支持翔川｜請我喝咖啡 / 訂閱進階筆記](https://lewislunora.onrender.com/support.html): 喜歡免費的職人筆記、短內容或小說？用一杯咖啡支持，或訂閱進階筆記拿更多實戰 SOP。
 - [政府開放資料分析儀表板｜翔川 Neo](https://lewislunora.onrender.com/govdata.html): 自動爬取 data.gov.tw 全部開放資料目錄，搜尋、下載、分析台灣政府開放資料。
 - [服務條款 — 翔川 Neo｜曜科技 |Ai_bot](https://lewislunora.onrender.com/tos.html): 最後更新：2026 年 5 月 20 日

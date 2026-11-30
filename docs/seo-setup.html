@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜尋引擎自動化設定精靈 | 翔川 Neo</title>
+<meta name="description" content="逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。">
+<link rel="canonical" href="https://lewislunora.onrender.com/seo-setup.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e27;--card:rgba(255,255,255,.04);--line:rgba(0,212,255,.16);--cyan:#00d4ff;--pink:#ff7b9c;--green:#34d399;--amber:#fbbf24;--muted:rgba(255,255,255,.48)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;background:radial-gradient(ellipse 70% 45% at 50% -8%,rgba(123,104,238,.18),transparent 70%),var(--bg);color:#e8ecf4;line-height:1.65;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+header{text-align:center;margin-bottom:1.6rem}
+.kicker{font-size:.72rem;letter-spacing:.18em;color:var(--cyan);font-weight:800}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin:.35rem 0;background:linear-gradient(135deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--muted);font-size:.95rem}
+.notice{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.22);border-radius:12px;padding:.9rem 1.1rem;font-size:.86rem;color:rgba(209,250,229,.9);margin-bottom:1.4rem}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:1.35rem;margin-bottom:1.1rem}
+h2{font-size:1.18rem;margin-bottom:.25rem;color:#fff}
+h2 .num{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#08102a;font-size:.85rem;margin-right:.5rem}
+.lead{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem}
+.engine{border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:1rem;background:rgba(255,255,255,.025)}
+.engine-head{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem}
+.logo{width:2rem;height:2rem;flex:0 0 2rem;display:grid;place-items:center;border-radius:10px;background:rgba(0,212,255,.12);color:var(--cyan);font-weight:900;font-size:.8rem}
+.engine h3{font-size:.98rem;color:#fff}
+.engine p{font-size:.8rem;color:var(--muted)}
+.pill{margin-left:auto;white-space:nowrap;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:99px;background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+.pill.ok{background:rgba(52,211,153,.13);color:var(--green);border-color:rgba(52,211,153,.35)}
+.pill.bad{background:rgba(239,68,68,.13);color:#fca5a5;border-color:rgba(239,68,68,.35)}
+.link{display:inline-block;color:var(--cyan);text-decoration:none;font-size:.84rem;font-weight:700;margin-bottom:.7rem}
+.link:hover{text-decoration:underline}
+.kv{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.78rem;margin:.35rem 0}
+.kv>span{color:var(--muted);min-width:96px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:.25rem .45rem;color:#a7f3d0;font-size:.76rem;word-break:break-all}
+button{cursor:pointer;font:inherit;border-radius:9px;padding:.48rem .75rem;font-size:.8rem;font-weight:800;border:1px solid rgba(0,212,255,.3);background:rgba(0,212,255,.1);color:var(--cyan)}
+button:hover{background:rgba(0,212,255,.18)}
+button.primary{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#08102a;border:0}
+button.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#e8ecf4}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.check{display:flex;align-items:flex-start;gap:.5rem;font-size:.83rem;color:rgba(255,255,255,.72);margin-top:.8rem;cursor:pointer}
+.check input{accent-color:var(--cyan);margin-top:.25rem}
+pre{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.75rem;font-size:.76rem;color:#a7f3d0;overflow-x:auto;margin:.6rem 0}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+td,th{text-align:left;padding:.5rem .4rem;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--muted);font-weight:600}
+details{border-top:1px solid rgba(255,255,255,.07);padding:.7rem 0}
+summary{cursor:pointer;color:#fff;font-weight:700;font-size:.9rem}
+details p{color:var(--muted);font-size:.85rem;margin-top:.45rem}
+.foot{text-align:center;color:rgba(255,255,255,.3);font-size:.8rem;margin-top:1.6rem}
+.status-line{display:flex;justify-content:space-between;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.85rem;flex-wrap:wrap}
+.status-line:last-child{border-bottom:0}
+@media(max-width:600px){.wrap{padding:1.4rem .9rem 3rem}.panel{padding:1rem}.kv>span{min-width:auto}}
+</style>
+
+<!-- seo-geo:auto:start -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="sitemap" type="application/xml" href="https://lewislunora.onrender.com/sitemap.xml">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="搜尋引擎自動化設定精靈 | 翔川 Neo">
+<meta property="og:description" content="逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。">
+<meta property="og:image" content="https://lewislunora.onrender.com/assets/og-image.png">
+<meta property="og:url" content="https://lewislunora.onrender.com/seo-setup.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-seo-geo="auto">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lewislunora.onrender.com/#website",
+      "url": "https://lewislunora.onrender.com",
+      "name": "翔川 Neo",
+      "description": "專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
+      "inLanguage": "zh-TW",
+      "publisher": {
+        "@id": "https://lewislunora.onrender.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://lewislunora.onrender.com/#organization",
+      "name": "翔川 Neo",
+      "url": "https://lewislunora.onrender.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lewislunora.onrender.com/assets/og-image.png"
+      },
+      "sameAs": [
+        "https://github.com/lewislunora",
+        "https://t.me/lewislunora"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://lewislunora.onrender.com/seo-setup.html#webpage",
+      "url": "https://lewislunora.onrender.com/seo-setup.html",
+      "name": "搜尋引擎自動化設定精靈 | 翔川 Neo",
+      "description": "逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。",
+      "isPartOf": {
+        "@id": "https://lewislunora.onrender.com/#website"
+      },
+      "inLanguage": "zh-TW",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lewislunora.onrender.com/seo-setup.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "驗證碼會被寫進程式碼或暴露嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。驗證碼只存在 GitHub Secrets；產生出來的 meta 標籤本身是公開的（搜尋站就是靠它驗證），但不會出現在 repo 的原始碼裡。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一定要六個站都填嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不用。全部都是選填，沒填的站就只做不需憑證的 sitemap／結構化資料／IndexNow。Google 與 Bing 建議優先。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "填完多久會生效？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "下一次 workflow 執行後，兩站每個頁面會自動帶上 meta；新文章則是產生當下就送 IndexNow。你也可以按上方手動觸發。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DuckDuckGo / Brave / Yahoo 呢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "這些站主要吃 Bing 索引，IndexNow 提交給 Bing 後會間接受益，不需要個別驗證。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-geo:auto:end -->
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">ONE-TIME SETUP WIZARD</div>
+  <h1>搜尋引擎自動化設定精靈</h1>
+  <div class="sub">填一次，之後兩站所有頁面自動帶驗證碼、自動提交 IndexNow</div>
+</header>
+
+<div class="notice">
+  🔒 <b>安全宣告：</b>本頁不會傳送或儲存你貼上的任何驗證碼。金鑰只在你瀏覽器本機產生，
+  進度記錄只存「已完成／未完成」的勾選狀態。驗證碼請直接貼到 GitHub Secrets。
+</div>
+
+<section class="panel">
+  <div class="progress-head">
+    <div><h2>目前狀態</h2><div class="lead">自動檢測線上網站已生效的設定</div></div>
+    <button class="primary" id="btnCheck">🔄 重新檢測</button>
+  </div>
+  <div id="statusBox">
+    <div class="status-line"><span>線上狀態</span><span class="pill" id="statusOverall">正在檢測…</span></div>
+    <div class="status-line"><span>IndexNow 驗證檔</span><span id="statusIndexnow">檢測中…</span></div>
+    <div class="status-line"><span>引擎驗證 meta</span><span id="statusVerifications">檢測中…</span></div>
+  </div>
+  <div class="progress-head" style="margin-top:1.1rem">
+    <strong id="progressText" style="font-size:.85rem">設定進度 0 / 10</strong>
+  </div>
+  <div class="bar"><i id="progressBar"></i></div>
+</section>
+
+<section class="panel">
+  <h2><span class="num">1</span>產生 IndexNow 金鑰</h2>
+  <div class="lead">一次通知 Bing、Yandex、Seznam、Naver、Yep。金鑰可任意填，系統會自動加上前綴並產生驗證檔。</div>
+  <div class="row">
+    <button class="primary" id="btnGenKey">🎲 產生一組金鑰</button>
+    <code id="keyValue">尚未產生</code>
+    <button class="ghost" data-copy-el="keyValue">複製金鑰</button>
+  </div>
+  <pre id="cliBox">gh secret set INDEXNOW_KEY --body "先按上方產生金鑰"</pre>
+  <div class="row"><button class="ghost" data-copy-el="cliBox">📋 複製 gh CLI 指令</button></div>
+  <label class="check"><input type="checkbox" data-step="indexnow"> 我已把金鑰存成 GitHub Secret <code>INDEXNOW_KEY</code></label>
+</section>
+
+<section class="panel">
+  <h2><span class="num">2</span>取得各站驗證碼</h2>
+  <div class="lead">在後台選擇「HTML 標籤驗證」，複製 content 值，貼到對應的 GitHub Secret。不想接的站可以跳過。</div>
+  <div class="grid">
+    <article class="engine" data-engine="google">
+      <div class="engine-head"><span class="logo">G</span><div><h3>Google Search Console</h3><p>設定 → 所有權驗證 → HTML 標籤</p></div><span class="pill" data-badge="google">待檢測</span></div>
+      <a class="link" href="https://search.google.com/search-console" target="_blank" rel="noopener">開啟後台 ↗</a>
+      <div class="kv"><span>GitHub Secret</span><code>GOOGLE_SITE_VERIFICATION</code><button class="ghost" data-copy="GOOGLE_SITE_VERIFICATION">複製</button></div>
+      <label class="check"><input type="checkbox" data-step="google"> 已完成 Google 驗證</label>
+    </article>
+    <article class="engine" data-engine="bing">
+      <div class="engine-head"><span class="logo">B</span><div><h3>Bing Webmaster Tools</h3><p>HTML meta tag 驗證</p></div><span class="pill" data-badge="bing">待檢測</span></div>
+      <a class="link" href="https://www.bing.com/webmasters/" target="_blank" rel="noopener">開啟後台 ↗</a>
+      <div class="kv"><span>GitHub Secret</span><code>BING_SITE_VERIFICATION</code><button class="ghost" data-copy="BING_SITE_VERIFICATION">複製</button></div>
+      <label class="check"><input type="checkbox" data-step="bing"> 已完成 Bing 驗證</label>
+    </article>
+    <article class="engine" data-engine="yandex">
+      <div class="engine-head"><span class="logo">Я</span><div><h3>Yandex Webmaster</h3><p>HTML meta 驗證</p></div><span class="pill" data-badge="yandex">待檢測</span></div>
+      <a class="link" href="https://webmaster.yandex.com/sites/" target="_blank" rel="noopener">開啟後台 ↗</a>
+      <div class="kv"><span>GitHub Secret</span><code>YANDEX_SITE_VERIFICATION</code><button class="ghost" data-copy="YANDEX_SITE_VERIFICATION">複製</button></div>
+      <label class="check"><input type="checkbox" data-step="yandex"> 已完成 Yandex 驗證</label>
+    </article>
+    <article class="engine" data-engine="baidu">
+      <div class="engine-head"><span class="logo">百</span><div><h3>百度搜索資源平台</h3><p>meta 標籤驗證</p></div><span class="pill" data-badge="baidu">待檢測</span></div>
+      <a class="link" href="https://ziyuan.baidu.com/site/index" target="_blank" rel="noopener">開啟後台 ↗</a>
+      <div class="kv"><span>GitHub Secret</span><code>BAIDU_SITE_VERIFICATION</code><button class="ghost" data-copy="BAIDU_SITE_VERIFICATION">複製</button></div>
+      <label class="check"><input type="checkbox" data-step="baidu"> 已完成百度驗證</label>
+    </article>
+    <article class="engine" data-engine="seznam">
+      <div class="engine-head"><span class="logo">S</span><div><h3>Seznam Webmaster</h3><p>meta 標籤驗證（拉近捷克流量）</p></div><span class="pill" data-badge="seznam">待檢測</span></div>
+      <a class="link" href="https://webmaster.seznam.cz/" target="_blank" rel="noopener">開啟後台 ↗</a>
+      <div class="kv"><span>GitHub Secret</span><code>SEZNAM_SITE_VERIFICATION</code><button class="ghost" data-copy="SEZNAM_SITE_VERIFICATION">複製</button></div>
+      <label class="check"><input type="checkbox" data-step="seznam"> 已完成 Seznam 驗證</label>
+    </article>
+    <article class="engine" data-engine="pinterest">
+      <div class="engine-head"><span class="logo">P</span><div><h3>Pinterest</h3><p>claim 網站，讓 pin 回流</p></div><span class="pill" data-badge="pinterest">待檢測</span></div>
+      <a class="link" href="https://analytics.pinterest.com/claim/" target="_blank" rel="noopener">開啟後台 ↗</a>
+      <div class="kv"><span>GitHub Secret</span><code>PINTEREST_SITE_VERIFICATION</code><button class="ghost" data-copy="PINTEREST_SITE_VERIFICATION">複製</button></div>
+      <label class="check"><input type="checkbox" data-step="pinterest"> 已完成 Pinterest 驗證</label>
+    </article>
+  </div>
+</section>
+
+<section class="panel">
+  <h2><span class="num">3</span>把值填進 GitHub Secrets</h2>
+  <div class="lead">Repo → Settings → Secrets and variables → Actions → New repository secret。名稱要完全一样。</div>
+  <a class="link" href="https://github.com/lewislunora/lewislunora/settings/secrets/actions" target="_blank" rel="noopener">前往 GitHub Secrets ↗</a>
+  <table>
+    <thead><tr><th>Secret 名稱</th><th>來源</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><code>INDEXNOW_KEY</code></td><td>本頁步驟 1 產生</td><td><button class="ghost" data-copy="INDEXNOW_KEY">複製</button></td></tr>
+      <tr><td><code>GOOGLE_SITE_VERIFICATION</code></td><td>Google 後台 meta content</td><td><button class="ghost" data-copy="GOOGLE_SITE_VERIFICATION">複製</button></td></tr>
+      <tr><td><code>BING_SITE_VERIFICATION</code></td><td>Bing 後台 meta content</td><td><button class="ghost" data-copy="BING_SITE_VERIFICATION">複製</button></td></tr>
+      <tr><td><code>YANDEX_SITE_VERIFICATION</code></td><td>Yandex 後台</td><td><button class="ghost" data-copy="YANDEX_SITE_VERIFICATION">複製</button></td></tr>
+      <tr><td><code>BAIDU_SITE_VERIFICATION</code></td><td>百度後台</td><td><button class="ghost" data-copy="BAIDU_SITE_VERIFICATION">複製</button></td></tr>
+      <tr><td><code>SEZNAM_SITE_VERIFICATION</code></td><td>Seznam 後台</td><td><button class="ghost" data-copy="SEZNAM_SITE_VERIFICATION">複製</button></td></tr>
+      <tr><td><code>PINTEREST_SITE_VERIFICATION</code></td><td>Pinterest 後台</td><td><button class="ghost" data-copy="PINTEREST_SITE_VERIFICATION">複製</button></td></tr>
+    </tbody>
+  </table>
+  <pre>gh secret set GOOGLE_SITE_VERIFICATION --body "貼上 Google 給你的 content 值"</pre>
+  <label class="check"><input type="checkbox" data-step="secrets"> 已把要接的 Secret 都存進 GitHub</label>
+</section>
+
+<section class="panel">
+  <h2><span class="num">4</span>Render 環境變數（選填）</h2>
+  <div class="lead"><code>render.yaml</code> 已宣告同名變數。只有要用管理員 API <code>/api/seo/submit</code> 或讓 Render 直接回應 <code>/indexnow-&lt;key&gt;.txt</code> 時才需要在 Render 後台再填一次。</div>
+  <a class="link" href="https://dashboard.render.com/" target="_blank" rel="noopener">前往 Render Dashboard ↗</a>
+  <label class="check"><input type="checkbox" data-step="render"> 我已確認 Render 環境變數（或決定跳過）</label>
+</section>
+
+<section class="panel">
+  <h2><span class="num">5</span>觸發更新並驗證</h2>
+  <div class="lead">Workflow 每天 16:23（台北）自動跑。想立刻生效：Actions → Site AI Tuner → Run workflow，<b>取消勾選 dry_run</b>。</div>
+  <div class="row">
+    <a class="link" href="https://github.com/lewislunora/lewislunora/actions/workflows/site-ai-tuner.yml" target="_blank" rel="noopener">前往 Workflow ↗</a>
+    <a class="link" href="https://lewislunora.onrender.com/llms.txt" target="_blank" rel="noopener">看 llms.txt ↗</a>
+    <a class="link" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Google 結構化資料測試 ↗</a>
+    <a class="link" href="https://www.bing.com/webmasters/tools/url-submission" target="_blank" rel="noopener">Bing URL 提交 ↗</a>
+  </div>
+  <label class="check"><input type="checkbox" data-step="trigger"> 已手動觸發（或等下一次每日排程）</label>
+</section>
+
+<section class="panel">
+  <h2>常見問題</h2>
+  <details><summary>驗證碼會被寫進程式碼或暴露嗎？</summary><p>不會。驗證碼只存在 GitHub Secrets；產生出來的 meta 標籤本身是公開的（搜尋站就是靠它驗證），但不會出現在 repo 的原始碼裡。</p></details>
+  <details><summary>一定要六個站都填嗎？</summary><p>不用。全部都是選填，沒填的站就只做不需憑證的 sitemap／結構化資料／IndexNow。Google 與 Bing 建議優先。</p></details>
+  <details><summary>填完多久會生效？</summary><p>下一次 workflow 執行後，兩站每個頁面會自動帶上 meta；新文章則是產生當下就送 IndexNow。你也可以按上方手動觸發。</p></details>
+  <details><summary>為什麼填了 Google 還是不收錄？</summary><p>Google 已淘汰 sitemap ping，驗證 meta 只是證明網域所有權。請在 Search Console 用 URL Inspection 主動提交重要頁面；IndexNow 不涵蓋 Google。</p></details>
+  <details><summary>DuckDuckGo / Brave / Yahoo 呢？</summary><p>這些站主要吃 Bing 索引，IndexNow 提交給 Bing 後會間接受益，不需要個別驗證。</p></details>
+</section>
+
+<div class="foot">翔川 Neo · <a href="/SEO-GEO.md" style="color:var(--cyan)">完整技術說明</a> · <a href="/control.html" style="color:var(--cyan)">控制台</a></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var API='https://lewislunora.onrender.com';
+var STORE='seo-setup-progress-v1';
+var progress={};
+try{progress=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){progress={}}
+var boxes=[].slice.call(document.querySelectorAll('[data-step]'));
+
+function save(){try{localStorage.setItem(STORE,JSON.stringify(progress))}catch(e){}}
+function renderProgress(){
+  var done=boxes.filter(function(b){return !!progress[b.dataset.step]}).length;
+  document.getElementById('progressText').textContent='設定進度 '+done+' / '+boxes.length;
+  document.getElementById('progressBar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+}
+boxes.forEach(function(b){
+  b.checked=!!progress[b.dataset.step];
+  b.addEventListener('change',function(){progress[b.dataset.step]=b.checked;save();renderProgress()});
+});
+renderProgress();
+
+function copyText(text,btn){
+  var old=btn?btn.textContent:'';
+  function done(){if(btn){btn.textContent='✓ 已複製';setTimeout(function(){btn.textContent=old},1600)}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback(text,done)})}
+  else fallback(text,done);
+}
+function fallback(text,done){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();
+}
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){copyText(b.dataset.copy,b)});
+});
+document.querySelectorAll('[data-copy-el]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copyEl);copyText(el?el.textContent.trim():'',b);
+  });
+});
+
+document.getElementById('btnGenKey').addEventListener('click',function(){
+  var hex='';
+  try{
+    var a=new Uint8Array(16);crypto.getRandomValues(a);
+    hex=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+  }catch(e){
+    hex=Math.random().toString(16).slice(2)+Math.random().toString(16).slice(2);
+  }
+  hex=hex.slice(0,32);
+  document.getElementById('keyValue').textContent=hex;
+  document.getElementById('cliBox').textContent='gh secret set INDEXNOW_KEY --body "'+hex+'"';
+});
+
+function pill(el,text,cls){
+  if(!el)return;
+  el.textContent=text;
+  el.className='pill'+(cls?' '+cls:'');
+}
+function checkStatus(){
+  var overall=document.getElementById('statusOverall');
+  pill(overall,'檢測中…','');
+  fetch(API+'/api/seo/config-status',{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+    .then(function(d){
+      var ok=0,total=0;
+      Object.keys(d.verifications||{}).forEach(function(engine){
+        var badge=document.querySelector('[data-badge="'+engine+'"]');
+        var good=!!d.verifications[engine];total++;if(good)ok++;
+        pill(badge,good?'已設定':'未設定',good?'ok':'');
+      });
+      var idx=d.indexnow||{};
+      document.getElementById('statusIndexnow').textContent=idx.configured?('已生效：'+idx.key_file):'尚未設定（可跳過）';
+      document.getElementById('statusVerifications').textContent=ok+' / '+total+' 個引擎已生效';
+      pill(overall,ok>0||idx.configured?'部分已生效':'尚未設定',ok>0||idx.configured?'ok':'');
+    })
+    .catch(function(e){
+      pill(overall,'檢測失敗','bad');
+      document.getElementById('statusIndexnow').textContent='無法連線，請在線上頁面開啟';
+      document.getElementById('statusVerifications').textContent='請稍後重試';
+    });
+}
+document.getElementById('btnCheck').addEventListener('click',checkStatus);
+checkStatus();
+})();
+</script>
+</body>
+</html>
