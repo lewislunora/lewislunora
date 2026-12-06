@@ -36,7 +36,7 @@ from ..config import (
 )
 from ..services.email_service import send_contact_email, is_configured as smtp_configured
 from ..services.notification_service import notify_owner_async, send_telegram_notification
-from ..services import platform_webhooks
+from ..services import platform_webhooks, content_guard
 from ..services.social_auth import (
     is_configured, configured_providers, authorize_url, exchange_and_profile,
     verify_telegram, encode_next, decode_next, PROVIDER_LABELS, TELEGRAM_BOT_USERNAME,
@@ -609,6 +609,19 @@ def publish_now(request: Request, content_id: int):
     platforms = json.loads(item["platforms"])
     results = {}
     for platform in platforms:
+        review = content_guard.review(
+            item["body"], source="api.content.publish", platform=platform,
+            target=str(content_id),
+        )
+        if review["blocked"]:
+            detail = f"content guard: {content_guard.detail(review)}"
+            results[platform] = {"blocked": True, "review": review}
+            execute(
+                "INSERT INTO schedules (content_id, platform, scheduled_at, status, error) "
+                "VALUES (?, ?, datetime('now'), 'blocked', ?)",
+                [content_id, platform, detail],
+            )
+            continue
         connector = _build_connector(platform, {})
         try:
             result = connector.post(item["body"], media_urls=json.loads(item.get("media_urls", "[]")))
@@ -617,8 +630,15 @@ def publish_now(request: Request, content_id: int):
         except Exception as e:
             results[platform] = {"error": str(e)}
             execute("INSERT INTO schedules (content_id, platform, scheduled_at, status, error) VALUES (?, ?, datetime('now'), 'failed', ?)", [content_id, platform, str(e)])
-    execute("UPDATE contents SET status='published', published_at=datetime('now') WHERE id=?", [content_id])
-    return {"results": results}
+    sent_any = any(
+        isinstance(r, dict) and not r.get("blocked") and "error" not in r
+        for r in results.values()
+    )
+    if sent_any:
+        execute("UPDATE contents SET status='published', published_at=datetime('now') WHERE id=?", [content_id])
+    return {"results": results, "blocked": any(
+        isinstance(r, dict) and r.get("blocked") for r in results.values()
+    )}
 
 
 @app.post("/api/content/ai-generate")
@@ -1012,6 +1032,12 @@ def telegram_broadcast(request: Request, text: str = None):
     _require_admin(request)
     if not text:
         raise HTTPException(400, "Missing text")
+    review = content_guard.review(
+        text, source="api.telegram.broadcast", platform="telegram", target="accounts",
+    )
+    if review["blocked"]:
+        return {"broadcast": [], "total": 0, "blocked": True,
+                "detail": content_guard.detail(review), "review": review}
     groups = fetch("SELECT * FROM accounts WHERE platform='telegram_chat'")
     token = TELEGRAM_BOT_TOKEN
     results = []
@@ -1028,6 +1054,44 @@ def telegram_broadcast(request: Request, text: str = None):
             results.append({"chat": g["label"], "error": str(e)})
     return {"broadcast": results, "total": len(results)}
 
+
+class ContentCheckRequest(BaseModel):
+    text: str = ""
+    platform: str = ""
+    target: str = ""
+
+
+@app.get("/api/security/content-reviews")
+def security_content_reviews(request: Request, limit: int = 50):
+    """最近的外送內容審核紀錄（admin）。只回摘要，不回完整貼文。"""
+    _require_admin(request)
+    limit = max(1, min(int(limit), 200))
+    return {
+        "mode": content_guard.mode(),
+        "allowed_domains": sorted(content_guard.allowed_domains()),
+        "items": fetch(
+            "SELECT id, source, platform, target, preview, allowed, blocked, "
+            "score, categories, reasons, mode, created_at "
+            "FROM content_reviews ORDER BY id DESC LIMIT ?",
+            [limit],
+        ),
+    }
+
+
+@app.post("/api/security/content-check")
+def security_content_check(request: Request, data: ContentCheckRequest):
+    """手動測試一段文字會不會被擋（admin，仍會寫入審核紀錄）。"""
+    _require_admin(request)
+    return content_guard.check(
+        data.text, source="api.security.content_check",
+        platform=data.platform, target=data.target,
+    )
+
+
+TELEGRAM_SAFE_BLOCKED = (
+    "⚠️ 這則回覆未通過內容安全檢查，已停止送出。\n"
+    "請改用 /help 查看可用功能，或稍後再試。"
+)
 
 TELEGRAM_PUBLIC_WELCOME = (
     "🤖 歡迎使用 @ailunora_bot！\n\n"
@@ -1113,6 +1177,14 @@ async def telegram_webhook(request: Request):
             is_ai_reply = True
 
     msg_id = msg.get("message_id")
+    # 對外回覆也過資安／防詐審核：避免 prompt injection 讓 bot 貼出詐騙連結或憑證
+    reply_text = reply.get("caption", "") if isinstance(reply, dict) else str(reply or "")
+    guard = content_guard.review(
+        reply_text, source="telegram.webhook.reply", platform="telegram", target=str(cid),
+    )
+    if guard["blocked"]:
+        reply = TELEGRAM_SAFE_BLOCKED
+        is_ai_reply = False
     token = TELEGRAM_BOT_TOKEN
     try:
         import requests as req
@@ -3041,6 +3113,14 @@ def auto_promote(request: Request):
         )
         body = resp.choices[0].message.content or ""
 
+        review = content_guard.review(
+            body, source="api.auto_promote.generate", platform="threads", target="queue",
+        )
+        if review["blocked"]:
+            return {"ok": False, "body": body, "topic": topic,
+                    "blocked": True, "detail": content_guard.detail(review),
+                    "review": review}
+
         execute(
             "INSERT INTO promo_queue (platform, body, status) VALUES ('threads', ?, 'pending')",
             [body]
@@ -3071,6 +3151,18 @@ def post_promo(request: Request, promo_id: int):
         raise HTTPException(404, "Promo not found")
     if row["status"] == "done":
         return {"ok": False, "error": "Already posted"}
+
+    review = content_guard.review(
+        row["body"], source="api.auto_promote.post", platform="threads",
+        target=str(promo_id),
+    )
+    if review["blocked"]:
+        execute(
+            "UPDATE promo_queue SET status='blocked', error=? WHERE id=?",
+            [f"content guard: {content_guard.detail(review)}", promo_id],
+        )
+        return {"ok": False, "blocked": True,
+                "detail": content_guard.detail(review), "review": review}
 
     from ..platforms.browser_automation import ThreadsConnector
     from ..config import DATA_DIR
@@ -3114,6 +3206,13 @@ def short_content_publish(post_id: int, request: Request):
     row = fetch_one("SELECT id, content FROM feed_posts WHERE id=?", (post_id,))
     if not row:
         raise HTTPException(404, "貼文不存在")
+    review = content_guard.review(
+        row["content"], source="api.short_content.publish", platform="external",
+        target=str(post_id),
+    )
+    if review["blocked"]:
+        return {"ok": False, "published": [], "blocked": True,
+                "detail": content_guard.detail(review), "review": review}
     published = _publish_to_platforms(row["content"])
     return {"ok": True, "published": published}
 

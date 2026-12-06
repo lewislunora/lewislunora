@@ -723,6 +723,22 @@ CREATE TABLE IF NOT EXISTS social_identities (
             updated_at TEXT DEFAULT (datetime('now'))
         );
 
+        CREATE TABLE IF NOT EXISTS content_reviews (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source TEXT DEFAULT '',
+            platform TEXT DEFAULT '',
+            target TEXT DEFAULT '',
+            text_hash TEXT DEFAULT '',
+            preview TEXT DEFAULT '',
+            allowed INTEGER DEFAULT 1,
+            blocked INTEGER DEFAULT 0,
+            score INTEGER DEFAULT 0,
+            categories TEXT DEFAULT '[]',
+            reasons TEXT DEFAULT '[]',
+            mode TEXT DEFAULT 'block',
+            created_at TEXT DEFAULT (datetime('now'))
+        );
+
         INSERT OR IGNORE INTO ai_templates (name, prompt_template, platform, category) VALUES
         ('社群貼文', '以{language}寫一篇關於{topic}的社群貼文，語氣{style}，長度約{length}字。加入3-5個相關hashtag。', 'facebook', 'social'),
         ('品牌文章', '以{language}寫一篇關於{topic}的品牌部落格文章，字數約{length}字，語氣{style}。包含引言、主體和結語。', 'blog', 'content'),

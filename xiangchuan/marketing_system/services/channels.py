@@ -74,6 +74,14 @@ def push_telegram(text: str) -> dict:
         return {"ok": False, "skipped": True, "detail": "未設定 TELEGRAM_BOT_TOKEN"}
     if not TELEGRAM_PUSH_CHAT_IDS:
         return {"ok": False, "skipped": True, "detail": "未設定 TELEGRAM_PUSH_CHAT_IDS"}
+    from . import content_guard
+    review = content_guard.review(
+        text, source="channels.push_telegram", platform="telegram",
+        target=",".join(TELEGRAM_PUSH_CHAT_IDS),
+    )
+    if review["blocked"]:
+        return {"ok": False, "blocked": True,
+                "detail": f"內容審核未通過：{content_guard.detail(review)}"}
     sent, errors = 0, []
     for chat_id in TELEGRAM_PUSH_CHAT_IDS:
         try:
@@ -113,6 +121,13 @@ def _bsky_session() -> dict:
 def push_bluesky(text: str) -> dict:
     if not (BLUESKY_HANDLE and BLUESKY_APP_PASSWORD):
         return {"ok": False, "skipped": True, "detail": "未設定 BLUESKY_HANDLE/BLUESKY_APP_PASSWORD"}
+    from . import content_guard
+    review = content_guard.review(
+        text, source="channels.push_bluesky", platform="bluesky", target=BLUESKY_HANDLE,
+    )
+    if review["blocked"]:
+        return {"ok": False, "blocked": True,
+                "detail": f"內容審核未通過：{content_guard.detail(review)}"}
     text = text.strip()
     if len(text) > BSKY_MAX_CHARS:
         text = text[: BSKY_MAX_CHARS - 1].rstrip() + "…"

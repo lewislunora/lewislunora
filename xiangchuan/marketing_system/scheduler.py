@@ -156,6 +156,21 @@ class ContentScheduler:
             execute("UPDATE schedules SET status='failed', error='No connector' WHERE id=?", [item["id"]])
             return
 
+        from .services import content_guard
+        review = content_guard.review(
+            item["body"], source="scheduler.publish", platform=platform,
+            target=str(item.get("content_id", "")),
+        )
+        if review["blocked"]:
+            execute(
+                "UPDATE schedules SET status='blocked', error=? WHERE id=?",
+                [f"content guard: {content_guard.detail(review)}", item["id"]],
+            )
+            execute("UPDATE contents SET status='blocked' WHERE id=?", [item["content_id"]])
+            logger.warning("Publish blocked by content guard: %s → %s (%s)",
+                           item["title"], platform, content_guard.detail(review))
+            return
+
         try:
             media_urls = eval(item.get("media_urls") or "[]")
             result = connector.post(item["body"], media_urls=media_urls)
