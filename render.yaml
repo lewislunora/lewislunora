@@ -34,6 +34,17 @@ services:
         sync: false
       - key: TELEGRAM_BOT_USERNAME
         sync: false
+      # Telegram bot：webhook 必須有 secret 才會自動註冊；
+      # 沒設就只靠輪詢／手動呼叫，正式站會收不到即時訊息。
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TELEGRAM_INTERNAL_CHAT_IDS
+        value: "-1003739611959,626453598"
+      - key: TELEGRAM_LINKED_CHANNEL_IDS
+        value: "-1003937328575"
+      # 排程／免費管道發文的目標 chat（逗號分隔，未填就不推播）
+      - key: TELEGRAM_PUSH_CHAT_IDS
+        sync: false
       # 國際手機登入：SMS_PROVIDER 可改 webhook（搭配 SMS_WEBHOOK_URL）
       - key: SMS_PROVIDER
         value: "twilio"

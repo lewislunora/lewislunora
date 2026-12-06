@@ -298,7 +298,15 @@ def cmd_purge(tg: Telegram, apply: bool, leave_risky: bool, force: bool):
     return 0
 
 
+def _valid_chat_id(chat) -> bool:
+    """chat id 必須是整數（群組／頻道為負數），排除文件佔位符。"""
+    return bool(re.fullmatch(r"-?\d+", str(chat).strip()))
+
+
 def cmd_send(tg: Telegram, chat, text: str, yes: bool):
+    if not _valid_chat_id(chat):
+        print(f"chat id 格式不對：{chat!r}（要像 -1001234567890 或 626453598）")
+        return 2
     from marketing_system.services import content_guard
 
     review = content_guard.review(text, source="telegram_admin.send",
@@ -319,7 +327,11 @@ def cmd_send(tg: Telegram, chat, text: str, yes: bool):
 
 
 def cmd_leave(tg: Telegram, chat, apply: bool, force: bool):
-    key = str(chat)
+    key = str(chat).strip()
+    if not _valid_chat_id(key):
+        print(f"chat id 格式不對：{chat!r}（要像 -1001234567890 或 626453598）")
+        print("提示：`-100xxxxxxxxxx` 是文件佔位符，不是真的 chat id。")
+        return 2
     if key in keep_ids() and not force:
         print(f"{chat} 是內部群／連動頻道，預設不退出（要退出加 --force）")
         return 1

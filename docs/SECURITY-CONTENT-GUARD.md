@@ -52,6 +52,36 @@ python3 marketing_system/scripts/telegram_admin.py audit
 - Render 環境變數 `TELEGRAM_BOT_TOKEN`
 - GitHub Secrets（如果有用到）
 
+### Render 正式站檢查
+
+```bash
+curl -s https://lewislunora.onrender.com/api/status | jq '.telegram_bot_token_set'
+```
+
+回 `false` 表示 Render 沒有 `TELEGRAM_BOT_TOKEN`，此時：
+
+- bot 本身仍可用（本機 token 有效）
+- 但正式站不會回覆 Telegram 訊息，webhook 也不會註冊
+
+到 Render Dashboard → `neo-marketing-system` → Environment 補上：
+
+| 變數 | 用途 |
+| --- | --- |
+| `TELEGRAM_BOT_TOKEN` | bot token（必填） |
+| `TELEGRAM_WEBHOOK_SECRET` | webhook 驗證字串，有設才會自動註冊 webhook |
+| `TELEGRAM_PUSH_CHAT_IDS` | 排程／免費管道推播目標（逗號分隔，未填就不推） |
+| `TELEGRAM_INTERNAL_CHAT_IDS` | 內部群，預設 `-1003739611959,626453598` |
+| `TELEGRAM_LINKED_CHANNEL_IDS` | 連動頻道，預設 `-1003937328575` |
+
+儲存後重新部署，再確認：
+
+```bash
+python3 marketing_system/scripts/telegram_admin.py webhook
+```
+
+`url` 應該變成 `https://lewislunora.onrender.com/api/telegram/webhook`。若仍是
+`(empty)`，先看 Render log 有沒有 `setWebhook` 失敗訊息。
+
 ---
 
 ## 2. 群組盤點與清理
