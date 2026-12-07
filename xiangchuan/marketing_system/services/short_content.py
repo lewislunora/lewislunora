@@ -83,11 +83,23 @@ def _publish_to_platforms(body, skip_post=None):
             variants[platform] = body
 
     from ..api.server import connectors, get_connectors  # lazy import 避免循環
+    from . import content_guard
     for platform, variant in variants.items():
         if platform == skip_post:
             continue
         conn = connectors.get(platform) or (get_connectors() or {}).get(platform)
         if not conn:
+            continue
+        review = content_guard.review(
+            variant, source="short_content.publish", platform=platform, target="auto",
+        )
+        if review["blocked"]:
+            execute(
+                "INSERT INTO promo_queue (platform, body, status, error) "
+                "VALUES (?, ?, 'blocked', ?)",
+                (platform, variant, content_guard.detail(review)),
+            )
+            logger.warning("short content blocked by guard: %s", content_guard.detail(review))
             continue
         try:
             conn.post(variant)

@@ -92,6 +92,8 @@ class TestPushPipeline:
         subprocess.run(["git", "clone", str(origin), str(work)], check=True, capture_output=True)
         subprocess.run(["git", "config", "user.name", "Test"], cwd=work, check=True, capture_output=True)
         subprocess.run(["git", "config", "user.email", "t@e.st"], cwd=work, check=True, capture_output=True)
+        # CI 的 git 預設分支不一定是 main；明確建立，避免 push origin main 失敗。
+        subprocess.run(["git", "checkout", "-B", "main"], cwd=work, check=True, capture_output=True)
 
         data_dir = work / "docs" / "data"
         data_dir.mkdir(parents=True)

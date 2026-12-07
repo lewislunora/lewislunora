@@ -185,6 +185,10 @@ def create_bot_post(bot: dict) -> int | None:
     )
     if not text:
         return None
+    from . import content_guard
+    if content_guard.review(text, source="ai_social.post", platform="site",
+                            target=bot["username"])["blocked"]:
+        return None
     pid = execute(
         "INSERT INTO feed_posts (user_id, content, post_type, author) VALUES (?, ?, ?, ?)",
         (bot["id"], text, bot["persona"] or "life", bot["name"]),
@@ -226,6 +230,10 @@ def create_bot_thread(bot: dict) -> int | None:
         return None
     if not title or not content:
         return None
+    from . import content_guard
+    if content_guard.review(f"{title}\n{content}", source="ai_social.thread",
+                            platform="site", target=bot["username"])["blocked"]:
+        return None
     execute(
         "INSERT INTO community_threads (title, content, author_name, is_anonymous) VALUES (?, ?, ?, 1)",
         (title, content, bot["name"]),
@@ -260,6 +268,10 @@ def bot_reply_to_thread(thread: dict, bot: dict) -> int | None:
         max_tokens=200,
     )
     if not text:
+        return None
+    from . import content_guard
+    if content_guard.review(text, source="ai_social.thread_reply", platform="site",
+                            target=str(thread.get("id", "")))["blocked"]:
         return None
     rid = execute(
         "INSERT INTO community_replies (thread_id, content, author_name, is_anonymous) VALUES (?, ?, ?, 1)",
@@ -339,6 +351,10 @@ def bot_reply_to_dm(bot: dict, conversation_id: int, history: list[dict]) -> int
         max_tokens=200,
     )
     if not text:
+        return None
+    from . import content_guard
+    if content_guard.review(text, source="ai_social.dm", platform="site",
+                            target=str(conversation_id))["blocked"]:
         return None
     mid = execute(
         "INSERT INTO messages (conversation_id, sender_id, body) VALUES (?, ?, ?)",
