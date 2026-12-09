@@ -14,6 +14,7 @@ import requests
 from ..ai.generator import AIContentGenerator
 from ..config import TELEGRAM_BOT_TOKEN, GROQ_API_KEY
 from . import telegram_policy as policy
+from . import chatops
 from . import bot_learning as learning
 from . import natural_reply
 from .knowledge_base import get_kb_reply, save_unanswered
@@ -624,7 +625,13 @@ def _process_update(update):
         if policy.command_internal_only(cmd) and not policy.is_internal(chat_id):
             response = "🔒 此指令僅供對內群組使用。"
         else:
-            response = _handle_command(chat_id, cmd, args)
+            # ChatOps 固定指令先處理；/start、/help 保留原本的完整說明。
+            ops_reply = (
+                chatops.handle(chat_id, cmd, args, is_internal=policy.is_internal(chat_id))
+                if cmd not in ("start", "help", "幫助")
+                else None
+            )
+            response = ops_reply if ops_reply is not None else _handle_command(chat_id, cmd, args)
     else:
         # 自然語言交給同一套意圖引擎：計算／翻譯／筆記／提醒都免打斜線。
         response = route_natural_language(clean, chat_id)
