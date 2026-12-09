@@ -50,6 +50,7 @@ from ..services.openclaw_agent import (
 from ..services import telegram_policy as tg_policy
 from ..services import bot_learning as tg_learning
 from ..services import natural_reply
+from ..services import chatops
 from ..services.knowledge_base import get_kb_reply, get_pending, auto_learn
 from ..services.analytics import track_async, summary as analytics_summary
 from ..services.story_generator import AIStoryGenerator
@@ -248,6 +249,7 @@ class AccountCreate(BaseModel):
 @app.on_event("startup")
 def startup():
     init_db()
+    chatops.init_tables()
     StudentDatabase.init_db()
     _sync_scheduler_connectors()
     # 到期的 Telegram 提醒由既有排程迴圈送出（約每分鐘一次）。
@@ -1166,6 +1168,11 @@ async def telegram_webhook(request: Request):
                 reply = "🔒 此指令僅供對內群組使用。"
             elif cmd in ("start", "help") and not tg_policy.is_internal(cid):
                 reply = TELEGRAM_PUBLIC_WELCOME
+            elif tg_policy.is_internal(cid) and cmd in (
+                "audit", "seo", "waf_request", "waf", "waf_list",
+                "waf_allow", "waf_block", "status", "狀態", "deploy", "部署",
+            ):
+                reply = chatops.handle(cid, cmd, cmd_args, is_internal=True)
             elif cmd in tg_policy.allowed_commands(cid):
                 reply = openclaw_handle(cid, cmd, cmd_args)
                 is_ai_reply = cmd not in ("start", "help")
@@ -1228,6 +1235,59 @@ def _webhook_platform(request):
         if f"/{p}" in path:
             return p
     return "facebook"
+
+
+@app.post("/api/line/webhook")
+async def line_webhook(request: Request):
+    """LINE Messaging API webhook：驗簽後只處理管理員固定指令。"""
+    secret = os.getenv("LINE_CHANNEL_SECRET", "")
+    signature = request.headers.get("x-line-signature", "")
+    body = await request.body()
+    if not secret or not signature:
+        raise HTTPException(403, "Invalid LINE signature")
+    digest = hmac.new(secret.encode(), body, hashlib.sha256).digest()
+    import base64 as _base64
+    if not hmac.compare_digest(signature, _base64.b64encode(digest).decode()):
+        raise HTTPException(403, "Invalid LINE signature")
+
+    try:
+        payload = json.loads(body or b"{}")
+    except Exception:
+        return {"ok": True}
+
+    line_user = os.getenv("LINE_ADMIN_USER_ID", "").strip()
+    if not line_user:
+        return {"ok": True, "processed": 0, "note": "LINE_ADMIN_USER_ID not set"}
+
+    replies = []
+    for event in payload.get("events", []):
+        if event.get("type") != "message":
+            continue
+        msg = event.get("message") or {}
+        text = (msg.get("text") or "").strip()
+        if not text.startswith("/"):
+            continue
+        if line_user and str((event.get("source") or {}).get("userId", "")) != line_user:
+            continue
+        parts = text[1:].split(maxsplit=1)
+        cmd, args = parts[0].lower(), (parts[1] if len(parts) > 1 else "")
+        answer = chatops.handle(
+            line_user or "line-admin", cmd, args, is_internal=True, admin_ok=True
+        )
+        if answer:
+            replies.append({"type": "text", "text": answer[:4000]})
+
+    token = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "")
+    if replies and token:
+        import requests as _req
+        for reply in replies:
+            _req.post(
+                "https://api.line.me/v2/bot/message/push",
+                headers={"Authorization": f"Bearer {token}"},
+                json={"to": line_user, "messages": [reply]},
+                timeout=10,
+            )
+    return {"ok": True, "processed": len(replies)}
 
 
 @app.api_route("/api/webhooks/facebook", methods=["GET", "POST"])

@@ -1,0 +1,33 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8787,
+  "jobs": {
+    "site_health": {
+      "kind": "http",
+      "url": "https://lewislunora.onrender.com/api/health",
+      "timeout": 10
+    },
+    "site_status": {
+      "kind": "http",
+      "url": "https://lewislunora.onrender.com/api/status",
+      "timeout": 15
+    },
+    "waf_pending": {
+      "kind": "sqlite_read",
+      "db": "~/Downloads/lewislunora/xiangchuan/marketing_system/data/marketing.db",
+      "query": "SELECT id, action, target, note, status, created_at FROM ops_requests WHERE status='pending' ORDER BY id DESC LIMIT 10",
+      "limit": 10
+    },
+    "telegram_audit": {
+      "kind": "telegram_audit",
+      "script": "~/Downloads/lewislunora/xiangchuan/marketing_system/scripts/telegram_admin.py",
+      "timeout": 30
+    }
+  },
+  "schedules": [
+    {"job": "site_health", "every_seconds": 300},
+    {"job": "site_status", "every_seconds": 3600},
+    {"job": "waf_pending", "every_seconds": 600},
+    {"job": "telegram_audit", "every_seconds": 86400}
+  ]
+}

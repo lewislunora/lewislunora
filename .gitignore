@@ -16,3 +16,7 @@ xiangchuan/marketing_system/data/backup_*.json
 *.tfstate
 *.tfstate.*
 **/terraform.tfvars
+
+# local ops runner
+ops/runner/jobs.json
+ops/runner/logs/

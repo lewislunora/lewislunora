@@ -35,6 +35,7 @@ ALL_COMMANDS = frozenset({
     "自動化", "auto",
     "部署", "deploy",
     "狀態", "status",
+    "audit", "seo", "waf_request", "waf", "waf_list", "waf_allow", "waf_block",
 })
 
 # 翻譯/搜尋/計算成本低可對外開放；生圖、語音會花 API 費用，個人資料僅對內。
@@ -45,6 +46,7 @@ PUBLIC_COMMANDS = frozenset({
 INTERNAL_ONLY_COMMANDS = frozenset({
     "自動化", "auto", "部署", "deploy", "狀態", "status", "生圖", "image",
     "筆記", "note", "提醒", "remind", "語音", "voice",
+    "audit", "seo", "waf_request", "waf", "waf_list", "waf_allow", "waf_block",
 })
 
 GROUP_TYPES = frozenset({"group", "supergroup", "channel"})
