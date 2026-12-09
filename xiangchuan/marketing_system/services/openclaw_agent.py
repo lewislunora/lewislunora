@@ -459,6 +459,9 @@ def route_natural_language(text, chat_id=None):
         if hint:
             return _shorten(hint, chat_id=chat_id)
         return short_answer(text, chat_id)
+    if intent == "deploy":
+        # 自然語言「部署」也必須走二次確認，不直接觸發。
+        return chatops.deploy_text(chat_id)
     pattern = _INTENT_ARGS.get(intent)
     args = re.sub(pattern, "", (text or "").strip(), flags=re.I).strip() if pattern else (text or "").strip()
     return _handle_command(chat_id, intent, args)
@@ -487,27 +490,8 @@ def short_answer(text: str, chat_id=None) -> str:
 
 
 def _cmd_deploy():
-    if DEPLOY_HOOK_URL:
-        try:
-            resp = requests.post(DEPLOY_HOOK_URL, timeout=30)
-            if resp.ok:
-                return (
-                    "🚀 *部署已觸發！*\n"
-                    "網站正在更新中，約 1-2 分鐘完成。\n\n"
-                    "📌 GitHub Pages: https://lewislunora.github.io/lewislunora/\n"
-                    "📌 Render: https://lewislunora.onrender.com/"
-                )
-            else:
-                return f"⚠️ 部署觸發失敗：HTTP {resp.status_code}"
-        except Exception as e:
-            return f"⚠️ 部署請求錯誤：{e}"
-    return (
-        "🚀 *部署方式*\n\n"
-        "目前支援的部署方式：\n"
-        "1️⃣ GitHub Push → GitHub Pages 自動更新\n"
-        "2️⃣ Render 自動偵測 GitHub 變更\n\n"
-        "💡 設定 `RENDER_DEPLOY_HOOK` 環境變數即可透過此指令觸發部署。"
-    )
+    """一律引導到 ChatOps 的二次確認流程，不在這裡直接觸發部署。"""
+    return "🚀 請使用 `/deploy`，系統會給你確認碼；回覆確認碼後才會觸發部署。"
 
 
 def _cmd_auto(args=""):

@@ -1,3 +1,6 @@
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 import pytest
 
 from marketing_system.services import chatops
@@ -54,7 +57,8 @@ def test_handle_routes_aliases(monkeypatch):
     chatops.ADMIN_CHAT_IDS = {ADMIN}
     assert "SEO 設定" in chatops.handle(ADMIN, "seo")
     assert "WAF 需求單" in chatops.handle(ADMIN, "waf", "allow 9.9.9.9 test")
-    assert chatops.handle(ADMIN, "deploy") is None
+    assert "部署" in chatops.handle(ADMIN, "deploy")
+    assert chatops.handle(ADMIN, "unknown_command") is None
 
 
 def test_line_webhook_signature(admin_client, monkeypatch):
@@ -96,3 +100,83 @@ def test_line_webhook_requires_admin_user(admin_client, monkeypatch):
     )
     assert resp.status_code == 200
     assert resp.json()["processed"] == 0
+
+
+class _DeployHook(BaseHTTPRequestHandler):
+    hits = 0
+
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        type(self).hits += 1
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"ok")
+
+
+@pytest.fixture
+def deploy_hook(monkeypatch):
+    _DeployHook.hits = 0
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _DeployHook)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setenv("RENDER_DEPLOY_HOOK", f"http://127.0.0.1:{server.server_port}/hook/secret")
+    monkeypatch.setenv("TELEGRAM_ADMIN_CHAT_IDS", ADMIN)
+    chatops.ADMIN_CHAT_IDS = {ADMIN}
+    try:
+        yield server
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def _code_from(text):
+    import re
+    match = re.search(r"/deploy confirm ([0-9A-F]{6})", text)
+    assert match, text
+    return match.group(1)
+
+
+def test_deploy_requires_admin(deploy_hook):
+    assert "僅供站長" in chatops.deploy_text(STRANGER, "")
+
+
+def test_deploy_needs_confirm_then_triggers(deploy_hook):
+    first = chatops.deploy_text(ADMIN, "")
+    assert "準備部署" in first
+    code = _code_from(first)
+    assert _DeployHook.hits == 0
+
+    second = chatops.deploy_text(ADMIN, f"confirm {code}")
+    assert "部署已觸發" in second
+    assert _DeployHook.hits == 1
+    # 不可把 hook URL 回傳給使用者
+    assert "hook/secret" not in first + second
+
+
+def test_deploy_bad_code(deploy_hook):
+    assert "找不到" in chatops.deploy_text(ADMIN, "confirm ABCDEF")
+
+
+def test_deploy_cooldown_after_trigger(deploy_hook):
+    code = _code_from(chatops.deploy_text(ADMIN, ""))
+    assert "部署已觸發" in chatops.deploy_text(ADMIN, f"confirm {code}")
+    assert "冷卻" in chatops.deploy_text(ADMIN, "")
+
+
+def test_deploy_missing_hook(monkeypatch):
+    monkeypatch.delenv("RENDER_DEPLOY_HOOK", raising=False)
+    monkeypatch.setenv("TELEGRAM_ADMIN_CHAT_IDS", ADMIN)
+    chatops.ADMIN_CHAT_IDS = {ADMIN}
+    assert "尚未設定部署鉤子" in chatops.deploy_text(ADMIN, "")
+
+
+def test_deploy_status(deploy_hook):
+    assert "沒有部署紀錄" in chatops.deploy_text(ADMIN, "status")
+    code = _code_from(chatops.deploy_text(ADMIN, ""))
+    chatops.deploy_text(ADMIN, f"confirm {code}")
+    assert "最近部署紀錄" in chatops.deploy_text(ADMIN, "status")
+
+
+def test_line_admin_override():
+    assert "系統狀態" in chatops.handle("Uline", "status", is_internal=True, admin_ok=True)

@@ -1170,7 +1170,7 @@ async def telegram_webhook(request: Request):
                 reply = TELEGRAM_PUBLIC_WELCOME
             elif tg_policy.is_internal(cid) and cmd in (
                 "audit", "seo", "waf_request", "waf", "waf_list",
-                "waf_allow", "waf_block", "status", "狀態",
+                "waf_allow", "waf_block", "status", "狀態", "deploy", "部署",
             ):
                 reply = chatops.handle(cid, cmd, cmd_args, is_internal=True)
             elif cmd in tg_policy.allowed_commands(cid):
@@ -1271,7 +1271,9 @@ async def line_webhook(request: Request):
             continue
         parts = text[1:].split(maxsplit=1)
         cmd, args = parts[0].lower(), (parts[1] if len(parts) > 1 else "")
-        answer = chatops.handle(line_user or "line-admin", cmd, args, is_internal=True)
+        answer = chatops.handle(
+            line_user or "line-admin", cmd, args, is_internal=True, admin_ok=True
+        )
         if answer:
             replies.append({"type": "text", "text": answer[:4000]})
 
