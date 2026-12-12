@@ -272,6 +272,10 @@ def _cleanup_public_content():
                 "UPDATE novel_chapters SET title = '第' || chapter_number || '章' "
                 "WHERE title = '第N章' AND chapter_number IS NOT NULL"
             )
+            conn.execute(
+                "UPDATE novel_chapters SET title = '第' || chapter_number || '章' "
+                "WHERE title IN ('（續）', '（续）') AND chapter_number IS NOT NULL"
+            )
             conn.commit()
             try:
                 conn.execute(
