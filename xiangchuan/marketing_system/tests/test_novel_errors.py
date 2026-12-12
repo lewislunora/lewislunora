@@ -71,3 +71,27 @@ def test_failed_chapter_does_not_bump_chapter_count():
 
     row = fetch_one("SELECT chapter_count FROM novels WHERE id=?", (novel["id"],))
     assert row["chapter_count"] == 1
+
+
+def test_read_empty_chapter_is_not_served(client):
+    execute(
+        "INSERT INTO novels (id, title, summary, genre, status, chapter_count) "
+        "VALUES (4242, '空章小說', 'x', '都市', 'serializing', 2)"
+    )
+    execute(
+        "INSERT INTO novel_chapters (novel_id, chapter_number, title, content) "
+        "VALUES (4242, 1, '第一章', '正常內容')"
+    )
+    execute(
+        "INSERT INTO novel_chapters (novel_id, chapter_number, title, content) "
+        "VALUES (4242, 2, '（續）', '')"
+    )
+
+    r = client.post(
+        "/api/novels/read", json={"novel_id": 4242, "chapter_number": 2}
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert data["chapter"] is None
+    assert data["error"]
+    assert "請稍後再試" in data["error"]

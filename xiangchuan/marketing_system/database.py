@@ -265,9 +265,7 @@ def _cleanup_public_content():
                 "OR content LIKE '%[AI 診斷]%' OR content LIKE '%[AI 诊断]%'"
             )
             conn.execute(
-                "DELETE FROM novel_chapters WHERE "
-                "(title IS NULL OR trim(title)='' OR title='第N章') "
-                "AND (content IS NULL OR trim(content)='')"
+                "DELETE FROM novel_chapters WHERE content IS NULL OR trim(content)=''"
             )
             # 剩下的佔位標題改成真正的章節名。
             conn.execute(
