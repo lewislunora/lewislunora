@@ -95,3 +95,56 @@ def test_read_empty_chapter_is_not_served(client):
     assert data["chapter"] is None
     assert data["error"]
     assert "請稍後再試" in data["error"]
+
+
+def test_generated_chapter_without_title_uses_chapter_number():
+    from unittest.mock import MagicMock
+
+    from marketing_system.services.serial_novel import SerialNovelEngine
+
+    execute(
+        "INSERT INTO novels (title, summary, genre, status, chapter_count) "
+        "VALUES ('標題測試', 'x', '都市', 'serializing', 1)"
+    )
+    execute(
+        "INSERT INTO novel_chapters (novel_id, chapter_number, title, content) "
+        "SELECT id, 1, '第一章', '內容' FROM novels WHERE title='標題測試'"
+    )
+    novel = fetch_one("SELECT * FROM novels WHERE title='標題測試'")
+
+    body = "這是一段沒有任何短標題的長篇小說正文，長度超過三十個字，應該被視為內文而不是章節名稱。\n\n第二段內容。"
+    msg = MagicMock()
+    msg.content = body
+    msg.reasoning_content = ""
+    choice = MagicMock()
+    choice.message = msg
+    client = MagicMock()
+    client.chat.completions.create.return_value = MagicMock(choices=[choice])
+
+    eng = SerialNovelEngine()
+    eng.client = client
+    chap, is_new = eng.ensure_chapter(novel["id"], 2)
+
+    assert is_new is True
+    assert chap is not None
+    assert chap["title"] == "第2章"
+
+
+def test_cleanup_renames_placeholder_titles():
+    from marketing_system.database import _cleanup_public_content
+
+    execute(
+        "INSERT INTO novels (id, title, summary, genre, status, chapter_count) "
+        "VALUES (5151, '標題清理', 'x', '都市', 'serializing', 1)"
+    )
+    execute(
+        "INSERT INTO novel_chapters (novel_id, chapter_number, title, content) "
+        "VALUES (5151, 1, '（續）', '有內容')"
+    )
+
+    _cleanup_public_content()
+
+    row = fetch_one(
+        "SELECT title FROM novel_chapters WHERE novel_id=5151 AND chapter_number=1"
+    )
+    assert row["title"] == "第1章"

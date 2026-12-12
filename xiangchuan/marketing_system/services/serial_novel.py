@@ -195,6 +195,9 @@ class SerialNovelEngine:
                 f"(title={title!r}, len={len(body or '')})"
             )
             return None, False
+        # 模型沒給標題時，不要讓每章都叫「（續）」，直接用章號命名
+        if not title or title.strip() in ("（續）", "（续）", "第N章"):
+            title = f"第{chapter_no}章"
         try:
             execute(
                 "INSERT INTO novel_chapters (novel_id, chapter_number, title, content) VALUES (?,?,?,?)",
