@@ -1741,8 +1741,9 @@ def novel_read(data: NovelReadRequest, request: Request):
                 chap = fetch_one("SELECT * FROM novel_chapters WHERE novel_id=? ORDER BY chapter_number DESC LIMIT 1", (data.novel_id,))
             target = chap["chapter_number"]
 
-    if not chap:
-        return {"novel_id": data.novel_id, "chapter": None, "error": "尚未有章節，請稍後再試"}
+    if not chap or not (chap["content"] or "").strip():
+        # 空章（AI 失敗留下的佔位）不要回給讀者，也不要顯示空白頁
+        return {"novel_id": data.novel_id, "chapter": None, "error": "本章還在生成中，請稍後再試"}
 
     # 門檻：免費讀前 free 章；超過需 Pro
     locked = target > free and plan == "free"
