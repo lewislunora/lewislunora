@@ -526,20 +526,23 @@ async def contact_form(request: Request):
 
 
 @app.get("/api/contacts")
-def list_contacts(page: int = 1, per_page: int = 50):
+def list_contacts(request: Request, page: int = 1, per_page: int = 50):
+    """聯絡表單名單：含個資，僅限管理員。"""
+    _require_admin(request)
+    page = max(1, int(page))
+    per_page = max(1, min(int(per_page), 200))
     offset = (page - 1) * per_page
     items = fetch(
         "SELECT * FROM contacts ORDER BY created_at DESC LIMIT ? OFFSET ?",
         [per_page, offset],
     )
     total = fetch("SELECT COUNT(*) as c FROM contacts")[0]["c"]
-    return {"items": items, "total": total, "page": page}
+    return {"items": items, "total": total, "page": page, "per_page": per_page}
 
 
 @app.delete("/api/contacts/{cid}")
 def delete_contact(request: Request, cid: int):
-    if not _current_user(request):
-        raise HTTPException(status_code=401, detail="請先登入")
+    _require_admin(request)
     execute("DELETE FROM contacts WHERE id=?", [cid])
     return {"status": "ok"}
 

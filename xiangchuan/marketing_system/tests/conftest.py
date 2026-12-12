@@ -49,16 +49,21 @@ def client():
 
 
 @pytest.fixture
-def admin_client(client):
-    """通過管理員驗證的 client，供管理端 API 測試使用。"""
+def admin_client():
+    """通過管理員驗證的獨立 client，供管理端 API 測試使用。
+
+    刻意不共用 `client`，否則在同一個測試裡同時要求兩者時，
+    一般 client 會沿用管理員 cookie，測不到 401/403 的情境。
+    """
     execute(
         "INSERT OR REPLACE INTO users "
         "(username, email, password_hash, salt, token, is_admin, is_active) "
         "VALUES (?, ?, ?, ?, ?, 1, 1)",
         ["sec_admin", "sec_admin@test.com", "x", "s", "sec-admin-token"],
     )
-    client.cookies.set("token", "sec-admin-token")
-    return client
+    admin = TestClient(app)
+    admin.cookies.set("token", "sec-admin-token")
+    return admin
 
 
 @pytest.fixture
