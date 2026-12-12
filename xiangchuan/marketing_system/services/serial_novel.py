@@ -109,15 +109,18 @@ class SerialNovelEngine:
             if not body:
                 msg = resp.choices[0].message
                 extra = getattr(msg, "reasoning_content", None) or getattr(msg, "content", "") or ""
-                return "（續）", f"⚠️ [AI 空回傳] reasoning={str(extra)[:400]}\n"
+                logger.warning(f"GROQ novel empty body: reasoning={str(extra)[:400]}")
+                return "", ""
             stripped = self._strip_title(body)
             if not stripped:
-                # 模型只回單行短字（例如只有標題）：診斷化，避免存下空章
-                return "（續）", f"⚠️ [AI 回傳過短] body={body[:400]!r}\n"
+                # 模型只回單行短字（例如只有標題）：視為失敗，不要存下空章
+                logger.warning(f"GROQ novel body too short: body={body[:400]!r}")
+                return "", ""
             return self._extract_title(body), stripped
         except Exception as e:
             logger.error(f"GROQ novel continue failed: {e}")
-            return "第N章", f"⚠️ [AI 診斷] {type(e).__name__}: {e}\n"
+            # 原始錯誤（RateLimitError／組織 ID 等）絕不能寫進章節或回給讀者
+            return "", ""
 
     def _extract_title(self, body: str):
         line = body.splitlines()[0].strip()[:40]
@@ -185,6 +188,13 @@ class SerialNovelEngine:
             return latest, False
 
         title, body = self.continue_novel(novel, chapter_no)
+        if not body or not body.strip() or title.startswith("第N章"):
+            # AI 失敗／空回傳：不留佔位章，讀者端會拿到「請稍後再試」
+            logger.warning(
+                f"skip saving bad chapter for novel {novel_id} #{chapter_no} "
+                f"(title={title!r}, len={len(body or '')})"
+            )
+            return None, False
         try:
             execute(
                 "INSERT INTO novel_chapters (novel_id, chapter_number, title, content) VALUES (?,?,?,?)",
