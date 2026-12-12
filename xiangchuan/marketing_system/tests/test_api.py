@@ -88,17 +88,47 @@ class TestContact:
             total = fetch("SELECT COUNT(*) AS c FROM contacts")[0]["c"]
             assert total >= 1
 
-    def test_list_contacts(self, client, sample_contact):
+    def test_list_contacts(self, admin_client, client, sample_contact):
         with patch("marketing_system.api.server.send_contact_email") as mock_email:
             mock_email.return_value = {"status": "sent"}
             client.post("/api/contact", json=sample_contact)
-        resp = client.get("/api/contacts")
+        resp = admin_client.get("/api/contacts")
         assert resp.status_code == 200
         data = resp.json()
         assert data["total"] >= 1
         assert len(data["items"]) >= 1
 
-    def test_contacts_with_pagination(self, client, sample_contact):
+    def test_contacts_require_admin(self, client, sample_contact):
+        assert client.get("/api/contacts").status_code == 401
+        execute(
+            "INSERT OR REPLACE INTO users "
+            "(username, email, password_hash, salt, token, is_admin, is_active) "
+            "VALUES (?, ?, ?, ?, ?, 0, 1)",
+            ["normal_user", "normal@test.com", "x", "s", "normal-token"],
+        )
+        client.cookies.set("token", "normal-token")
+        assert client.get("/api/contacts").status_code == 403
+
+    def test_delete_contact_requires_admin(self, admin_client, client, sample_contact):
+        execute(
+            "INSERT INTO contacts (name, company, contact, email, industry, message) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            [sample_contact["姓名"], sample_contact["公司"], sample_contact["聯絡方式"],
+             sample_contact["Email"], sample_contact["行業別"], sample_contact["備註"]],
+        )
+        cid = fetch("SELECT id FROM contacts ORDER BY id DESC LIMIT 1")[0]["id"]
+        assert client.delete(f"/api/contacts/{cid}").status_code == 401
+        execute(
+            "INSERT OR REPLACE INTO users "
+            "(username, email, password_hash, salt, token, is_admin, is_active) "
+            "VALUES (?, ?, ?, ?, ?, 0, 1)",
+            ["delete_user", "delete@test.com", "x", "s", "delete-token"],
+        )
+        client.cookies.set("token", "delete-token")
+        assert client.delete(f"/api/contacts/{cid}").status_code == 403
+        assert admin_client.delete(f"/api/contacts/{cid}").status_code == 200
+
+    def test_contacts_with_pagination(self, admin_client, sample_contact):
         # 直接插入 5 筆（繞過 API 的 rate limit，專測 pagination 邏輯）
         execute(
             "INSERT INTO contacts (name, company, contact, email, industry, message) VALUES (?, ?, ?, ?, ?, ?)",
@@ -111,7 +141,7 @@ class TestContact:
                 [sample_contact["姓名"] + str(_), sample_contact["公司"], sample_contact["聯絡方式"],
                  sample_contact["Email"], sample_contact["行業別"], sample_contact["備註"]],
             )
-        resp = client.get("/api/contacts?per_page=2")
+        resp = admin_client.get("/api/contacts?per_page=2")
         data = resp.json()
         assert len(data["items"]) == 2
 
