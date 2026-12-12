@@ -79,6 +79,26 @@ app.add_middleware(
 
 app.include_router(student_router)
 
+
+_BACKUP_PATHS = ("/data/db_backup.json", "/data/test_backup.json")
+
+
+@app.middleware("http")
+async def _guard_backup_downloads(request: Request, call_next):
+    """備份檔預設不公開。
+
+    設定 BACKUP_PULL_TOKEN 後，只有帶正確 X-Backup-Token 的請求（GitHub
+    Actions 備份 job）能下載；未設定時仍允許讀取，但檔案本身已只含公開內容。
+    """
+    if request.url.path.rstrip("/").lower() in _BACKUP_PATHS:
+        expected = os.getenv("BACKUP_PULL_TOKEN", "")
+        if expected:
+            got = request.headers.get("x-backup-token", "")
+            if not hmac.compare_digest(got, expected):
+                return JSONResponse({"detail": "Not found"}, status_code=404)
+    return await call_next(request)
+
+
 scheduler = ContentScheduler()
 
 connectors = {}

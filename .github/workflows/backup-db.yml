@@ -13,8 +13,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch database backup from Render
+        env:
+          BACKUP_PULL_TOKEN: ${{ secrets.BACKUP_PULL_TOKEN }}
         run: |
-          curl -sL "https://lewislunora.onrender.com/data/db_backup.json" -o docs/data/db_backup.json
+          # 備份檔只含公開內容；若 Render 設了 BACKUP_PULL_TOKEN，
+          # 這裡也要帶同一組 token，否則 endpoint 會回 404。
+          if ! curl -fsS \
+            -H "X-Backup-Token: ${BACKUP_PULL_TOKEN}" \
+            "https://lewislunora.onrender.com/data/db_backup.json" \
+            -o /tmp/db_backup.json; then
+            echo "::warning::無法取得備份（可能是 BACKUP_PULL_TOKEN 尚未同步設定），本次跳過。"
+            exit 0
+          fi
+          python3 -c "import json; json.load(open('/tmp/db_backup.json'))"
+          mv /tmp/db_backup.json docs/data/db_backup.json
       - name: Commit and push if changed
         run: |
           git config user.name "DB Backup Bot"

@@ -32,6 +32,32 @@ DB_TABLES = [
     "affiliate_clicks",
 ]
 
+# 備份檔放在公開的 docs/data/ 底下，會被 Render / GitHub Pages 直接下載，
+# 所以只允許「公開內容」進備份。帳號、使用者、聯絡人、訊息、稽核紀錄、
+# 訂閱名單、金流相關資料一律不寫入；少了這些資料也不能影響網站內容還原。
+PUBLIC_BACKUP_TABLES = (
+    "contents", "analytics",
+    "ai_templates", "kb_entries", "kb_pending",
+    "page_views", "geo_cache",
+    "comments", "reactions", "feed_posts", "community_threads",
+    "community_replies", "article_views", "promo_queue",
+    "pages",
+    "novels", "novel_chapters",
+    "seo_articles",
+    "site_settings", "site_settings_history",
+    "gov_catalog", "gov_datasets", "gov_rows",
+)
+
+# 即使是公開內容，也不能把訪客 IP / UA 寫進可下載的備份。
+BACKUP_PII_COLUMNS = {
+    "page_views": ("ip", "user_agent"),
+    "affiliate_clicks": ("ip", "user_agent"),
+    "geo_cache": ("ip",),
+}
+
+# 明顯是測試資料或 AI 失敗訊息，不該出現在公開站上。
+TEST_NOVEL_TITLES = ("測試", "卡死測試", "自癒驗證-7001")
+
 
 def _conn():
     conn = sqlite3.connect(str(DATABASE_PATH))
@@ -157,14 +183,19 @@ def _dump_to_json():
         return
     conn.row_factory = sqlite3.Row
     data = {}
-    for table in DB_TABLES:
+    for table in PUBLIC_BACKUP_TABLES:
         if table in ("gov_catalog", "gov_datasets", "gov_rows"):
             continue
         try:
             rows = conn.execute(f"SELECT * FROM {table}").fetchall()
-            data[table] = [dict(r) for r in rows]
         except Exception:
             data[table] = []
+            continue
+        drop = set(BACKUP_PII_COLUMNS.get(table, ()))
+        data[table] = [
+            {k: v for k, v in dict(r).items() if k not in drop}
+            for r in rows
+        ]
     conn.close()
     DATABASE_BACKUP_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATABASE_BACKUP_PATH.write_text(
@@ -206,6 +237,56 @@ def _try_git_push():
         )
     except Exception as e:
         logger.warning(f"Git backup push failed: {e}")
+
+
+def _cleanup_public_content():
+    """移除不該公開的測試資料（可重複執行）。
+
+    - 測試小說（測試／卡死測試／自癒驗證-7001）與其章節
+    - 內容是 AI 失敗訊息（RateLimitError／[AI 診斷]）的章節
+    - 標題為「第N章」且內容為空的佔位章節
+    """
+    try:
+        conn = _conn()
+        try:
+            marks = ",".join("?" for _ in TEST_NOVEL_TITLES)
+            ids = [
+                r[0] for r in conn.execute(
+                    f"SELECT id FROM novels WHERE title IN ({marks})",
+                    TEST_NOVEL_TITLES,
+                ).fetchall()
+            ]
+            if ids:
+                q = ",".join("?" for _ in ids)
+                conn.execute(f"DELETE FROM novel_chapters WHERE novel_id IN ({q})", ids)
+                conn.execute(f"DELETE FROM novels WHERE id IN ({q})", ids)
+            conn.execute(
+                "DELETE FROM novel_chapters WHERE content LIKE '%RateLimitError%' "
+                "OR content LIKE '%[AI 診斷]%' OR content LIKE '%[AI 诊断]%'"
+            )
+            conn.execute(
+                "DELETE FROM novel_chapters WHERE "
+                "(title IS NULL OR trim(title)='' OR title='第N章') "
+                "AND (content IS NULL OR trim(content)='')"
+            )
+            # 剩下的佔位標題改成真正的章節名。
+            conn.execute(
+                "UPDATE novel_chapters SET title = '第' || chapter_number || '章' "
+                "WHERE title = '第N章' AND chapter_number IS NOT NULL"
+            )
+            conn.commit()
+            try:
+                conn.execute(
+                    "UPDATE novels SET chapter_count = "
+                    "(SELECT COUNT(*) FROM novel_chapters c WHERE c.novel_id = novels.id)"
+                )
+                conn.commit()
+            except sqlite3.OperationalError:
+                pass
+        finally:
+            conn.close()
+    except Exception as e:
+        logger.warning(f"cleanup public content failed: {e}")
 
 
 def init_db():
@@ -786,6 +867,9 @@ CREATE TABLE IF NOT EXISTS social_identities (
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone_e164) WHERE phone_e164 != ''")
     conn.commit()
     conn.close()
+
+    # 清掉測試小說與 AI 錯誤訊息，避免它們被寫回公開備份或顯示在網站上
+    _cleanup_public_content()
 
     # Seed: 開局連載小說（網站一上線就有內容，第一章由讀者首次瀏覽時 AI 續寫）
     _seed_novels()
