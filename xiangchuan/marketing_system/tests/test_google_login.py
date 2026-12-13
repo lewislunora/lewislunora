@@ -89,3 +89,16 @@ def test_master_treats_anonymous_check_as_login():
     assert "d.user && (d.user.email" in html
     assert "showLogin()" in html
     assert "showNotAdmin(d.user)" in html
+
+
+def test_google_login_doc_is_present_and_accurate():
+    doc = (DOCS_DIR / "GOOGLE-LOGIN.md").read_text(encoding="utf-8")
+    assert "https://lewislunora.onrender.com/api/auth/oauth/google/callback" in doc
+    for var in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "ADMIN_BOOTSTRAP_TOKEN"):
+        assert var in doc
+    # 文件不得含真實憑證
+    assert "apps.googleusercontent.com" in doc  # 只描述格式
+    assert "GOCSPX-" not in doc
+    # 控制總後台要連到這份文件
+    master = (DOCS_DIR / "admin" / "master.html").read_text(encoding="utf-8")
+    assert "../GOOGLE-LOGIN.md" in master
