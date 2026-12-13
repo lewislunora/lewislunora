@@ -15,6 +15,7 @@
 | 登入頁按鈕 | `docs/login.html` | 依 `/api/auth/providers` 自動產生「使用 Google 登入」 |
 | 控制總後台按鈕 | `docs/admin/master.html` | 未登入時顯示「用 Google 登入」 |
 | 一次性管理員開通 | `POST /api/admin/bootstrap` | 需 `ADMIN_BOOTSTRAP_TOKEN`，見第三節 |
+| 授權總覽頁 | `/admin/keys.html` | 所有金鑰「有沒有設」與去哪設定；只回布林，不含值 |
 | 管理員判斷 | DB `users.is_admin` | `_require_admin()` 會查這個欄位，不看 email 網域 |
 
 流程：`master.html` → Render `/api/auth/oauth/google/authorize?next=/admin/master.html`
@@ -117,6 +118,9 @@ curl -s https://lewislunora.onrender.com/api/admin/check -b 'token=<你的 token
 
 前端檢查：`/admin/master` 在未登入時要看到登入表單與「用 Google 登入」；
 `GOOGLE_CLIENT_ID` 沒設時按鈕顯示「Google 登入尚未設定」並指出缺哪個變數。
+
+所有金鑰的即時狀態集中在 `/admin/keys.html`（需管理員）：已設定／未設定、必要或選用、
+去哪個後台設定、一鍵複製變數名稱。它只讀布林，不會回傳任何金鑰內容。
 
 ---
 

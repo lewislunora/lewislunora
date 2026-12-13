@@ -2350,6 +2350,16 @@ async def serve_admin_master():
     raise HTTPException(404, "Not found")
 
 
+@app.get("/admin/keys")
+@app.get("/admin/keys/")
+@app.get("/admin/keys.html")
+async def serve_admin_keys():
+    fp = DOCS_DIR / "admin" / "keys.html"
+    if fp.exists():
+        return HTMLResponse(fp.read_text(encoding="utf-8"))
+    raise HTTPException(404, "Not found")
+
+
 @app.get("/admin/analytics")
 @app.get("/admin/analytics/")
 async def serve_admin_analytics():
@@ -4130,6 +4140,15 @@ def admin_check(request: Request):
         return {"admin": False}
     full = fetch_one("SELECT is_admin FROM users WHERE id=?", (u["id"],))
     return {"admin": bool(full and full.get("is_admin")), "user": _user_dict(u)}
+
+
+@app.get("/api/admin/keys")
+def admin_keys(request: Request):
+    """授權總覽：每個金鑰是否已設定。只回布林，不回傳值或長度。"""
+    _require_admin(request)
+    from ..services.credential_catalog import credential_status
+
+    return credential_status()
 
 
 class SiteSettingsBody(BaseModel):
