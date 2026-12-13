@@ -42,6 +42,7 @@ PUBLIC_BACKUP_TABLES = (
     "comments", "reactions", "feed_posts", "community_threads",
     "community_replies", "article_views", "promo_queue",
     "affiliate_clicks",
+    "platform_accounts", "platform_metrics_daily",
     "pages",
     "novels", "novel_chapters",
     "seo_articles",
@@ -57,6 +58,8 @@ PRIVATE_BACKUP_TABLES = (
     "conversations", "messages", "follows", "incoming_messages",
     "schedules", "bot_chat_habits", "ai_bot_actions",
     "admin_audit", "notes", "reminders", "subscribers",
+    # 興趣調查的自由輸入欄位可能被訪客寫進個資，只放加密私有段。
+    "audience_survey",
 )
 
 PRIVATE_BACKUP_FIELD = "_private"
@@ -67,6 +70,9 @@ BACKUP_PII_COLUMNS = {
     "page_views": ("ip", "user_agent"),
     "affiliate_clicks": ("ip", "user_agent"),
     "geo_cache": ("ip",),
+    "audience_survey": ("visitor",),
+    # 公開備份不需要平台連接設定（可能含 chat id 等內部識別）。
+    "platform_accounts": ("config_json",),
 }
 
 # 明顯是測試資料或 AI 失敗訊息，不該出現在公開站上。
@@ -510,6 +516,50 @@ CREATE TABLE IF NOT EXISTS novel_chapters (
         CREATE INDEX IF NOT EXISTS idx_aff_clicks_program
             ON affiliate_clicks(program, clicked_at);
 
+        -- 受眾調查：只存主題/意圖等聚合欄位與不可逆訪客雜湊，不存個資。
+        CREATE TABLE IF NOT EXISTS audience_survey (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topics TEXT DEFAULT '[]',
+            interest TEXT DEFAULT '',
+            intent TEXT DEFAULT '',
+            source TEXT DEFAULT '',
+            page TEXT DEFAULT '',
+            visitor TEXT DEFAULT '',
+            created_at TEXT DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_audience_survey_created
+            ON audience_survey(created_at);
+
+        -- 各平台帳號與每日指標。金鑰一律放環境變數，不寫進這張表。
+        CREATE TABLE IF NOT EXISTS platform_accounts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            platform TEXT NOT NULL,
+            handle TEXT DEFAULT '',
+            label TEXT DEFAULT '',
+            status TEXT DEFAULT 'manual',
+            config_json TEXT DEFAULT '{}',
+            last_sync TEXT DEFAULT '',
+            last_error TEXT DEFAULT '',
+            created_at TEXT DEFAULT (datetime('now')),
+            UNIQUE(platform, handle)
+        );
+        CREATE TABLE IF NOT EXISTS platform_metrics_daily (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            platform TEXT NOT NULL,
+            day TEXT NOT NULL,
+            followers INTEGER DEFAULT 0,
+            reach INTEGER DEFAULT 0,
+            engagement INTEGER DEFAULT 0,
+            clicks INTEGER DEFAULT 0,
+            revenue_cents INTEGER DEFAULT 0,
+            extra_json TEXT DEFAULT '{}',
+            source TEXT DEFAULT 'manual',
+            created_at TEXT DEFAULT (datetime('now')),
+            UNIQUE(platform, day)
+        );
+        CREATE INDEX IF NOT EXISTS idx_platform_metrics_day
+            ON platform_metrics_daily(platform, day);
+
         CREATE TABLE IF NOT EXISTS geo_cache (
             ip TEXT PRIMARY KEY,
             country TEXT DEFAULT '',
@@ -928,6 +978,16 @@ CREATE TABLE IF NOT EXISTS social_identities (
         ('短劇劇本', '以{language}創作一個關於{topic}的短劇劇本，約{length}字。包含場景描述、對白和情感節奏。', 'drama', 'creative');
     """)
     _migrate_novel_chapters(conn)
+    # 先補上歸因欄位，restore 時才不會因為現表缺欄位而把 UTM/campaign 丟掉。
+    for _col in ("utm_source", "utm_medium", "utm_campaign"):
+        try:
+            conn.execute(f"ALTER TABLE page_views ADD COLUMN {_col} TEXT DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass
+    try:
+        conn.execute("ALTER TABLE affiliate_clicks ADD COLUMN campaign TEXT DEFAULT ''")
+    except sqlite3.OperationalError:
+        pass
     conn.commit()
 
     if restore:
@@ -970,6 +1030,12 @@ CREATE TABLE IF NOT EXISTS social_identities (
         conn.execute("ALTER TABLE affiliate_clicks ADD COLUMN campaign TEXT DEFAULT ''")
     except sqlite3.OperationalError:
         pass
+    # UTM 來源歸因（Phase 0：不需要任何平台金鑰就能分來源）
+    for col in ("utm_source", "utm_medium", "utm_campaign"):
+        try:
+            conn.execute(f"ALTER TABLE page_views ADD COLUMN {col} TEXT DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone_e164) WHERE phone_e164 != ''")
     conn.commit()
     conn.close()

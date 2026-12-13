@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>受眾洞察 — 翔川 Neo</title>
+<link rel="canonical" href="https://lewislunora.onrender.com/admin/audience.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#0a0e27;color:#e8ecf4;line-height:1.6;padding:1.5rem;-webkit-font-smoothing:antialiased}
+a{color:#7b68ee;text-decoration:none}a:hover{color:#00d4ff}
+.wrap{max-width:1180px;margin:0 auto}
+header{text-align:center;margin-bottom:1.5rem}
+h1{font-size:clamp(22px,3vw,32px);font-weight:800;background:linear-gradient(135deg,#7b68ee,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:rgba(255,255,255,.3);font-size:13px;margin-top:.25rem}
+.controls{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 1.5rem}
+button{font-family:inherit}
+.controls button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45);padding:.4rem 1rem;border-radius:7px;font-size:12px;cursor:pointer}
+.controls button.active{background:rgba(123,104,238,.2);border-color:rgba(123,104,238,.5);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-bottom:1rem}
+.kpi{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1rem;text-align:center}
+.kpi .n{font-size:clamp(24px,3vw,38px);font-weight:800;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.kpi .l{font-size:11px;color:rgba(255,255,255,.35);margin-top:.15rem}
+.kpi .s{font-size:10.5px;color:rgba(255,255,255,.25);margin-top:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.9rem}
+.card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1rem 1.1rem;overflow:hidden}
+.card h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);margin-bottom:.7rem}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:rgba(255,255,255,.3);font-weight:600;padding:.3rem .4rem;border-bottom:1px solid rgba(255,255,255,.06);font-size:11px}
+td{padding:.35rem .4rem;border-bottom:1px solid rgba(255,255,255,.03)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:linear-gradient(90deg,#7b68ee,#00d4ff);min-width:2px}
+.bar-wrap{background:rgba(255,255,255,.05);border-radius:3px;width:100%;height:6px;overflow:hidden}
+.dim{color:rgba(255,255,255,.35);font-size:12px}
+.tag{display:inline-block;font-size:10px;padding:.08rem .4rem;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.45)}
+.tag.ok{color:#7ef7b0;border-color:rgba(126,247,176,.35)}
+.tag.no{color:#ffb3ba;border-color:rgba(255,179,186,.3)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.45rem;align-items:end}
+.form label{font-size:10.5px;color:rgba(255,255,255,.35);display:block;margin-bottom:.15rem}
+input,select{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);color:#e8ecf4;border-radius:7px;padding:.45rem .55rem;font-size:12px;outline:none}
+input:focus,select:focus{border-color:rgba(0,212,255,.5)}
+.btn{background:linear-gradient(135deg,#7b68ee,#00d4ff);border:0;color:#fff;font-weight:700;padding:.55rem .9rem;border-radius:8px;font-size:12.5px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.msg{font-size:12px;min-height:1.1em;margin-top:.5rem}
+.msg.ok{color:#7ef7b0}.msg.err{color:#ff9ea8}
+.notes{font-size:11.5px;color:rgba(255,255,255,.3);margin-top:1rem;text-align:center}
+.loading{text-align:center;padding:3rem;color:rgba(255,255,255,.25)}
+@media(prefers-color-scheme:light){
+  body{background:#f5f6fb;color:#171a2b}
+  .card,.kpi{background:#fff;border-color:rgba(0,0,0,.06)}
+  th,td{border-color:rgba(0,0,0,.05)}
+  .dim,.kpi .l,.kpi .s,.card h2,header p{color:rgba(0,0,0,.4)}
+  input,select{background:#fff;color:#171a2b;border-color:rgba(0,0,0,.12)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧭 受眾洞察</h1>
+    <p><a href="panel.html">← 後台</a> · <a href="affiliate.html">分潤選物</a> · <a href="../links.html">公開連結頁</a></p>
+  </header>
+
+  <div class="controls">
+    <button data-days="7">7 天</button>
+    <button data-days="30" class="active">30 天</button>
+    <button data-days="90">90 天</button>
+    <button id="refreshPlatforms">🔄 更新平台指標</button>
+    <button onclick="location.reload()">重新整理</button>
+  </div>
+
+  <div id="dash"><div class="loading">載入中…</div></div>
+  <div class="notes" id="notes"></div>
+</div>
+
+<script>
+var API = location.hostname.indexOf('github.io') >= 0 ? 'https://lewislunora.onrender.com' : '';
+var TOKEN = localStorage.getItem('token') || '';
+var days = 30;
+var data = null;
+var platformMeta = null;
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function $(id){return document.getElementById(id);}
+
+function headers(extra){
+  var h = Object.assign({'Content-Type':'application/json'}, extra||{});
+  if(TOKEN) h['Authorization'] = 'Bearer ' + TOKEN;
+  return h;
+}
+function api(path, opts){
+  opts = opts || {};
+  opts.headers = headers(opts.headers);
+  opts.credentials = 'include';
+  return fetch(API + path, opts).then(function(r){
+    return r.json().catch(function(){return {};}).then(function(d){
+      if(!r.ok) throw new Error(d.detail || d.message || ('HTTP '+r.status));
+      return d;
+    });
+  });
+}
+
+function row(label, val, max){
+  var w = max ? Math.max(2, Math.round(val / max * 100)) : 0;
+  return '<tr><td>'+esc(label)+'</td><td class="num">'+val+'</td>'
+    + '<td style="width:38%">'+(max?'<div class="bar-wrap"><div class="bar" style="width:'+w+'%"></div></div>':'')+'</td></tr>';
+}
+
+function table(title, rows, labelKey, valKey, empty){
+  var max = 0; (rows||[]).forEach(function(r){ max = Math.max(max, +r[valKey]||0); });
+  var body = (rows||[]).length
+    ? rows.map(function(r){ return row(r[labelKey]||'(未知)', +r[valKey]||0, max); }).join('')
+    : '<tr><td colspan="3" class="dim">'+(empty||'還沒有資料')+'</td></tr>';
+  return '<div class="card"><h2>'+esc(title)+'</h2><table><tbody>'+body+'</tbody></table></div>';
+}
+
+function render(){
+  if(!data){ return; }
+  var s = data.site, aff = data.affiliate, sv = data.survey, f = data.funnel;
+  var kpis = ''
+    + '<div class="kpi"><div class="n">'+s.pv+'</div><div class="l">瀏覽次數</div><div class="s">近 '+data.days+' 天</div></div>'
+    + '<div class="kpi"><div class="n">'+s.visitors+'</div><div class="l">不重複訪客</div><div class="s">以 IP 去重</div></div>'
+    + '<div class="kpi"><div class="n">'+aff.clicks+'</div><div class="l">分潤點擊</div><div class="s">/go 與 beacon</div></div>'
+    + '<div class="kpi"><div class="n">'+sv.total+'</div><div class="l">興趣調查</div><div class="s">自願填寫</div></div>';
+
+  var srcRows = (data.sources||[]).map(function(r){
+    var max = Math.max.apply(null, (data.sources||[]).map(function(x){return +x.pv||0;}).concat([1]));
+    return row(r.source, +r.pv, max);
+  }).join('') || '<tr><td colspan="3" class="dim">還沒有帶 UTM 的流量。分享連結時加上 ?utm_source=threads&utm_medium=social&utm_campaign=shop 就會出現在這裡。</td></tr>';
+
+  var platforms = (data.platforms||[]).map(function(p){
+    var m = p.latest || {};
+    var cfg = p.kind === 'api'
+      ? (p.env_ready ? '<span class="tag ok">金鑰已備</span>' : '<span class="tag no">缺金鑰</span>')
+      : (p.configured ? '<span class="tag ok">已建檔</span>' : '<span class="tag no">未建檔</span>');
+    return '<tr><td>'+esc(p.label)+'</td><td>'+cfg+'</td>'
+      + '<td class="num">'+esc(m.followers!=null?m.followers:'—')+'</td>'
+      + '<td class="num">'+esc(m.reach!=null?m.reach:'—')+'</td>'
+      + '<td class="num">'+esc(m.clicks!=null?m.clicks:'—')+'</td>'
+      + '<td class="dim">'+esc(m.day||'')+'</td></tr>';
+  }).join('');
+
+  var topicRows = (sv.topics||[]).map(function(t){
+    var max = Math.max.apply(null, (sv.topics||[]).map(function(x){return +x.count||0;}).concat([1]));
+    return row(t.label, +t.count, max);
+  }).join('') || '<tr><td colspan="3" class="dim">還沒有人填寫。</td></tr>';
+  var intentRows = (sv.intents||[]).map(function(t){
+    var max = Math.max.apply(null, (sv.intents||[]).map(function(x){return +x.count||0;}).concat([1]));
+    return row(t.label, +t.count, max);
+  }).join('') || '<tr><td colspan="3" class="dim">還沒有人填寫。</td></tr>';
+
+  var catOpts = ((platformMeta && platformMeta.platforms) || []).map(function(p){
+    return '<option value="'+esc(p.id)+'">'+esc(p.label)+'</option>';
+  }).join('');
+
+  $('dash').innerHTML =
+    '<div class="kpis">'+kpis+'</div>'
+    + '<div class="grid">'
+    + '<div class="card"><h2>來源（UTM / 直接）</h2><table><tbody>'+srcRows+'</tbody></table>'
+    +   ((data.mediums||[]).length?'<div class="dim" style="margin-top:.6rem">媒介：'+data.mediums.map(function(m){return esc(m.medium)+' ('+m.pv+')';}).join('、')+'</div>':'')
+    +   ((data.campaigns||[]).length?'<div class="dim">活動：'+data.campaigns.map(function(m){return esc(m.campaign)+' ('+m.pv+')';}).join('、')+'</div>':'')
+    + '</div>'
+    + table('熱門頁面', data.top_pages, 'page', 'pv')
+    + table('外部來源網域', data.referrers, 'domain', 'pv')
+    + table('分潤平台點擊', aff.programs, 'program', 'clicks')
+    + table('分潤活動（campaign）', aff.campaigns, 'campaign', 'clicks')
+    + '<div class="card"><h2>興趣調查：主題</h2><table><tbody>'+topicRows+'</tbody></table></div>'
+    + '<div class="card"><h2>興趣調查：意圖</h2><table><tbody>'+intentRows+'</tbody></table></div>'
+    + '<div class="card"><h2>漏斗</h2><table><tbody>'
+      + '<tr><td>瀏覽</td><td class="num">'+f.page_views+'</td></tr>'
+      + '<tr><td>分潤點擊</td><td class="num">'+f.affiliate_clicks+'</td></tr>'
+      + '<tr><td>調查回覆</td><td class="num">'+f.survey_responses+'</td></tr>'
+      + '</tbody></table><div class="dim" style="margin-top:.5rem">轉換率 = 下一步 ÷ 瀏覽。量小時只看趨勢。</div></div>'
+    + '<div class="card"><h2>平台指標</h2><table><thead><tr><th>平台</th><th>狀態</th><th>追蹤</th><th>觸及/瀏覽</th><th>點擊</th><th>日期</th></tr></thead><tbody>'
+      + (platforms || '<tr><td colspan="6" class="dim">尚無資料</td></tr>')
+      + '</tbody></table>'
+      + '<div class="dim" style="margin-top:.5rem">API 平台按「更新平台指標」抓取；其他平台用下方手動輸入。</div></div>'
+    + '<div class="card"><h2>手動輸入平台數字</h2>'
+      + '<div class="form">'
+      + '<div><label>平台</label><select id="mPlatform">'+catOpts+'</select></div>'
+      + '<div><label>追蹤</label><input id="mFollowers" type="number" min="0" value="0"></div>'
+      + '<div><label>觸及/瀏覽</label><input id="mReach" type="number" min="0" value="0"></div>'
+      + '<div><label>互動</label><input id="mEngagement" type="number" min="0" value="0"></div>'
+      + '<div><label>點擊</label><input id="mClicks" type="number" min="0" value="0"></div>'
+      + '<div><button class="btn" id="saveManual">儲存</button></div>'
+      + '</div><div class="msg" id="manualMsg"></div></div>'
+    + '<div class="card"><h2>新增平台帳號</h2>'
+      + '<div class="form">'
+      + '<div><label>平台代號</label><input id="aPlatform" placeholder="instagram / threads / momoshop"></div>'
+      + '<div><label>帳號或 ID</label><input id="aHandle" placeholder="@yourhandle"></div>'
+      + '<div><label>顯示名稱</label><input id="aLabel" placeholder="我的 IG"></div>'
+      + '<div><button class="btn ghost" id="addAccount">新增</button></div>'
+      + '</div><div class="msg" id="acctMsg"></div></div>'
+    + '</div>';
+
+  var notes = data.notes || [];
+  $('notes').innerHTML = notes.map(function(n){return '· '+esc(n);}).join('<br>');
+
+  $('saveManual').onclick = function(){
+    var b = this; b.disabled = true; $('manualMsg').className='msg'; $('manualMsg').textContent='儲存中…';
+    api('/api/insights/manual', {method:'POST', body: JSON.stringify({
+      platform: $('mPlatform').value,
+      followers: +$('mFollowers').value||0,
+      reach: +$('mReach').value||0,
+      engagement: +$('mEngagement').value||0,
+      clicks: +$('mClicks').value||0
+    })}).then(function(){
+      $('manualMsg').className='msg ok'; $('manualMsg').textContent='已儲存，重新載入中…';
+      setTimeout(load, 600);
+    }).catch(function(e){
+      $('manualMsg').className='msg err'; $('manualMsg').textContent=e.message; b.disabled=false;
+    });
+  };
+
+  $('addAccount').onclick = function(){
+    var b = this; b.disabled = true; $('acctMsg').className='msg'; $('acctMsg').textContent='儲存中…';
+    api('/api/insights/platforms', {method:'POST', body: JSON.stringify({
+      platform: $('aPlatform').value.trim(),
+      handle: $('aHandle').value.trim(),
+      label: $('aLabel').value.trim()
+    })}).then(function(){
+      $('acctMsg').className='msg ok'; $('acctMsg').textContent='已新增。';
+      $('aPlatform').value=''; $('aHandle').value=''; $('aLabel').value='';
+      setTimeout(load, 500);
+    }).catch(function(e){
+      $('acctMsg').className='msg err'; $('acctMsg').textContent=e.message; b.disabled=false;
+    });
+  };
+}
+
+function load(){
+  $('dash').innerHTML = '<div class="loading">載入中…</div>';
+  Promise.all([
+    api('/api/insights/audience?days=' + days),
+    api('/api/insights/platforms').catch(function(){return null;})
+  ]).then(function(res){
+    data = res[0];
+    platformMeta = res[1];
+    render();
+  }).catch(function(e){
+    $('dash').innerHTML = '<div class="card"><div class="dim">載入失敗：'+esc(e.message)+'</div></div>';
+  });
+}
+
+document.querySelectorAll('.controls button[data-days]').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.controls button[data-days]').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    days = +b.getAttribute('data-days');
+    load();
+  };
+});
+
+$('refreshPlatforms').onclick = function(){
+  var b = this; b.disabled = true; b.textContent = '更新中…';
+  api('/api/insights/refresh', {method:'POST'}).then(function(r){
+    var ok = (r.ok||[]).join('、') || '無';
+    var skip = (r.skipped||[]).join('、') || '無';
+    var fail = (r.failed||[]).join('、') || '無';
+    alert('成功：'+ok+'\n未設定：'+skip+'\n失敗：'+fail);
+    load();
+  }).catch(function(e){ alert('更新失敗：'+e.message); })
+    .finally(function(){ b.disabled=false; b.textContent='🔄 更新平台指標'; });
+};
+
+(async function boot(){
+  try{
+    var r = await fetch(API + '/api/admin/check', {credentials:'include', headers: TOKEN ? {Authorization:'Bearer '+TOKEN} : {}});
+    var d = await r.json();
+    if(!d.admin){ alert('需要管理員權限'); location.href = '../login.html'; return; }
+  }catch(e){ location.href = '../login.html'; return; }
+  load();
+})();
+</script>
+</body>
+</html>

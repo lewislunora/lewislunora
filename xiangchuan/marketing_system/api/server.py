@@ -53,6 +53,7 @@ from ..services import natural_reply
 from ..services import chatops
 from ..services.knowledge_base import get_kb_reply, get_pending, auto_learn
 from ..services.analytics import track_async, summary as analytics_summary
+from ..services import platform_insights as insights
 from ..services.story_generator import AIStoryGenerator
 from ..services.serial_novel import SerialNovelEngine, free_chapter_limit
 from ..services import ai_tools, personal_tools as personal
@@ -379,13 +380,17 @@ def openclaw_info():
 
 @app.post("/api/analytics/track")
 async def analytics_track(request: Request):
-    body = await request.json()
-    page = body.get("page", "/")
-    ref = body.get("ref", "")
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    page = str(body.get("page", "/"))[:500]
+    ref = str(body.get("ref", ""))[:500]
+    utm = body.get("utm") if isinstance(body.get("utm"), dict) else None
     ua = request.headers.get("user-agent", "")
     ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "") or ""
     ip = ip.split(",")[0].strip()
-    track_async(page, ref, ua, ip)
+    track_async(page, ref, ua, ip, utm)
     return {"ok": True}
 
 
@@ -645,6 +650,121 @@ def affiliate_stats(request: Request, days: int = 30):
         "pages": top_pages,
         "recent": recent,
     }
+
+
+# ---------- 受眾洞察（Phase 0：UTM／興趣調查；Phase 1：平台指標） ----------
+_survey_hits = {}
+_survey_hits_lock = threading.Lock()
+
+
+class SurveyBody(BaseModel):
+    topics: list = []
+    interest: str = ""
+    intent: str = ""
+    source: str = ""
+    page: str = ""
+
+
+class PlatformAccountBody(BaseModel):
+    platform: str
+    handle: str = ""
+    label: str = ""
+    config: dict = {}
+
+
+class ManualMetricBody(BaseModel):
+    platform: str
+    day: str = ""
+    followers: int = 0
+    reach: int = 0
+    engagement: int = 0
+    clicks: int = 0
+    revenue_cents: int = 0
+
+
+@app.post("/api/survey")
+def submit_survey(request: Request, body: SurveyBody):
+    """公開的 3 題興趣調查；只存主題/意圖與不可逆訪客雜湊。"""
+    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "") or ""
+    ip = ip.split(",")[0].strip()
+    ua = request.headers.get("user-agent", "")
+    now = time.time()
+    with _survey_hits_lock:
+        hits = [t for t in _survey_hits.get(ip, []) if now - t < 3600]
+        if len(hits) >= 10:
+            raise HTTPException(429, "送出次數過多，請稍後再試")
+        hits.append(now)
+        _survey_hits[ip] = hits
+    ref = request.headers.get("referer", "")
+    source = (body.source or "").strip() or (insights._domain(ref) if ref else "")
+    res = insights.record_survey(
+        body.topics, body.interest, body.intent,
+        source, body.page, insights.visitor_hash(ip, ua),
+    )
+    if not res.get("ok"):
+        raise HTTPException(400, "請至少選擇一個主題")
+    return res
+
+
+@app.get("/api/insights/audience")
+def insights_audience(request: Request, days: int = 30):
+    """受眾總覽（管理員）：站內來源、熱門頁、分潤、調查、平台指標。"""
+    _require_admin(request)
+    return insights.audience_overview(days)
+
+
+@app.get("/api/insights/survey")
+def insights_survey(request: Request, days: int = 90):
+    _require_admin(request)
+    return insights.survey_summary(days)
+
+
+@app.get("/api/insights/platforms")
+def insights_platforms(request: Request):
+    _require_admin(request)
+    return {
+        "platforms": insights.platform_status(),
+        "catalog": insights.PLATFORM_CATALOG,
+        "topics": insights.SURVEY_TOPICS,
+        "intents": insights.SURVEY_INTENTS,
+    }
+
+
+@app.post("/api/insights/platforms")
+def insights_add_account(request: Request, body: PlatformAccountBody):
+    _require_admin(request)
+    try:
+        return insights.upsert_account(body.platform, body.handle, body.label, body.config)
+    except ValueError:
+        raise HTTPException(400, "平台代號不合法")
+
+
+@app.delete("/api/insights/platforms/{account_id}")
+def insights_delete_account(request: Request, account_id: int):
+    _require_admin(request)
+    if not insights.delete_account(account_id):
+        raise HTTPException(404, "找不到這個平台帳號")
+    return {"ok": True}
+
+
+@app.post("/api/insights/manual")
+def insights_manual_metric(request: Request, body: ManualMetricBody):
+    """手動輸入平台數字（Dcard、momo、IG 等尚未接 API 的平台）。"""
+    _require_admin(request)
+    try:
+        return insights.record_metric(
+            body.platform, body.day, body.followers, body.reach,
+            body.engagement, body.clicks, body.revenue_cents, source="manual",
+        )
+    except ValueError:
+        raise HTTPException(400, "平台代號不合法")
+
+
+@app.post("/api/insights/refresh")
+def insights_refresh(request: Request):
+    """管理員手動觸發一輪平台指標更新（Telegram／YouTube／LINE）。"""
+    _require_admin(request)
+    return insights.refresh_all()
 
 
 def _notify_contact(data: dict):
@@ -2197,6 +2317,25 @@ async def serve_solopreneur(): return await _serve_sub("solopreneur")
 async def serve_games(): return await _serve_sub("games")
 
 
+@app.get("/links")
+@app.get("/links/")
+@app.get("/links.html")
+async def serve_links():
+    fp = DOCS_DIR / "links.html"
+    if fp.exists():
+        return HTMLResponse(fp.read_text(encoding="utf-8"))
+    raise HTTPException(404, "Not found")
+
+
+@app.get("/admin/audience")
+@app.get("/admin/audience/")
+async def serve_admin_audience():
+    fp = DOCS_DIR / "admin" / "audience.html"
+    if fp.exists():
+        return HTMLResponse(fp.read_text(encoding="utf-8"))
+    raise HTTPException(404, "Not found")
+
+
 @app.get("/admin/analytics")
 @app.get("/admin/analytics/")
 async def serve_admin_analytics():
@@ -2353,7 +2492,8 @@ def serve_sitemap():
         ("/index.html", "0.8"), ("/ai-story.html", "0.7"), ("/ai-chat.html", "0.7"),
         ("/ai-tools.html", "0.7"), ("/personal-tools.html", "0.7"),
         ("/thoughts/", "0.8"), ("/guides/", "0.7"), ("/community/", "0.7"),
-        ("/affiliate.html", "0.6"), ("/shop.html", "0.7"), ("/support.html", "0.6"),
+        ("/affiliate.html", "0.6"), ("/shop.html", "0.7"), ("/links.html", "0.6"),
+        ("/support.html", "0.6"),
         ("/govdata", "0.8"), ("/product/", "0.9"), ("/social/", "0.7"),
         ("/ai-code-review/", "0.7"), ("/ai-brand/", "0.6"), ("/99u/", "0.6"),
         ("/matching.html", "0.6"), ("/app.html", "0.6"), ("/security-portfolio.html", "0.7"),
