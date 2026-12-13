@@ -1,7 +1,15 @@
 {
+  "version": 2,
   "updated_at": "2026-12-13",
   "title": "翔川 Neo｜所有入口",
   "subtitle": "選一個你現在最需要的：看內容、找工具、買東西，或直接聊。",
+  "utm": {
+    "base": "https://lewislunora.onrender.com/links",
+    "template": "{base}?utm_source={id}&utm_medium=social&utm_campaign=bio",
+    "medium": "social",
+    "campaign": "bio",
+    "note": "把每個平台的 bio_url 貼到該平台的個人簡介／自介。訪客從那裡進站會自動帶 utm_source=<平台 id>，站內點擊、興趣調查、流量報表都會沿用同一個來源；不用再手動加參數。"
+  },
   "internal": [
     {
       "label": "AI 自動化與資安服務",
@@ -43,17 +51,95 @@
     }
   ],
   "social": [
-    { "id": "threads", "label": "Threads", "icon": "🧵", "url": "", "note": "日常短文與即時想法" },
-    { "id": "instagram", "label": "Instagram", "icon": "📸", "url": "", "note": "圖文與幕後" },
-    { "id": "x", "label": "X", "icon": "🐦", "url": "", "note": "技術快訊" },
-    { "id": "facebook", "label": "Facebook", "icon": "📘", "url": "", "note": "長文與社群" },
-    { "id": "youtube", "label": "YouTube", "icon": "▶️", "url": "", "note": "教學與實作" },
-    { "id": "dcard", "label": "Dcard", "icon": "🦴", "url": "", "note": "討論與經驗分享" },
-    { "id": "telegram", "label": "Telegram 頻道", "icon": "✈️", "url": "", "note": "更新通知" },
-    { "id": "line", "label": "LINE 官方帳號", "icon": "💬", "url": "", "note": "一對一詢問" }
+    {
+      "id": "threads",
+      "label": "Threads",
+      "icon": "🧵",
+      "note": "日常短文與即時想法",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=threads&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "icon": "📸",
+      "note": "圖文與幕後",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=instagram&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "icon": "🐦",
+      "note": "技術快訊",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=x&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "icon": "📘",
+      "note": "長文與社群",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=facebook&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "icon": "▶️",
+      "note": "教學與實作",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=youtube&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "dcard",
+      "label": "Dcard",
+      "icon": "🦴",
+      "note": "討論與經驗分享",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=dcard&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram 頻道",
+      "icon": "✈️",
+      "note": "更新通知",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=telegram&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "line",
+      "label": "LINE 官方帳號",
+      "icon": "💬",
+      "note": "一對一詢問",
+      "handle": "",
+      "url": "",
+      "bio_url": "https://lewislunora.onrender.com/links?utm_source=line&utm_medium=social&utm_campaign=bio"
+    }
   ],
   "shops": [
-    { "id": "momoshop", "label": "momo 購物網", "icon": "🛍️", "url": "https://www.momoshop.com.tw/", "note": "台灣日常補貨" },
-    { "id": "coupang", "label": "Coupang 酷澎", "icon": "🚀", "url": "https://partners.tw.coupang.com/", "note": "台灣快速到貨" }
+    {
+      "id": "momoshop",
+      "label": "momo 購物網",
+      "icon": "🛍️",
+      "url": "https://www.momoshop.com.tw/",
+      "tracked_url": "",
+      "note": "台灣日常補貨"
+    },
+    {
+      "id": "coupang",
+      "label": "Coupang 酷澎",
+      "icon": "🚀",
+      "url": "https://partners.tw.coupang.com/",
+      "tracked_url": "",
+      "note": "台灣快速到貨"
+    }
   ]
 }
