@@ -2341,6 +2341,15 @@ async def serve_admin_audience():
     raise HTTPException(404, "Not found")
 
 
+@app.get("/admin/master")
+@app.get("/admin/master/")
+async def serve_admin_master():
+    fp = DOCS_DIR / "admin" / "master.html"
+    if fp.exists():
+        return HTMLResponse(fp.read_text(encoding="utf-8"))
+    raise HTTPException(404, "Not found")
+
+
 @app.get("/admin/analytics")
 @app.get("/admin/analytics/")
 async def serve_admin_analytics():
