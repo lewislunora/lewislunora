@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>授權總覽 | 翔川 Neo</title>
+<meta name="description" content="所有登入、發布、通知、SEO、備份金鑰的設定狀態與設定位置。只顯示有沒有設，不顯示內容。">
+<link rel="canonical" href="https://lewislunora.onrender.com/admin/keys.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b1c;--card:#0e1530;--border:rgba(255,255,255,.1);--text:#e8ecf4;--muted:rgba(232,236,244,.5);--cyan:#00d4ff;--purple:#7b68ee;--green:#22c55e;--red:#ef4444;--orange:#f59e0b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:4rem}
+.wrap{max-width:1080px;margin:0 auto;padding:1.5rem 1rem}
+header{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between;margin-bottom:1.2rem}
+h1{font-size:1.5rem}
+.sub{font-size:.82rem;color:var(--muted)}
+a{color:var(--cyan)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+.card h2{font-size:1rem;color:var(--cyan);margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.card h2 .pill{font-size:.65rem;font-weight:700;border-radius:99px;padding:.12rem .5rem;background:rgba(255,255,255,.08);color:var(--muted)}
+.card h2 .pill.ok{background:rgba(34,197,94,.16);color:#7ee2a0}
+.card h2 .pill.warn{background:rgba(245,158,11,.16);color:#ffc66d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:1rem}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.65rem .75rem}
+.kpi .k{font-size:.7rem;color:var(--muted)}
+.kpi .v{font-size:1.35rem;font-weight:800;margin-top:.1rem}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+tr.off td{background:rgba(245,158,11,.045)}
+tr.dim td{opacity:.55}
+.hint{font-size:.76rem;color:var(--muted);margin-top:.4rem}
+.ok{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+.tag{font-size:.68rem;border-radius:99px;padding:.08rem .45rem;background:rgba(255,255,255,.08);white-space:nowrap}
+.tag.ok{background:rgba(34,197,94,.16);color:#7ee2a0}
+.tag.warn{background:rgba(245,158,11,.16);color:#ffc66d}
+.tag.opt{background:rgba(123,104,238,.18);color:#c3b6ff}
+button{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.3rem .6rem;font-size:.76rem;cursor:pointer;font-family:inherit}
+button:hover{border-color:rgba(0,212,255,.5)}
+button.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#061022;border:none;font-weight:800}
+button.mini{padding:.18rem .45rem;font-size:.72rem;border-radius:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.chip{font-size:.76rem;border:1px solid var(--border);border-radius:99px;padding:.22rem .65rem;color:var(--muted);cursor:pointer;background:rgba(255,255,255,.04)}
+.chip.on{background:rgba(0,212,255,.16);border-color:rgba(0,212,255,.45);color:#9fe8ff}
+input[type=search]{background:#080d20;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.45rem .65rem;font-size:.82rem;font-family:inherit;min-width:200px}
+code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;padding:.06rem .3rem;font-size:.76rem;color:#9fe8ff;word-break:break-all}
+pre{background:#050917;border:1px solid var(--border);border-radius:8px;padding:.7rem;font-size:.76rem;overflow:auto;white-space:pre-wrap;word-break:break-all}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#12203f;border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;font-size:.85rem;z-index:200;display:none;max-width:92vw}
+@media(max-width:720px){th:nth-child(6),td:nth-child(6){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>🔑 授權總覽</h1>
+    <div class="sub">所有登入、發布、通知、SEO、備份金鑰的設定狀態。<b>只顯示有沒有設，不顯示內容。</b></div>
+  </div>
+  <div class="sub"><a href="master.html">← 控制總後台</a> · <a href="platforms.html">平台帳號</a> · <a href="/seo-setup.html">SEO 精靈</a> · <a href="../GOOGLE-LOGIN.md">Google 登入文件</a></div>
+</header>
+
+<div id="gate" class="card" style="display:none">
+  <h2>🔐 需要管理員權限</h2>
+  <div class="hint" id="gateMsg">這頁會列出所有金鑰的設定狀態，只開放給管理員。</div>
+  <div class="row" style="margin-top:.8rem">
+    <a href="master.html" style="text-decoration:none"><button class="primary">去控制總後台登入</button></a>
+  </div>
+</div>
+
+<div id="main" style="display:none">
+  <div class="kpis">
+    <div class="kpi"><div class="k">已設定</div><div class="v" id="kSet">—</div></div>
+    <div class="kpi"><div class="k">總項目</div><div class="v" id="kTotal">—</div></div>
+    <div class="kpi"><div class="k">必要但未設定</div><div class="v" id="kMissing">—</div></div>
+    <div class="kpi"><div class="k">可用的整合</div><div class="v" id="kReady">—</div></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 怎麼設定</h2>
+    <div class="hint" id="whereToSet">載入中…</div>
+    <div class="hint">多數金鑰都是 <b>Render → 你的服務 → Environment</b>；Google／Meta／LINE 的憑證要先在該平台建立，再把值貼進 Render。存檔後 Render 會自動重啟。</div>
+    <div class="row" style="margin-top:.7rem">
+      <a href="https://dashboard.render.com/" target="_blank" rel="noopener" style="text-decoration:none"><button class="ghost">開啟 Render Dashboard ↗</button></a>
+      <button id="btnReload">↺ 重新檢查</button>
+      <button id="btnCopyMissing">複製所有未設定變數名稱</button>
+    </div>
+    <div id="redirectBox" style="margin-top:.9rem;display:none">
+      <div class="hint">Google OAuth 的「授權重新導向 URI」只能是這串（不能有結尾斜線）：</div>
+      <pre id="redirectUri"></pre>
+      <div class="row"><button class="mini" id="btnCopyRedirect">複製 redirect URI</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔎 篩選</h2>
+    <div class="row">
+      <input type="search" id="q" placeholder="搜尋變數或功能，例如 GOOGLE、TELEGRAM">
+      <div class="chips" id="filterChips">
+        <span class="chip on" data-f="all">全部</span>
+        <span class="chip" data-f="missing">只看未設定</span>
+        <span class="chip" data-f="required">只看必要</span>
+      </div>
+    </div>
+    <div class="hint">「必要」＝沒有它整個功能不會出現（例如沒有 Google client id 就沒有 Google 登入按鈕）。</div>
+  </div>
+
+  <div id="groups"></div>
+
+  <div class="card">
+    <h2>🔒 安全說明</h2>
+    <ul style="margin-left:1.1rem;font-size:.82rem">
+      <li>這頁的資料來自伺服器讀環境變數後回傳的<b>布林值</b>，沒有任何金鑰內容、長度或前綴。</li>
+      <li>金鑰只存在 Render 環境變數或各平台後台；<b>不要</b>寫進 repo、貼進 issue 或對話。</li>
+      <li>懷疑外流時：到該平台重新產生一組，更新 Render，舊值立即失效。</li>
+      <li><code>ADMIN_BOOTSTRAP_TOKEN</code> 開通完就刪；刪掉後 API 會回 404。</li>
+    </ul>
+  </div>
+</div>
+
+<div id="toast"></div>
+</div>
+
+<script>
+var IS_PAGES = /\.github\.io$/i.test(location.hostname);
+var BASE = IS_PAGES ? 'https://lewislunora.onrender.com' : '';
+var DATA = null, FILTER = 'all', QUERY = '';
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.style.display = 'none'; }, 1900);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(function(){});
+    return;
+  }
+  var ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+async function api(path){
+  var r = await fetch(BASE + path, { credentials:'include', headers:{ 'Content-Type':'application/json' } });
+  var data = await r.json().catch(function(){ return {}; });
+  if(!r.ok) throw new Error(data.detail || ('HTTP ' + r.status));
+  return data;
+}
+
+function itemView(it){
+  var status = it.set
+    ? '<span class="tag ok">已設定</span>'
+    : '<span class="tag warn">未設定</span>';
+  var req = it.optional ? '<span class="tag opt">選用</span>' : '<span class="tag">必要</span>';
+  var where = it.url
+    ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.where) + ' ↗</a>'
+    : esc(it.where || '—');
+  return '<tr class="' + (it.set ? 'dim' : 'off') + '">' +
+    '<td>' + status + '<div style="margin-top:.2rem">' + req + '</div></td>' +
+    '<td><b>' + esc(it.label) + '</b><div class="hint" style="margin:0"><code>' + esc(it.key) + '</code></div></td>' +
+    '<td class="hint">' + where + '</td>' +
+    '<td class="hint">' + esc(it.note || '—') + '</td>' +
+    '<td><button class="mini" data-copy-key="' + esc(it.key) + '">複製名稱</button></td>' +
+    '</tr>';
+}
+
+function match(it){
+  if(FILTER === 'missing' && it.set) return false;
+  if(FILTER === 'required' && it.optional) return false;
+  if(QUERY){
+    var hay = (it.key + ' ' + it.label + ' ' + (it.where || '')).toLowerCase();
+    if(hay.indexOf(QUERY) < 0) return false;
+  }
+  return true;
+}
+
+function render(){
+  if(!DATA) return;
+  var groups = DATA.groups || [];
+  var out = [], totalShown = 0;
+  var requiredMissing = 0, readyCount = 0;
+  groups.forEach(function(g){
+    if(g.ready) readyCount++;
+    var items = g.items.filter(match);
+    g.items.forEach(function(it){ if(!it.set && !it.optional) requiredMissing++; });
+    if(!items.length) return;
+    totalShown += items.length;
+    var pill = g.ready === null
+      ? '<span class="pill">未判定</span>'
+      : (g.ready
+        ? '<span class="pill ok">' + esc(g.ready_label || '可用') + ' 就緒</span>'
+        : '<span class="pill warn">' + esc(g.ready_label || '功能') + ' 未就緒</span>');
+    var missingKeys = g.items.filter(function(it){ return !it.set; }).map(function(it){ return it.key; });
+    out.push('<div class="card" data-group="' + esc(g.id) + '">' +
+      '<h2>' + esc(g.icon || '•') + ' ' + esc(g.title) + ' ' + pill + '</h2>' +
+      (g.note ? '<div class="hint" style="margin-top:0">' + esc(g.note) + '</div>' : '') +
+      (g.missing && g.missing.length
+        ? '<div class="hint warn">要讓「' + esc(g.ready_label) + '」可用還缺：' + g.missing.map(function(k){ return '<code>' + esc(k) + '</code>'; }).join(' ') + '</div>'
+        : '') +
+      '<div style="overflow:auto;margin-top:.6rem"><table><thead><tr>' +
+      '<th>狀態</th><th>功能／變數</th><th>去哪設定</th><th>說明</th><th></th>' +
+      '</tr></thead><tbody>' + items.map(itemView).join('') + '</tbody></table></div>' +
+      (missingKeys.length
+        ? '<div class="row" style="margin-top:.6rem"><button class="mini" data-copy-list="' + esc(missingKeys.join(',')) + '">複製這組未設定名稱（' + missingKeys.length + '）</button></div>'
+        : '') +
+      '</div>');
+  });
+  $('groups').innerHTML = out.length ? out.join('') : '<div class="card"><div class="hint">沒有符合條件的項目。</div></div>';
+  $('kSet').textContent = (DATA.counts && DATA.counts.set) || 0;
+  $('kTotal').textContent = (DATA.counts && DATA.counts.total) || 0;
+  $('kMissing').textContent = requiredMissing;
+  $('kReady').textContent = readyCount + ' / ' +
+    groups.filter(function(g){ return g.ready !== null; }).length;
+  $('groups').querySelectorAll('[data-copy-key]').forEach(function(b){
+    b.onclick = function(){ copyText(b.dataset.copyKey); toast('已複製 ' + b.dataset.copyKey); };
+  });
+  $('groups').querySelectorAll('[data-copy-list]').forEach(function(b){
+    b.onclick = function(){
+      copyText(b.dataset.copyList.split(',').join('\n'));
+      toast('已複製 ' + b.dataset.copyList.split(',').length + ' 個變數名稱');
+    };
+  });
+}
+
+function allMissingNames(){
+  if(!DATA) return '';
+  var names = [];
+  (DATA.groups || []).forEach(function(g){
+    g.items.forEach(function(it){ if(!it.set) names.push(it.key); });
+  });
+  return names.join('\n');
+}
+
+async function load(){
+  try{
+    var d = await api('/api/admin/keys');
+    DATA = d;
+    $('gate').style.display = 'none';
+    $('main').style.display = 'block';
+    $('whereToSet').textContent = d.where_to_set || '';
+    if(d.oauth_redirect_uri){
+      $('redirectBox').style.display = 'block';
+      $('redirectUri').textContent = d.oauth_redirect_uri;
+    }
+    render();
+  }catch(e){
+    $('main').style.display = 'none';
+    $('gate').style.display = 'block';
+    $('gateMsg').textContent = /403|401/.test(e.message)
+      ? '這頁只開放給管理員。請先用管理員帳號登入控制總後台。'
+      : '讀取失敗：' + e.message;
+  }
+}
+
+$('filterChips').addEventListener('click', function(e){
+  var c = e.target.closest('.chip');
+  if(!c) return;
+  FILTER = c.dataset.f;
+  this.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+  c.classList.add('on');
+  render();
+});
+$('q').addEventListener('input', function(){
+  QUERY = this.value.trim().toLowerCase();
+  render();
+});
+$('btnReload').onclick = load;
+$('btnCopyMissing').onclick = function(){
+  var names = allMissingNames();
+  if(!names){ toast('全部都設好了'); return; }
+  copyText(names);
+  toast('已複製未設定變數名稱');
+};
+$('btnCopyRedirect').onclick = function(){
+  copyText($('redirectUri').textContent.trim());
+  toast('已複製 redirect URI');
+};
+
+load();
+</script>
+</body>
+</html>
