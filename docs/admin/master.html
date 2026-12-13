@@ -86,6 +86,19 @@ code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;
     </div>
     <div class="row"><button class="primary" type="submit">登入</button><a class="ghost" href="/login.html" style="text-decoration:none">去登入頁</a></div>
   </form>
+  <div class="row" id="googleRow" style="display:none;margin-top:.7rem">
+    <button class="primary" id="btnGoogle">用 Google 登入</button>
+    <span class="hint" style="margin:0" id="googleHint"></span>
+  </div>
+  <div id="bootBox" style="display:none;margin-top:1rem;border-top:1px solid var(--border);padding-top:.9rem">
+    <h3 style="font-size:.9rem;color:var(--cyan);margin:0 0 .3rem">第一次設定管理員</h3>
+    <div class="hint">先用 Google 登入一次，再用 Render 環境變數 <code>ADMIN_BOOTSTRAP_TOKEN</code> 的值開通。開通後請把該變數刪掉。</div>
+    <div class="grid">
+      <div><label>Email（你的登入帳號）</label><input id="bootEmail" readonly></div>
+      <div><label>設定碼</label><input id="bootToken" type="password" placeholder="ADMIN_BOOTSTRAP_TOKEN" autocomplete="off"></div>
+    </div>
+    <div class="row"><button class="primary" id="btnBootstrap">開通管理員</button><span class="hint" style="margin:0" id="bootMsg"></span></div>
+  </div>
 </div>
 
 <div id="console" style="display:none">
@@ -354,19 +367,70 @@ async function api(path, opts){
 
 // ── 登入 ──
 (function bootAuth(){
-  if(IS_PAGES) $('authMsg').textContent = '副站後台：讀寫會透過 token 連到 Render 主站。';
+  if(IS_PAGES) $('authMsg').textContent = '副站後台：登入會導向 Render 主站，完成後回到主站操作。';
   api('/api/admin/check').then(function(d){
-    if(!d.admin) throw new Error('not admin');
+    if(!d.admin){ showNotAdmin(d.user || {}); return; }
     me = d.user || {};
     $('authBox').style.display = 'none';
     $('console').style.display = 'block';
     $('who').textContent = me.email || me.name || '';
     boot();
-  }).catch(function(){
-    $('authMsg').textContent = '請登入管理員帳號（與主站共用）：';
-    $('loginForm').style.display = 'block';
-  });
+  }).catch(function(){ showLogin(); });
 })();
+
+function showLogin(){
+  $('authMsg').textContent = '請登入管理員帳號（與主站共用）：';
+  $('loginForm').style.display = 'block';
+  loadProviders();
+}
+
+function showNotAdmin(user){
+  var who = user.email || user.name || '這個帳號';
+  $('authMsg').innerHTML = '你已登入 <b>' + esc(who) + '</b>，但這個帳號沒有管理員權限。';
+  $('bootBox').style.display = 'block';
+  $('bootEmail').value = user.email || '';
+}
+
+async function loadProviders(){
+  var btn = $('btnGoogle'), hint = $('googleHint');
+  $('googleRow').style.display = 'flex';
+  try{
+    var d = await api('/api/auth/providers');
+    var gp = (d.providers || []).filter(function(p){ return p.id === 'google'; })[0];
+    if(!gp){
+      btn.disabled = true;
+      btn.textContent = 'Google 登入尚未設定';
+      hint.innerHTML = 'Render 要設 <code>GOOGLE_CLIENT_ID</code> 與 <code>GOOGLE_CLIENT_SECRET</code>（Google Cloud → OAuth 用戶端 ID）。';
+      return;
+    }
+    var next = IS_PAGES ? 'https://lewislunora.onrender.com/admin/master.html' : '/admin/master.html';
+    btn.onclick = function(){
+      location.href = gp.authorize_url +
+        (gp.authorize_url.indexOf('?') >= 0 ? '&' : '?') + 'next=' + encodeURIComponent(next);
+    };
+    hint.textContent = '用你的 Google 帳號登入；新帳號第一次登入後還要開通管理員權限。';
+  }catch(e){
+    btn.disabled = true;
+    btn.textContent = '取得登入方式失敗';
+    hint.textContent = e.message;
+  }
+}
+
+$('btnBootstrap').addEventListener('click', async function(){
+  var btn = this;
+  btn.disabled = true;
+  try{
+    var d = await api('/api/admin/bootstrap', { method:'POST', body:{
+      email: $('bootEmail').value.trim(),
+      token: $('bootToken').value.trim(),
+    }});
+    $('bootMsg').textContent = d.already ? '這個帳號已經是管理員。' : '已開通管理員，重新載入中…';
+    setTimeout(function(){ location.reload(); }, 800);
+  }catch(e){
+    $('bootMsg').textContent = '失敗：' + e.message;
+    btn.disabled = false;
+  }
+});
 
 $('loginForm').addEventListener('submit', async function(e){
   e.preventDefault();

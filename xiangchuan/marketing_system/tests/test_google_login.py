@@ -1,0 +1,82 @@
+"""Google 登入入口與一次性管理員開通（ADMIN_BOOTSTRAP_TOKEN）。"""
+from marketing_system.config import DOCS_DIR
+from marketing_system.database import execute, fetch_one
+
+
+def _make_user(email="owner@example.com", token="owner-token", admin=0):
+    execute(
+        "INSERT OR REPLACE INTO users "
+        "(username, email, password_hash, salt, token, is_admin, is_active) "
+        "VALUES (?, ?, ?, ?, ?, ?, 1)",
+        ["owner", email, "x", "s", token, admin],
+    )
+    return token
+
+
+def test_providers_endpoint_shape(client):
+    d = client.get("/api/auth/providers").json()
+    assert "providers" in d
+    for p in d["providers"]:
+        assert {"id", "name", "authorize_url"} <= set(p)
+        assert p["authorize_url"].startswith("http")
+
+
+def test_bootstrap_disabled_without_env(client, monkeypatch):
+    monkeypatch.delenv("ADMIN_BOOTSTRAP_TOKEN", raising=False)
+    r = client.post("/api/admin/bootstrap", json={"email": "a@b.com", "token": "x"})
+    assert r.status_code == 404
+
+
+def test_bootstrap_requires_correct_token(client, monkeypatch):
+    from marketing_system.api import server
+
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_TOKEN", "s3cret-token")
+    server._bootstrap_fails.clear()
+    _make_user()
+
+    bad = client.post("/api/admin/bootstrap", json={"email": "owner@example.com", "token": "nope"})
+    assert bad.status_code == 403
+
+    ok = client.post("/api/admin/bootstrap", json={"email": "owner@example.com", "token": "s3cret-token"})
+    assert ok.status_code == 200
+    assert ok.json()["is_admin"] is True
+    assert fetch_one("SELECT is_admin FROM users WHERE email=?", ["owner@example.com"])["is_admin"] == 1
+
+    again = client.post("/api/admin/bootstrap", json={"email": "owner@example.com", "token": "s3cret-token"})
+    assert again.json()["already"] is True
+
+
+def test_bootstrap_never_creates_users(client, monkeypatch):
+    from marketing_system.api import server
+
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_TOKEN", "s3cret-token")
+    server._bootstrap_fails.clear()
+    r = client.post("/api/admin/bootstrap", json={"email": "ghost@example.com", "token": "s3cret-token"})
+    assert r.status_code == 404
+    assert fetch_one("SELECT id FROM users WHERE email=?", ["ghost@example.com"]) is None
+
+
+def test_bootstrap_rate_limited(client, monkeypatch):
+    from marketing_system.api import server
+
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_TOKEN", "s3cret-token")
+    server._bootstrap_fails.clear()
+    for _ in range(10):
+        r = client.post("/api/admin/bootstrap", json={"email": "x@y.z", "token": "bad"})
+        assert r.status_code == 403
+    assert client.post("/api/admin/bootstrap", json={"email": "x@y.z", "token": "bad"}).status_code == 429
+
+
+def test_bootstrap_secret_never_exposed(client, monkeypatch):
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_TOKEN", "s3cret-token")
+    assert "s3cret-token" not in client.get("/api/config").text
+    assert "s3cret-token" not in client.get("/api/status").text
+
+
+def test_master_page_offers_google_login_and_bootstrap():
+    html = (DOCS_DIR / "admin" / "master.html").read_text(encoding="utf-8")
+    assert "btnGoogle" in html
+    assert "/api/auth/providers" in html
+    assert "/api/admin/bootstrap" in html
+    assert "ADMIN_BOOTSTRAP_TOKEN" in html  # 只出現變數名稱，值從不寫進頁面
+    assert "GOOGLE_CLIENT_SECRET" in html  # 未設定時的提示文字

@@ -4264,6 +4264,59 @@ def rollback_site_settings(request: Request, key: str, history_id: int = None):
     return {"status": "ok", "key": key, "value": row["value"]}
 
 
+class AdminBootstrapRequest(BaseModel):
+    email: str = ""
+    token: str = ""
+
+
+_BOOTSTRAP_WINDOW = 600
+_BOOTSTRAP_MAX_FAILS = 10
+_bootstrap_fails: dict = {}
+
+
+@app.post("/api/admin/bootstrap")
+def admin_bootstrap(body: AdminBootstrapRequest, request: Request):
+    """把既有帳號升為管理員的緊急入口（第一次設定用）。
+
+    只有環境變數 ADMIN_BOOTSTRAP_TOKEN 有值時才存在，沒設就當作沒有這個端點。
+    目標帳號必須已經存在（先完成一次 Google 登入），不可能憑空建立管理員。
+    設定正確後建議把 ADMIN_BOOTSTRAP_TOKEN 從環境變數移除。
+    """
+    expected = os.environ.get("ADMIN_BOOTSTRAP_TOKEN", "").strip()
+    if not expected:
+        raise HTTPException(404, "Not found")
+
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    recent = [t for t in _bootstrap_fails.get(ip, []) if now - t < _BOOTSTRAP_WINDOW]
+    _bootstrap_fails[ip] = recent
+    if len(recent) >= _BOOTSTRAP_MAX_FAILS:
+        raise HTTPException(429, "嘗試次數過多，請 10 分鐘後再試")
+
+    supplied = (body.token or request.headers.get("x-bootstrap-token", "")).strip()
+    if not supplied or not hmac.compare_digest(supplied, expected):
+        recent.append(now)
+        _bootstrap_fails[ip] = recent
+        raise HTTPException(403, "設定碼不正確")
+
+    email = body.email.strip().lower()
+    if not email:
+        raise HTTPException(400, "請提供 email")
+    user = fetch_one("SELECT id, is_admin FROM users WHERE lower(email)=?", [email])
+    if not user:
+        raise HTTPException(404, "找不到這個帳號，請先用 Google 登入一次再設定")
+    if user["is_admin"]:
+        return {"status": "ok", "email": email, "is_admin": True, "already": True}
+
+    execute("UPDATE users SET is_admin=1 WHERE id=?", [user["id"]])
+    execute(
+        "INSERT INTO admin_audit(actor, target, action) VALUES(?, ?, ?)",
+        ["bootstrap", email, "grant"],
+    )
+    _bootstrap_fails.pop(ip, None)
+    return {"status": "ok", "email": email, "is_admin": True, "already": False}
+
+
 @app.post("/api/admin/set-admin")
 def set_admin(request: Request, email: str = "", is_admin: bool = True):
     u = _require_admin(request)

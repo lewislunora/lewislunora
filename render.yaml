@@ -45,6 +45,10 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
+      # 一次性管理員開通碼：設定後 /api/admin/bootstrap 才存在。
+      # 用 Google 登入一次 → 帶著這個碼把自己的帳號升為管理員 → 之後把變數刪掉。
+      - key: ADMIN_BOOTSTRAP_TOKEN
+        sync: false
       - key: LINE_LOGIN_CHANNEL_ID
         sync: false
       - key: LINE_LOGIN_CHANNEL_SECRET
