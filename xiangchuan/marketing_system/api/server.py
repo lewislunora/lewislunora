@@ -2353,7 +2353,7 @@ def serve_sitemap():
         ("/index.html", "0.8"), ("/ai-story.html", "0.7"), ("/ai-chat.html", "0.7"),
         ("/ai-tools.html", "0.7"), ("/personal-tools.html", "0.7"),
         ("/thoughts/", "0.8"), ("/guides/", "0.7"), ("/community/", "0.7"),
-        ("/affiliate.html", "0.6"), ("/support.html", "0.6"),
+        ("/affiliate.html", "0.6"), ("/shop.html", "0.7"), ("/support.html", "0.6"),
         ("/govdata", "0.8"), ("/product/", "0.9"), ("/social/", "0.7"),
         ("/ai-code-review/", "0.7"), ("/ai-brand/", "0.6"), ("/99u/", "0.6"),
         ("/matching.html", "0.6"), ("/app.html", "0.6"), ("/security-portfolio.html", "0.7"),
