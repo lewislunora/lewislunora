@@ -27,6 +27,10 @@ services:
       # 同時在 GitHub repo secrets 設定同名 BACKUP_PULL_TOKEN，備份 job 才抓得到。
       - key: BACKUP_PULL_TOKEN
         sync: false
+      # 私有備份加密金鑰：設定後 users / contacts 等會以 Fernet 加密寫進備份，
+      # Render 重啟可還原；未設定時這些表不會備份（重啟後消失）。
+      - key: BACKUP_SECRET
+        sync: false
       # 登入：Google / LINE / Telegram（未填寫時自動隱藏，不影響網站）
       - key: GOOGLE_CLIENT_ID
         sync: false

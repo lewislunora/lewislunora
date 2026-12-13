@@ -41,12 +41,26 @@ PUBLIC_BACKUP_TABLES = (
     "page_views", "geo_cache",
     "comments", "reactions", "feed_posts", "community_threads",
     "community_replies", "article_views", "promo_queue",
+    "affiliate_clicks",
     "pages",
     "novels", "novel_chapters",
     "seo_articles",
     "site_settings", "site_settings_history",
     "gov_catalog", "gov_datasets", "gov_rows",
 )
+
+# 帳號、聯絡人、訊息等需要跨重啟保存，但絕不能以明文放在公開備份裡。
+# 設定 BACKUP_SECRET（Render 環境變數）後，這些表會用 Fernet 加密成
+# `_private` 區塊；沒有設定時不備份（退化成與修正前相同的公開內容備份）。
+PRIVATE_BACKUP_TABLES = (
+    "users", "contacts", "accounts", "social_identities",
+    "conversations", "messages", "follows", "incoming_messages",
+    "schedules", "bot_chat_habits", "ai_bot_actions",
+    "admin_audit", "notes", "reminders", "subscribers",
+)
+
+PRIVATE_BACKUP_FIELD = "_private"
+_PRIVATE_BACKUP_SALT = "lewislunora-private-backup:v1:"
 
 # 即使是公開內容，也不能把訪客 IP / UA 寫進可下載的備份。
 BACKUP_PII_COLUMNS = {
@@ -133,9 +147,62 @@ def _migrate_novel_chapters(conn):
         logger.warning(f"novel_chapters migrate failed: {e}")
 
 
+def _private_backup_cipher():
+    """BACKUP_SECRET 存在時回傳 Fernet 加密器，否則 None。
+
+    key 由 BACKUP_SECRET 派生（sha256），所以同一組 secret 永遠解同一份備份。
+    請把 secret 存進密碼管理器；換掉就解不開舊的 `_private` 區塊。
+    """
+    secret = os.environ.get("BACKUP_SECRET", "").strip()
+    if not secret:
+        return None
+    try:
+        import base64
+        import hashlib
+        from cryptography.fernet import Fernet
+    except Exception as e:
+        logger.warning(f"private backup disabled (cryptography unavailable): {e}")
+        return None
+    digest = hashlib.sha256((_PRIVATE_BACKUP_SALT + secret).encode("utf-8")).digest()
+    return Fernet(base64.urlsafe_b64encode(digest))
+
+
+def _encrypt_private_backup(private: dict):
+    cipher = _private_backup_cipher()
+    if not cipher:
+        return None
+    payload = json.dumps(private, ensure_ascii=False, default=str).encode("utf-8")
+    return {"v": 1, "alg": "fernet", "data": cipher.encrypt(payload).decode("ascii")}
+
+
+def _decrypt_private_backup(data: dict) -> dict:
+    blob = data.get(PRIVATE_BACKUP_FIELD)
+    if not isinstance(blob, dict) or not blob.get("data"):
+        return {}
+    cipher = _private_backup_cipher()
+    if not cipher:
+        logger.warning(
+            "backup contains encrypted private data but BACKUP_SECRET is not set; "
+            "accounts/contacts will not be restored"
+        )
+        return {}
+    try:
+        raw = cipher.decrypt(blob["data"].encode("ascii"))
+        restored = json.loads(raw)
+        return restored if isinstance(restored, dict) else {}
+    except Exception as e:
+        logger.warning(f"private backup decrypt failed (wrong BACKUP_SECRET?): {e}")
+        return {}
+
+
 def _restore_from_backup():
     logger.info("Restoring database from backup JSON...")
     data = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
+    private = _decrypt_private_backup(data)
+    data.pop(PRIVATE_BACKUP_FIELD, None)
+    for table, rows in private.items():
+        if isinstance(rows, list):
+            data[table] = rows
     conn = sqlite3.connect(str(DATABASE_PATH))
     conn.execute("PRAGMA foreign_keys=OFF")
     for table in DB_TABLES:
@@ -196,7 +263,38 @@ def _dump_to_json():
             {k: v for k, v in dict(r).items() if k not in drop}
             for r in rows
         ]
+
+    private = {}
+    for table in PRIVATE_BACKUP_TABLES:
+        try:
+            rows = conn.execute(f"SELECT * FROM {table}").fetchall()
+        except Exception:
+            continue
+        private[table] = [dict(r) for r in rows]
     conn.close()
+
+    blob = _encrypt_private_backup(private) if private else None
+    if blob:
+        data[PRIVATE_BACKUP_FIELD] = blob
+    else:
+        # 沒有 BACKUP_SECRET 時，若舊備份已有加密區塊，保留它而不是清掉，
+        # 避免一次沒設好環境變數的部署就把已加密的帳號資料覆蓋掉。
+        try:
+            prev = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
+            if isinstance(prev, dict) and isinstance(prev.get(PRIVATE_BACKUP_FIELD), dict):
+                data[PRIVATE_BACKUP_FIELD] = prev[PRIVATE_BACKUP_FIELD]
+                logger.warning(
+                    "BACKUP_SECRET is not set: keeping the existing encrypted "
+                    "private block, but new accounts/contacts will not be saved"
+                )
+        except Exception:
+            pass
+        if PRIVATE_BACKUP_FIELD not in data:
+            logger.warning(
+                "BACKUP_SECRET is not set: accounts, contacts and messages "
+                "are NOT included in the backup and will be lost on restart"
+            )
+
     DATABASE_BACKUP_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATABASE_BACKUP_PATH.write_text(
         json.dumps(data, ensure_ascii=False, default=str, indent=2),
@@ -402,6 +500,7 @@ CREATE TABLE IF NOT EXISTS novel_chapters (
         CREATE TABLE IF NOT EXISTS affiliate_clicks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             program TEXT NOT NULL,
+            campaign TEXT DEFAULT '',
             page TEXT DEFAULT '',
             referrer TEXT DEFAULT '',
             user_agent TEXT DEFAULT '',
@@ -864,6 +963,11 @@ CREATE TABLE IF NOT EXISTS social_identities (
     # Incoming message spam flag
     try:
         conn.execute("ALTER TABLE incoming_messages ADD COLUMN is_spam INTEGER DEFAULT 0")
+    except sqlite3.OperationalError:
+        pass
+    # Affiliate click campaign attribution
+    try:
+        conn.execute("ALTER TABLE affiliate_clicks ADD COLUMN campaign TEXT DEFAULT ''")
     except sqlite3.OperationalError:
         pass
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone_e164) WHERE phone_e164 != ''")
