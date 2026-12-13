@@ -134,7 +134,9 @@ function render(){
     var m = p.latest || {};
     var cfg = p.kind === 'api'
       ? (p.env_ready ? '<span class="tag ok">金鑰已備</span>' : '<span class="tag no">缺金鑰</span>')
-      : (p.configured ? '<span class="tag ok">已建檔</span>' : '<span class="tag no">未建檔</span>');
+      : p.kind === 'internal'
+        ? '<span class="tag ok">自動快照</span>'
+        : (p.configured ? '<span class="tag ok">已建檔</span>' : '<span class="tag no">未建檔</span>');
     return '<tr><td>'+esc(p.label)+'</td><td>'+cfg+'</td>'
       + '<td class="num">'+esc(m.followers!=null?m.followers:'—')+'</td>'
       + '<td class="num">'+esc(m.reach!=null?m.reach:'—')+'</td>'
@@ -151,7 +153,9 @@ function render(){
     return row(t.label, +t.count, max);
   }).join('') || '<tr><td colspan="3" class="dim">還沒有人填寫。</td></tr>';
 
-  var catOpts = ((platformMeta && platformMeta.platforms) || []).map(function(p){
+  var catOpts = ((platformMeta && platformMeta.platforms) || []).filter(function(p){
+    return p.kind !== 'internal';
+  }).map(function(p){
     return '<option value="'+esc(p.id)+'">'+esc(p.label)+'</option>';
   }).join('');
 

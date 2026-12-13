@@ -143,6 +143,40 @@ def test_links_page_and_sitemap(client):
     assert "https://lewislunora.onrender.com/links.html" in client.get("/sitemap.xml").text
 
 
+def test_site_snapshot_backfills_daily_and_upserts():
+    execute("INSERT INTO page_views (page, ip, visited_at) VALUES ('/', 'a', datetime('now','-2 day'))")
+    execute("INSERT INTO page_views (page, ip, visited_at) VALUES ('/', 'b', datetime('now','-2 day'))")
+    execute("INSERT INTO page_views (page, ip, visited_at) VALUES ('/shop.html', 'c', datetime('now','-1 day'))")
+    execute("INSERT INTO affiliate_clicks (program, clicked_at) VALUES ('momoshop', datetime('now','-1 day'))")
+
+    first = insights.snapshot_site_metrics(days=7)
+    assert first["rows"] == 3  # 前兩天 + 今天（今天 0 也留一列）
+
+    rows = {r["day"]: r for r in fetch(
+        "SELECT day, reach, engagement, clicks FROM platform_metrics_daily WHERE platform='website'"
+    )}
+    assert len(rows) == 3
+    days = sorted(rows)
+    assert rows[days[0]]["reach"] == 2
+    assert rows[days[1]]["reach"] == 1
+    assert rows[days[1]]["clicks"] == 1
+    assert rows[days[2]]["reach"] == 0
+
+    # 再跑一次是 upsert，不會重複累積
+    insights.snapshot_site_metrics(days=7)
+    assert len(fetch("SELECT id FROM platform_metrics_daily WHERE platform='website'")) == 3
+
+
+def test_auto_refresh_is_rate_limited(monkeypatch):
+    calls = []
+    monkeypatch.setattr(insights, "refresh_all", lambda: calls.append(1) or {"ok": []})
+    monkeypatch.setattr(insights, "_last_auto_refresh", 0.0)
+    assert insights.auto_refresh(min_interval_seconds=3600)["ok"] == []
+    second = insights.auto_refresh(min_interval_seconds=3600)
+    assert second["skipped"] is True
+    assert len(calls) == 1
+
+
 def test_restore_keeps_utm_and_campaign_columns():
     """模擬 Render 檔案系統重置：新空庫還原備份時不能把歸因欄位丟掉。"""
     _seed_page_view("/shop.html", ip="5.5.5.5",

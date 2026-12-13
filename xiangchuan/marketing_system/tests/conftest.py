@@ -14,6 +14,7 @@ os.environ["TELEGRAM_WEBHOOK_SECRET"] = "test-webhook-secret"
 WEBHOOK_HEADERS = {"X-Telegram-Bot-Api-Secret-Token": "test-webhook-secret"}
 os.environ["LINE_CHANNEL_ACCESS_TOKEN"] = ""
 os.environ["FACEBOOK_PAGE_TOKEN"] = ""
+os.environ["DISABLE_INSIGHTS_AUTOREFRESH"] = "1"
 
 # Override DATABASE_PATH before importing app modules
 import marketing_system.config as cfg
