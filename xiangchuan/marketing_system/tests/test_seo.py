@@ -41,3 +41,9 @@ def test_admin_pages_carry_noindex():
     html = (DOCS_DIR / "admin" / "monetize.html").read_text(encoding="utf-8")
     assert 'name="robots"' in html
     assert "noindex" in html
+
+
+def test_dynamic_sitemap_includes_shop(client):
+    r = client.get("/sitemap.xml")
+    assert r.status_code == 200
+    assert "https://lewislunora.onrender.com/shop.html" in r.text
