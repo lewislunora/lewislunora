@@ -406,7 +406,7 @@ async function loadProviders(){
     if(!gp){
       btn.disabled = true;
       btn.textContent = 'Google 登入尚未設定';
-      hint.innerHTML = 'Render 要設 <code>GOOGLE_CLIENT_ID</code> 與 <code>GOOGLE_CLIENT_SECRET</code>（Google Cloud → OAuth 用戶端 ID）。';
+      hint.innerHTML = 'Render 要設 <code>GOOGLE_CLIENT_ID</code> 與 <code>GOOGLE_CLIENT_SECRET</code>（Google Cloud → OAuth 用戶端 ID）。<a href="../GOOGLE-LOGIN.md" target="_blank" rel="noopener">設定步驟 →</a>';
       return;
     }
     var next = IS_PAGES ? 'https://lewislunora.onrender.com/admin/master.html' : '/admin/master.html';
