@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>啟用 Google 登入 | 翔川 Neo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b1c;--card:#0e1530;--border:rgba(255,255,255,.1);--text:#e8ecf4;--muted:rgba(232,236,244,.55);--cyan:#00d4ff;--green:#22c55e;--orange:#f59e0b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:1.6rem 1rem 4rem}
+header{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between;margin-bottom:1.2rem}
+h1{font-size:1.4rem}
+h2{font-size:1rem;color:var(--cyan);margin:1.4rem 0 .5rem}
+.sub{font-size:.82rem;color:var(--muted)}
+a{color:var(--cyan)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+ol,ul{margin:.4rem 0 .4rem 1.2rem}
+li{margin:.25rem 0}
+pre{background:#050917;border:1px solid var(--border);border-radius:8px;padding:.7rem;font-size:.8rem;overflow:auto;white-space:pre-wrap;word-break:break-all}
+code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;padding:.08rem .32rem;font-size:.82rem;color:#9fe8ff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+button{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:.45rem .8rem;font-size:.82rem;cursor:pointer}
+button.primary{background:linear-gradient(135deg,var(--cyan),#7b68ee);color:#061022;border:none;font-weight:800}
+.hint{font-size:.8rem;color:var(--muted)}
+.warn{color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.5rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>啟用 Google 登入</h1>
+    <div class="sub">控制總後台 <code>/admin/master</code> 的登入按鈕現在是灰的，因為 Render 還沒設定 Google OAuth 憑證。</div>
+  </div>
+  <div class="sub"><a href="master.html">← 回控制總後台</a> · <a href="../GOOGLE-LOGIN.md">完整文件</a></div>
+</header>
+
+<div class="card">
+  <h2>0. 先確認現在的狀態</h2>
+  <p class="hint">打開下面這兩個網址，確認是不是真的還沒設定：</p>
+  <ul>
+    <li><a href="/api/config" target="_blank" rel="noopener">/api/config</a> → <code>google_client_id</code> 應該是空字串</li>
+    <li><a href="/api/auth/providers" target="_blank" rel="noopener">/api/auth/providers</a> → 清單裡沒有 <code>google</code></li>
+  </ul>
+  <p class="hint">兩個都符合就往下做；只要其中一個已經有值，代表設定了但服務沒重啟，直接重啟 Render 即可。</p>
+</div>
+
+<div class="card">
+  <h2>1. 在 Google Cloud 建立 OAuth 用戶端</h2>
+  <ol>
+    <li>開啟 <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console → 憑證</a>，選一個專案（沒有就新建）。</li>
+    <li>「OAuth 同意畫面」：User type 選 <b>External</b>，填 App 名稱與你的 email；在 <b>Test users</b> 加入你自己的 Gmail。</li>
+    <li>「建立憑證」→「OAuth 用戶端 ID」→ 應用程式類型 <b>網頁應用程式</b>。</li>
+    <li>「授權重新導向 URI」貼上（必須一字不差、沒有結尾斜線）：</li>
+  </ol>
+  <pre id="redirectUri">https://lewislunora.onrender.com/api/auth/oauth/google/callback</pre>
+  <div class="row">
+    <button class="primary" id="copyRedirect">複製 redirect URI</button>
+    <button data-copy="https://lewislunora.onrender.com/api/auth/oauth/google/callback">再複製一次</button>
+  </div>
+  <p class="hint">完成後會拿到 <code>Client ID</code>（<code>xxxx.apps.googleusercontent.com</code>）與 <code>Client secret</code>（<code>GOCSPX-…</code>）。</p>
+  <p class="hint">不需要填「已授權的 JavaScript 來源」——本站是伺服器端交換 code，沒有用前端 SDK。</p>
+</div>
+
+<div class="card">
+  <h2>2. Render → Environment 加三個變數</h2>
+  <p class="hint">Render → 服務 <code>lewislunora</code> → Environment：</p>
+  <table>
+    <thead><tr><th>變數</th><th>值</th><th>必要性</th></tr></thead>
+    <tbody>
+      <tr><td><code>GOOGLE_CLIENT_ID</code></td><td>步驟 1 的 Client ID</td><td>必要</td></tr>
+      <tr><td><code>GOOGLE_CLIENT_SECRET</code></td><td>步驟 1 的 Client secret</td><td>必要</td></tr>
+      <tr><td><code>ADMIN_BOOTSTRAP_TOKEN</code></td><td>自己產生 32 字元以上（<code>openssl rand -hex 32</code>）</td><td>開通管理員時</td></tr>
+    </tbody>
+  </table>
+  <div class="row"><button data-copy="GOOGLE_CLIENT_ID&#10;GOOGLE_CLIENT_SECRET&#10;ADMIN_BOOTSTRAP_TOKEN">複製變數名稱</button></div>
+  <p class="hint warn">值只放在 Render，不要寫進 repo、不要貼在對話或 issue。存檔後 Render 會自動重啟。</p>
+</div>
+
+<div class="card">
+  <h2>3. 回來登入並開通管理員</h2>
+  <ol>
+    <li>重新整理 <a href="master.html">/admin/master</a>，按「用 Google 登入」，選你的 Google 帳號。</li>
+    <li>回來後若顯示「你已登入 … 但沒有管理員權限」，在「第一次設定管理員」填入你的 email 與 <code>ADMIN_BOOTSTRAP_TOKEN</code> → 開通。</li>
+    <li>成功後回 Render 把 <code>ADMIN_BOOTSTRAP_TOKEN</code> <b>刪掉</b>（端點會變回 404）。</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>卡住了？</h2>
+  <table>
+    <thead><tr><th>症狀</th><th>處理</th></tr></thead>
+    <tbody>
+      <tr><td>按下 Google 登入沒反應</td><td>這頁第 0 步的兩個網址還有空值 → 回到步驟 2</td></tr>
+      <tr><td><code>redirect_uri_mismatch</code></td><td>Console 裡的 URI 與上面那串不完全一樣（http/https、結尾斜線、網域）</td></tr>
+      <tr><td><code>access_blocked</code></td><td>同意畫面還在測試模式，把登入用的 Gmail 加進 Test users</td></tr>
+      <tr><td>登入後一直跳回登入頁</td><td>用 Render 網址操作，不要從 GitHub Pages 開後台（第三方 cookie 會被擋）</td></tr>
+      <tr><td>設定都對但按鈕還是灰的</td><td>Render 沒重啟，或變數存到別的服務；看 <a href="/api/config" target="_blank" rel="noopener">/api/config</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sub" style="margin-top:1.4rem">完整說明與安全注意：<a href="../GOOGLE-LOGIN.md">GOOGLE-LOGIN.md</a></div>
+</div>
+
+<script>
+(function(){
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(function(){}); return; }
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy],#copyRedirect');
+    if(!btn) return;
+    var text = btn.id === 'copyRedirect' ? document.getElementById('redirectUri').textContent.trim() : (btn.getAttribute('data-copy') || '');
+    if(!text) return;
+    copy(text);
+    var old = btn.textContent;
+    btn.textContent = '已複製 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1600);
+  });
+})();
+</script>
+</body>
+</html>

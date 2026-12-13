@@ -319,6 +319,33 @@ code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;
   <div id="modalFields"></div>
   <div class="row"><button class="primary" id="modalSave">儲存</button><button class="ghost" id="modalCancel">取消</button></div>
 </div></div>
+<div id="gsetup" class="modal"><div class="box">
+  <h3>啟用 Google 登入（3 步）</h3>
+  <div class="hint">現在 Render 的 <code>GOOGLE_CLIENT_ID</code>／<code>GOOGLE_CLIENT_SECRET</code> 是空的，所以按鈕不會跳轉。填完、服務重啟後按鈕就會亮。</div>
+
+  <h3>1. Google Cloud 建 OAuth 用戶端</h3>
+  <div class="hint">憑證 → 建立 OAuth 用戶端 ID → 網頁應用程式；同意畫面選 External 並把自己加入 Test users。授權重新導向 URI：</div>
+  <pre id="gRedirect">https://lewislunora.onrender.com/api/auth/oauth/google/callback</pre>
+  <div class="row" style="margin-top:.4rem">
+    <button class="ghost" id="gCopyRedirect">複製 redirect URI</button>
+    <a class="ghost" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="text-decoration:none">開啟 Google Cloud ↗</a>
+  </div>
+
+  <h3>2. Render → Environment</h3>
+  <pre>GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-xxxx
+ADMIN_BOOTSTRAP_TOKEN=（自己產生 32 字元以上）</pre>
+  <div class="row" style="margin-top:.4rem"><button class="ghost" id="gCopyEnv">複製變數名稱</button><span class="hint" style="margin:0">存檔後 Render 會自動重啟。</span></div>
+
+  <h3>3. 回來登入並開通</h3>
+  <div class="hint">重新整理這頁 → 用 Google 登入 → 在「第一次設定管理員」貼上 <code>ADMIN_BOOTSTRAP_TOKEN</code> → 開通。成功後回 Render 刪掉該變數。</div>
+
+  <div class="row">
+    <button class="primary" id="gSetupClose">知道了</button>
+    <a class="ghost" href="google-setup.html" style="text-decoration:none">完整步驟頁 →</a>
+    <a class="ghost" href="../GOOGLE-LOGIN.md" style="text-decoration:none">原始文件</a>
+  </div>
+</div></div>
 <div id="toast"></div>
 
 <script src="../js/site-bridge.js"></script>
@@ -404,9 +431,10 @@ async function loadProviders(){
     var d = await api('/api/auth/providers');
     var gp = (d.providers || []).filter(function(p){ return p.id === 'google'; })[0];
     if(!gp){
-      btn.disabled = true;
-      btn.textContent = 'Google 登入尚未設定';
-      hint.innerHTML = 'Render 要設 <code>GOOGLE_CLIENT_ID</code> 與 <code>GOOGLE_CLIENT_SECRET</code>（Google Cloud → OAuth 用戶端 ID）。<a href="../GOOGLE-LOGIN.md" target="_blank" rel="noopener">設定步驟 →</a>';
+      btn.disabled = false;
+      btn.textContent = 'Google 登入尚未設定（點我看設定）';
+      btn.onclick = function(){ $('gsetup').classList.add('show'); };
+      hint.innerHTML = 'Render 的 <code>GOOGLE_CLIENT_ID</code>／<code>GOOGLE_CLIENT_SECRET</code> 還是空的，所以按了不會跳轉。<a href="google-setup.html">設定步驟</a>';
       return;
     }
     var next = IS_PAGES ? 'https://lewislunora.onrender.com/admin/master.html' : '/admin/master.html';
@@ -436,6 +464,19 @@ $('btnBootstrap').addEventListener('click', async function(){
     $('bootMsg').textContent = '失敗：' + e.message;
     btn.disabled = false;
   }
+});
+
+$('gSetupClose').onclick = function(){ $('gsetup').classList.remove('show'); };
+$('gCopyRedirect').onclick = function(){
+  copyText($('gRedirect').textContent.trim());
+  toast('已複製 redirect URI');
+};
+$('gCopyEnv').onclick = function(){
+  copyText('GOOGLE_CLIENT_ID\nGOOGLE_CLIENT_SECRET\nADMIN_BOOTSTRAP_TOKEN');
+  toast('已複製變數名稱');
+};
+$('gsetup').addEventListener('click', function(e){
+  if(e.target === this) this.classList.remove('show');
 });
 
 $('loginForm').addEventListener('submit', async function(e){
@@ -1049,7 +1090,9 @@ $('modalSave').addEventListener('click', async function(){
   catch(e){ toast(e.message, true); }
   finally{ this.disabled = false; }
 });
-window.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+window.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ closeModal(); $('gsetup').classList.remove('show'); }
+});
 
 })();
 </script>

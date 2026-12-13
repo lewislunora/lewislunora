@@ -102,3 +102,19 @@ def test_google_login_doc_is_present_and_accurate():
     # 控制總後台要連到這份文件
     master = (DOCS_DIR / "admin" / "master.html").read_text(encoding="utf-8")
     assert "../GOOGLE-LOGIN.md" in master
+
+
+def test_google_setup_help_is_clickable(client):
+    """未設定時按鈕要能點：開設定說明，而不是灰掉沒反應。"""
+    master = (DOCS_DIR / "admin" / "master.html").read_text(encoding="utf-8")
+    assert "gsetup" in master
+    assert "google-setup.html" in master
+    assert "GOOGLE 登入尚未設定".lower() not in master  # 不再用純文字死路
+    assert "https://lewislunora.onrender.com/api/auth/oauth/google/callback" in master
+
+    setup = (DOCS_DIR / "admin" / "google-setup.html").read_text(encoding="utf-8")
+    assert "noindex" in setup
+    assert "redirect_uri_mismatch" in setup
+    assert "ADMIN_BOOTSTRAP_TOKEN" in setup
+    # 說明頁要真的能開（不放 .md，瀏覽器不會直接顯示）
+    assert client.get("/admin/google-setup.html").status_code == 200
