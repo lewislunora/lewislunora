@@ -80,3 +80,12 @@ def test_master_page_offers_google_login_and_bootstrap():
     assert "/api/admin/bootstrap" in html
     assert "ADMIN_BOOTSTRAP_TOKEN" in html  # 只出現變數名稱，值從不寫進頁面
     assert "GOOGLE_CLIENT_SECRET" in html  # 未設定時的提示文字
+
+
+def test_master_treats_anonymous_check_as_login():
+    """`/api/admin/check` 對未登入訪客回 {admin:false} 且沒有 user 欄位，
+    不能因此顯示「你已登入」或開通表單。"""
+    html = (DOCS_DIR / "admin" / "master.html").read_text(encoding="utf-8")
+    assert "d.user && (d.user.email" in html
+    assert "showLogin()" in html
+    assert "showNotAdmin(d.user)" in html

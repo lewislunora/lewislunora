@@ -94,7 +94,7 @@ code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;
     <h3 style="font-size:.9rem;color:var(--cyan);margin:0 0 .3rem">第一次設定管理員</h3>
     <div class="hint">先用 Google 登入一次，再用 Render 環境變數 <code>ADMIN_BOOTSTRAP_TOKEN</code> 的值開通。開通後請把該變數刪掉。</div>
     <div class="grid">
-      <div><label>Email（你的登入帳號）</label><input id="bootEmail" readonly></div>
+      <div><label>Email（你的登入帳號）</label><input id="bootEmail" placeholder="你剛剛登入用的 email"></div>
       <div><label>設定碼</label><input id="bootToken" type="password" placeholder="ADMIN_BOOTSTRAP_TOKEN" autocomplete="off"></div>
     </div>
     <div class="row"><button class="primary" id="btnBootstrap">開通管理員</button><span class="hint" style="margin:0" id="bootMsg"></span></div>
@@ -369,12 +369,18 @@ async function api(path, opts){
 (function bootAuth(){
   if(IS_PAGES) $('authMsg').textContent = '副站後台：登入會導向 Render 主站，完成後回到主站操作。';
   api('/api/admin/check').then(function(d){
-    if(!d.admin){ showNotAdmin(d.user || {}); return; }
-    me = d.user || {};
-    $('authBox').style.display = 'none';
-    $('console').style.display = 'block';
-    $('who').textContent = me.email || me.name || '';
-    boot();
+    if(d.admin){
+      me = d.user || {};
+      $('authBox').style.display = 'none';
+      $('console').style.display = 'block';
+      $('who').textContent = me.email || me.name || '';
+      boot();
+      return;
+    }
+    // /api/admin/check 對未登入訪客回 {admin:false}，沒有 user 欄位；
+    // 只有真的有 user 物件才當成「已登入但沒權限」。
+    if(d.user && (d.user.email || d.user.username)) showNotAdmin(d.user);
+    else showLogin();
   }).catch(function(){ showLogin(); });
 })();
 
