@@ -88,9 +88,11 @@
 - [任務牆・接任務賺錢 — 翔川 Neo](https://lewislunora.onrender.com/tasks.html): 任務牆、外包任務、接案賺錢
 - [個人工具箱｜計算・筆記・提醒・語音辨識 | 翔川 Neo](https://lewislunora.onrender.com/personal-tools.html): 安全計算、個人筆記、到期提醒與語音轉文字。網站登入後可使用，Telegram @ailunora_bot 對內群組也能用。
 - [免費名單 · 加入翔川 Neo](https://lewislunora.onrender.com/subscribe.html): 加入翔川 Neo 免費名單：每週 AI 自動化與維運實戰更新、長文與短文、一鍵訂閱 RSS。你的 Email 只用來收到這週的內容彙整，不會被倒賣。
+- [全球電商選物｜翔川 Neo](https://lewislunora.onrender.com/shop.html): 台灣、日本、美國、韓國、東南亞與歐洲主要電商平台整理：特色、適合買什麼、怎麼買最省。部分連結為聯盟連結，價格不變。
 - [凌晨兩點的情書｜翔川短劇實驗室](https://lewislunora.onrender.com/showcase.html): 一部 AI 提示卡做出來的 30 秒動態分鏡與 6 格漫畫。情境劇廣告，非真實顧客證言。
 - [創業・賺錢資訊 — 翔川 Neo](https://lewislunora.onrender.com/money.html): AI 創業點子、賺錢資訊、可行商業模式、找到打工與接案方式
 - [夥伴計畫｜翔川 Neo](https://lewislunora.onrender.com/affiliate.html): 翔川 Neo 團隊實際使用並推薦的維運工具——透過以下連結購買，我們會獲得小額回饋但不影響你的價格。
+- [所有入口 — 翔川 Neo](https://lewislunora.onrender.com/links.html): 翔川 Neo 的所有入口：AI 自動化與資安服務、全球電商選物、連載小說、技術筆記與免費工具。
 - [找工作・找人才 — 翔川 Neo](https://lewislunora.onrender.com/jobs.html): 求職、求才、兼職、短期、遠端、外包工作平台
 - [搜尋引擎自動化設定精靈 | 翔川 Neo](https://lewislunora.onrender.com/seo-setup.html): 逐步引導設定 Google、Bing、Yandex、Baidu、Seznam、Pinterest 驗證碼與 IndexNow 金鑰，讓翔川兩站 SEO/GEO 全自動化。
 - [支持翔川｜請我喝咖啡 / 訂閱進階筆記](https://lewislunora.onrender.com/support.html): 喜歡免費的職人筆記、短內容或小說？用一杯咖啡支持，或訂閱進階筆記拿更多實戰 SOP。

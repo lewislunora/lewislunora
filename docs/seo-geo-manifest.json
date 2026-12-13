@@ -451,6 +451,14 @@
       "faq": []
     },
     {
+      "url": "https://lewislunora.onrender.com/links.html",
+      "title": "所有入口 — 翔川 Neo",
+      "description": "翔川 Neo 的所有入口：AI 自動化與資安服務、全球電商選物、連載小說、技術筆記與免費工具。",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
       "url": "https://lewislunora.onrender.com/login.html",
       "title": "登入 — 翔川 Neo｜曜科技",
       "description": "登入即表示你同意我們的《使用條款》與《隱私權政策》",
@@ -591,6 +599,14 @@
       "url": "https://lewislunora.onrender.com/service-terms.html",
       "title": "服務流程與條款 — 翔川 Neo｜曜科技",
       "description": "* 以上為參考區間，實際依需求診斷後報價。月費代操需簽訂 3 個月以上合約。",
+      "type": "page",
+      "section": "首頁",
+      "faq": []
+    },
+    {
+      "url": "https://lewislunora.onrender.com/shop.html",
+      "title": "全球電商選物｜翔川 Neo",
+      "description": "台灣、日本、美國、韓國、東南亞與歐洲主要電商平台整理：特色、適合買什麼、怎麼買最省。部分連結為聯盟連結，價格不變。",
       "type": "page",
       "section": "首頁",
       "faq": []
