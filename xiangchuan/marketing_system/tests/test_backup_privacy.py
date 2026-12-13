@@ -7,6 +7,7 @@ from marketing_system.database import (
     _dump_to_json,
     execute,
     fetch,
+    fetch_one,
 )
 
 
@@ -115,3 +116,80 @@ def test_cleanup_removes_test_novels_and_ai_error_chapters():
     assert fetch(
         "SELECT COUNT(*) c FROM novel_chapters WHERE novel_id=1"
     )[0]["c"] >= 1
+
+
+
+def test_private_backup_encrypts_accounts_when_secret_set(monkeypatch):
+    from marketing_system.database import _restore_from_backup
+
+    monkeypatch.setenv("BACKUP_SECRET", "unit-test-secret")
+    execute(
+        "INSERT INTO users (username, email, password_hash, salt, token, is_admin, is_active) "
+        "VALUES ('enc_user', 'enc@example.com', 'hash-abc', 'salt-abc', 'tok-abc', 1, 1)"
+    )
+    execute(
+        "INSERT INTO contacts (name, contact, email, message) "
+        "VALUES ('秘密客戶', '0912-000-111', 'secret@example.com', 'hi')"
+    )
+
+    _dump_to_json()
+    raw = cfg.DATABASE_BACKUP_PATH.read_text("utf-8")
+    data = json.loads(raw)
+
+    assert "_private" in data
+    assert data["_private"]["alg"] == "fernet"
+    # 明文個資與密碼雜湊絕不能出現在公開檔案裡
+    assert "hash-abc" not in raw
+    assert "secret@example.com" not in raw
+    assert "secret-token" not in raw
+    assert "password_hash" not in raw
+    # users / contacts 不可以再以明文表出現在檔頭
+    assert "users" not in data
+    assert "contacts" not in data
+
+    # 還原回空庫（模擬 Render 重啟）
+    execute("DELETE FROM users")
+    execute("DELETE FROM contacts")
+    _restore_from_backup()
+
+    user = fetch_one("SELECT * FROM users WHERE username='enc_user'")
+    assert user is not None
+    assert user["password_hash"] == "hash-abc"
+    assert user["token"] == "tok-abc"
+    contact = fetch_one("SELECT * FROM contacts WHERE name='秘密客戶'")
+    assert contact is not None
+
+
+def test_private_backup_skipped_without_secret(monkeypatch):
+    from marketing_system.database import _restore_from_backup
+
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+    execute(
+        "INSERT INTO users (username, password_hash, salt, is_active) "
+        "VALUES ('nosecret', 'h', 's', 1)"
+    )
+    _dump_to_json()
+    data = json.loads(cfg.DATABASE_BACKUP_PATH.read_text("utf-8"))
+
+    assert "_private" not in data
+    assert "users" not in data
+    # 沒有 secret 時還原不能炸，只是沒有帳號
+    execute("DELETE FROM users")
+    _restore_from_backup()
+    assert fetch_one("SELECT id FROM users WHERE username='nosecret'") is None
+
+
+def test_private_backup_wrong_secret_does_not_crash(monkeypatch):
+    from marketing_system.database import _restore_from_backup
+
+    monkeypatch.setenv("BACKUP_SECRET", "first-secret")
+    execute(
+        "INSERT INTO users (username, password_hash, salt, is_active) "
+        "VALUES ('rotated', 'h', 's', 1)"
+    )
+    _dump_to_json()
+
+    monkeypatch.setenv("BACKUP_SECRET", "different-secret")
+    execute("DELETE FROM users")
+    _restore_from_backup()  # 不該丟例外
+    assert fetch_one("SELECT id FROM users WHERE username='rotated'") is None

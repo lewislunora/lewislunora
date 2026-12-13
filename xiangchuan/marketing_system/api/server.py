@@ -436,14 +436,15 @@ async def analytics_affiliate_click(request: Request):
         return {"ok": False}
     page = str(body.get("page", "/"))[:300]
     ref = str(body.get("ref", ""))[:500]
+    campaign = str(body.get("campaign", ""))[:60]
     ua = request.headers.get("user-agent", "")
     ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "") or ""
     ip = ip.split(",")[0].strip()
     try:
         execute(
-            "INSERT INTO affiliate_clicks (program, page, referrer, user_agent, ip) "
-            "VALUES (?, ?, ?, ?, ?)",
-            [program, page, ref, ua[:500], ip],
+            "INSERT INTO affiliate_clicks (program, campaign, page, referrer, user_agent, ip) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            [program, campaign, page, ref, ua[:500], ip],
         )
     except Exception as e:
         logger.warning(f"affiliate_click insert failed: {e}")
@@ -466,6 +467,184 @@ def analytics_affiliate_summary(since: int = 24 * 30):
     except Exception as e:
         logger.warning(f"affiliate summary failed: {e}")
         return {"since_hours": since, "items": []}
+
+
+# ---------- 分潤選物（全球電商聯盟） ----------
+_AFFILIATE_CATALOG_PATH = DOCS_DIR / "data" / "affiliate-programs.json"
+_AFFILIATE_PROGRAM_RE = re.compile(r"^[a-z0-9_-]{1,60}$")
+
+
+def _load_affiliate_shop() -> dict:
+    row = fetch_one("SELECT value FROM site_settings WHERE key='affiliate_shop'")
+    if row and row.get("value"):
+        try:
+            data = json.loads(row["value"])
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {}
+
+
+def _load_affiliate_catalog() -> dict:
+    try:
+        data = json.loads(_AFFILIATE_CATALOG_PATH.read_text("utf-8"))
+        return data if isinstance(data, dict) else {"programs": []}
+    except Exception as e:
+        logger.warning(f"affiliate catalog unavailable: {e}")
+        return {"programs": []}
+
+
+def _valid_affiliate_url(url: str) -> bool:
+    from urllib.parse import urlparse
+    url = (url or "").strip()
+    if not url or "_FILL_" in url or url.startswith("_FILL"):
+        return False
+    try:
+        p = urlparse(url)
+    except Exception:
+        return False
+    return p.scheme in ("http", "https") and bool(p.netloc)
+
+
+def _affiliate_program_config(program_id: str) -> dict:
+    programs = _load_affiliate_shop().get("programs") or {}
+    if not isinstance(programs, dict):
+        return {}
+    cfg = programs.get(program_id)
+    return cfg if isinstance(cfg, dict) else {}
+
+
+def _is_partnered(cfg: dict) -> bool:
+    return bool(cfg.get("enabled", True)) and _valid_affiliate_url(str(cfg.get("link") or ""))
+
+
+@app.get("/api/affiliate/shop")
+def affiliate_shop():
+    """公開的分潤選物資料：平台目錄 + 已合作的追蹤連結 + 精選商品。"""
+    catalog = _load_affiliate_catalog()
+    shop = _load_affiliate_shop()
+    items = []
+    partnered = 0
+    for p in catalog.get("programs", []):
+        if not isinstance(p, dict) or not p.get("id"):
+            continue
+        pid = p["id"]
+        cfg = _affiliate_program_config(pid)
+        ok = _is_partnered(cfg)
+        partnered += 1 if ok else 0
+        item = dict(p)
+        item["partnered"] = ok
+        item["href"] = f"/go/{pid}" if ok else str(p.get("homepage") or "")
+        item["note"] = str(cfg.get("note") or "")[:200]
+        items.append(item)
+
+    featured = []
+    for f in shop.get("featured") or []:
+        if not isinstance(f, dict) or not f.get("enabled", True):
+            continue
+        if not _is_partnered(_affiliate_program_config(str(f.get("program") or ""))):
+            continue
+        if not _valid_affiliate_url(str(f.get("url") or "")):
+            continue
+        featured.append({
+            "program": f.get("program"),
+            "title": str(f.get("title") or "")[:120],
+            "price": str(f.get("price") or "")[:40],
+            "note": str(f.get("note") or "")[:160],
+            "image": str(f.get("image") or "")[:500],
+            "href": str(f["url"]).strip(),
+        })
+
+    return {
+        "programs": items,
+        "featured": featured[:24],
+        "partnered_count": partnered,
+        "updated_at": shop.get("updated_at", ""),
+        "disclosure": "部分連結為聯盟連結：你透過連結購買時，本站可能獲得小額回饋，價格不變。",
+    }
+
+
+@app.get("/go/{program}")
+def affiliate_go(program: str, request: Request, c: str = ""):
+    """把 /go/<平台> 導到後台設定的聯盟網址，並在伺服器端記錄點擊。
+
+    只會轉向由管理員設定的 http(s) 網址，沒有開放轉址風險。
+    """
+    from urllib.parse import urlparse
+    if not _AFFILIATE_PROGRAM_RE.match(program):
+        raise HTTPException(404, "找不到此推廣連結")
+    cfg = _affiliate_program_config(program)
+    url = str(cfg.get("link") or "").strip()
+    if not _is_partnered(cfg) or not _valid_affiliate_url(url):
+        catalog = {p.get("id"): p for p in _load_affiliate_catalog().get("programs", []) if isinstance(p, dict)}
+        fallback = str((catalog.get(program) or {}).get("homepage") or "").strip()
+        if not _valid_affiliate_url(fallback):
+            raise HTTPException(404, "此推廣連結尚未設定")
+        return RedirectResponse(fallback, status_code=302, headers={"X-Robots-Tag": "noindex"})
+
+    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "") or ""
+    ip = ip.split(",")[0].strip()
+    referer = request.headers.get("referer", "")
+    page = ""
+    try:
+        parsed = urlparse(referer)
+        page = (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
+    except Exception:
+        page = ""
+    try:
+        execute(
+            "INSERT INTO affiliate_clicks (program, campaign, page, referrer, user_agent, ip) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            [program, c[:60], page[:300], referer[:500],
+             request.headers.get("user-agent", "")[:500], ip],
+        )
+    except Exception as e:
+        logger.warning(f"affiliate_go insert failed: {e}")
+    return RedirectResponse(url, status_code=302, headers={"X-Robots-Tag": "noindex"})
+
+
+@app.get("/api/affiliate/stats")
+def affiliate_stats(request: Request, days: int = 30):
+    """分潤報表（管理員）：各平台／活動點擊、來源頁與最近點擊。"""
+    _require_admin(request)
+    days = max(1, min(days, 365))
+    since = f"-{days} days"
+    try:
+        by_program = fetch(
+            "SELECT program, COUNT(*) AS clicks, COUNT(DISTINCT ip) AS visitors, "
+            "MAX(clicked_at) AS last_click FROM affiliate_clicks "
+            "WHERE clicked_at >= datetime('now', ?) GROUP BY program ORDER BY clicks DESC",
+            [since],
+        )
+        by_campaign = fetch(
+            "SELECT campaign, COUNT(*) AS clicks FROM affiliate_clicks "
+            "WHERE clicked_at >= datetime('now', ?) AND campaign != '' "
+            "GROUP BY campaign ORDER BY clicks DESC LIMIT 20",
+            [since],
+        )
+        top_pages = fetch(
+            "SELECT page, COUNT(*) AS clicks FROM affiliate_clicks "
+            "WHERE clicked_at >= datetime('now', ?) AND page != '' "
+            "GROUP BY page ORDER BY clicks DESC LIMIT 10",
+            [since],
+        )
+        recent = fetch(
+            "SELECT program, campaign, page, clicked_at FROM affiliate_clicks "
+            "WHERE clicked_at >= datetime('now', ?) ORDER BY id DESC LIMIT 20",
+            [since],
+        )
+    except Exception as e:
+        logger.warning(f"affiliate stats failed: {e}")
+        by_program, by_campaign, top_pages, recent = [], [], [], []
+    return {
+        "days": days,
+        "total_clicks": sum(int(r["clicks"]) for r in by_program),
+        "programs": by_program,
+        "campaigns": by_campaign,
+        "pages": top_pages,
+        "recent": recent,
+    }
 
 
 def _notify_contact(data: dict):
