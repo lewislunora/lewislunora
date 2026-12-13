@@ -38,10 +38,11 @@ def setup_db():
             p.unlink()
     init_db()
     # 重置頻率限制，避免同 IP 連續測試（127.0.0.1）互相干擾
-    from marketing_system.api.server import _assistant_hits, _contact_hits, _survey_hits
+    from marketing_system.api.server import _assistant_hits, _contact_hits, _survey_hits, _bootstrap_fails
     _contact_hits.clear()
     _assistant_hits.clear()
     _survey_hits.clear()
+    _bootstrap_fails.clear()
     yield
 
 
