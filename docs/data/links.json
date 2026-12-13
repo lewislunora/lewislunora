@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-12-13",
+  "title": "翔川 Neo｜所有入口",
+  "subtitle": "選一個你現在最需要的：看內容、找工具、買東西，或直接聊。",
+  "internal": [
+    {
+      "label": "AI 自動化與資安服務",
+      "desc": "網站、客服、監控、備份，先看方案與價格",
+      "icon": "🛠️",
+      "url": "/pricing.html",
+      "featured": true
+    },
+    {
+      "label": "全球電商選物",
+      "desc": "Amazon、蝦皮、樂天、Klook、iHerb 等平台整理",
+      "icon": "🛒",
+      "url": "/shop.html",
+      "featured": true
+    },
+    {
+      "label": "連載小說",
+      "desc": "AI 共筆的長篇故事，免費讀",
+      "icon": "📖",
+      "url": "/novels.html"
+    },
+    {
+      "label": "技術與工作筆記",
+      "desc": "雲端、監控、備份、職涯的真實踩坑",
+      "icon": "✍️",
+      "url": "/thoughts/"
+    },
+    {
+      "label": "免費工具",
+      "desc": "不用註冊就能用的小工具",
+      "icon": "🧰",
+      "url": "/personal-tools.html"
+    },
+    {
+      "label": "夥伴與推廣",
+      "desc": "主機、網域、工具的合作連結",
+      "icon": "🤝",
+      "url": "/affiliate.html"
+    }
+  ],
+  "social": [
+    { "id": "threads", "label": "Threads", "icon": "🧵", "url": "", "note": "日常短文與即時想法" },
+    { "id": "instagram", "label": "Instagram", "icon": "📸", "url": "", "note": "圖文與幕後" },
+    { "id": "x", "label": "X", "icon": "🐦", "url": "", "note": "技術快訊" },
+    { "id": "facebook", "label": "Facebook", "icon": "📘", "url": "", "note": "長文與社群" },
+    { "id": "youtube", "label": "YouTube", "icon": "▶️", "url": "", "note": "教學與實作" },
+    { "id": "dcard", "label": "Dcard", "icon": "🦴", "url": "", "note": "討論與經驗分享" },
+    { "id": "telegram", "label": "Telegram 頻道", "icon": "✈️", "url": "", "note": "更新通知" },
+    { "id": "line", "label": "LINE 官方帳號", "icon": "💬", "url": "", "note": "一對一詢問" }
+  ],
+  "shops": [
+    { "id": "momoshop", "label": "momo 購物網", "icon": "🛍️", "url": "https://www.momoshop.com.tw/", "note": "台灣日常補貨" },
+    { "id": "coupang", "label": "Coupang 酷澎", "icon": "🚀", "url": "https://partners.tw.coupang.com/", "note": "台灣快速到貨" }
+  ]
+}

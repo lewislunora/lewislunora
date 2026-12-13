@@ -8,6 +8,7 @@ import time
 import logging
 import threading
 from datetime import datetime, timedelta
+from urllib.parse import urlparse, parse_qs
 
 import requests as http
 
@@ -41,18 +42,42 @@ def _geo_lookup(ip: str) -> dict:
     return {"country": "", "city": ""}
 
 
-def track(page: str, referrer: str = "", user_agent: str = "", ip: str = ""):
+def _parse_utm(page: str = "", utm: dict = None) -> dict:
+    """從前端 payload 或頁面查詢字串取 utm_*；缺值一律回空字串。"""
+    utm = utm or {}
+    out = {
+        "source": str(utm.get("source") or utm.get("utm_source") or "")[:80],
+        "medium": str(utm.get("medium") or utm.get("utm_medium") or "")[:80],
+        "campaign": str(utm.get("campaign") or utm.get("utm_campaign") or "")[:120],
+    }
+    if not (out["source"] or out["medium"] or out["campaign"]) and page and "?" in page:
+        try:
+            q = parse_qs(urlparse(page).query)
+        except Exception:
+            q = {}
+        for key, field in (("utm_source", "source"), ("utm_medium", "medium"), ("utm_campaign", "campaign")):
+            if not out[field]:
+                vals = q.get(key) or []
+                out[field] = str(vals[0])[:80] if vals else ""
+    return out
+
+
+def track(page: str, referrer: str = "", user_agent: str = "", ip: str = "", utm: dict = None):
     geo = _geo_lookup(ip)
+    u = _parse_utm(page, utm)
     execute(
-        "INSERT INTO page_views (page, referrer, user_agent, ip, country) VALUES (?, ?, ?, ?, ?)",
-        [page, referrer[:500], user_agent[:500], ip, geo.get("country", "")],
+        "INSERT INTO page_views "
+        "(page, referrer, user_agent, ip, country, utm_source, utm_medium, utm_campaign) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        [page[:500], referrer[:500], user_agent[:500], ip,
+         geo.get("country", ""), u["source"], u["medium"], u["campaign"]],
     )
 
 
-def track_async(page: str, referrer: str = "", user_agent: str = "", ip: str = ""):
+def track_async(page: str, referrer: str = "", user_agent: str = "", ip: str = "", utm: dict = None):
     threading.Thread(
         target=track,
-        args=[page, referrer, user_agent, ip],
+        args=[page, referrer, user_agent, ip, utm],
         daemon=True,
     ).start()
 

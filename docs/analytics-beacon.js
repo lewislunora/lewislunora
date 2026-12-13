@@ -18,10 +18,20 @@
       page = page.replace(/^\/lewislunora/, '') || '/';
     }
 
+    // UTM 來源歸因：外部貼連結時統一帶 ?utm_source=threads&utm_medium=social&utm_campaign=xxx
+    var q = new URLSearchParams(location.search);
+    var utm = {
+      source: q.get('utm_source') || '',
+      medium: q.get('utm_medium') || '',
+      campaign: q.get('utm_campaign') || ''
+    };
+    if (!utm.source && !utm.medium && !utm.campaign) utm = null;
+
     var payload = JSON.stringify({
       event: 'pageview',
       page: page,
       ref: document.referrer || '',
+      utm: utm,
       ts: Date.now()
     });
 
