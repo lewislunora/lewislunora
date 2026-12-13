@@ -233,6 +233,14 @@ code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;
     </div>
 
     <div class="card">
+      <h2>Bio 連結（貼到各平台簡介）</h2>
+      <div class="hint">每個平台一組專屬網址，已帶 <code>utm_source</code>。貼到該平台自介／bio 後，從那裡進站的人會被歸到對應來源。<code>links.json</code> 的 <code>url</code> 填平台個人頁，<code>tracked_url</code> 填有分潤參數的購物連結。</div>
+      <div class="list" style="margin-top:.7rem">
+        <table><thead><tr><th>平台</th><th>Bio 連結（複製去貼）</th><th>個人頁</th><th></th></tr></thead><tbody id="bioList"></tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>平台內容排程</h2>
       <div class="row" style="margin-top:0">
         <button class="primary" id="btnNewContent">＋ 新增貼文／文章</button>
@@ -418,7 +426,7 @@ function loadTab(t){
   if(t === 'overview') loadOverview();
   if(t === 'sites'){ loadStatic(); loadPages(); renderStaticPages(); }
   if(t === 'money') loadMoney();
-  if(t === 'platforms'){ loadPlatforms(); loadContent(); loadLicenses(); }
+  if(t === 'platforms'){ loadPlatforms(); loadBioLinks(); loadContent(); loadLicenses(); }
   if(t === 'seo'){ loadSeo(); loadPromo(); loadHooks(); }
 }
 
@@ -475,7 +483,7 @@ async function loadStatic(){
   try{
     var cfg = await api('/api/site-settings/control_static').catch(function(){ return {}; });
     if(!cfg || !Object.keys(cfg).length){
-      cfg = await fetch('/data/site-config.json?t=' + Date.now(), { cache:'no-store' })
+      cfg = await fetch('../data/site-config.json?t=' + Date.now(), { cache:'no-store' })
         .then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
     }
     TEXT_FIELDS.forEach(function(k){ $('f-' + k).value = cfg[k] || ''; });
@@ -742,6 +750,27 @@ async function loadPlatforms(){
     });
   }catch(e){ toast('平台資料載入失敗：' + e.message, true); }
 }
+async function loadBioLinks(){
+  try{
+    var cfg = await fetch('../data/links.json?t=' + Date.now(), { cache:'no-store' })
+      .then(function(r){ return r.ok ? r.json() : {}; });
+    var rows = (cfg.social || []).map(function(s){
+      return '<tr><td><b>' + esc(s.icon || '🔗') + ' ' + esc(s.label) + '</b><div class="hint">' + esc(s.id) + '</div></td>' +
+        '<td class="hint" style="max-width:360px;word-break:break-all">' + esc(s.bio_url || '—') + '</td>' +
+        '<td class="hint">' + (s.url
+          ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">已設定 ↗</a>'
+          : '<span class="warn">未填 url</span>') +
+          (s.handle ? '<div>' + esc(s.handle) + '</div>' : '') + '</td>' +
+        '<td>' + (s.bio_url ? '<button class="mini" data-copy-bio="' + esc(s.bio_url) + '">複製</button>' : '') + '</td></tr>';
+    });
+    $('bioList').innerHTML = rows.length ? rows.join('')
+      : '<tr><td colspan="4" class="hint">links.json 沒有 social 資料</td></tr>';
+    $('bioList').querySelectorAll('[data-copy-bio]').forEach(function(b){
+      b.onclick = function(){ copyText(b.dataset.copyBio); toast('已複製 bio 連結'); };
+    });
+  }catch(e){ toast('Bio 連結載入失敗：' + e.message, true); }
+}
+
 async function addPlatform(){
   var platform = $('pfPlatform').value;
   try{

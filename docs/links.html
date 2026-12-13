@@ -162,11 +162,11 @@ footer a{color:rgba(255,255,255,.4);text-decoration:none}
         return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener me"><span>'+esc(s.icon||'🔗')+'</span>'+esc(s.label)+'</a>';
       }).join('');
     }
-    var shops = (cfg.shops||[]).filter(function(s){return s.url;});
+    var shops = (cfg.shops||[]).filter(function(s){return s.url || s.tracked_url;});
     if(shops.length){
       document.getElementById('shopSection').hidden = false;
       document.getElementById('shops').innerHTML = shops.map(function(s){
-        return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener sponsored"><span>'+esc(s.icon||'🛒')+'</span>'+esc(s.label)+'</a>';
+        return '<a href="'+esc(s.tracked_url || s.url)+'" target="_blank" rel="noopener sponsored"><span>'+esc(s.icon||'🛒')+'</span>'+esc(s.label)+'</a>';
       }).join('');
     }
     if(cfg.updated_at) document.getElementById('updated').textContent = '連結更新：'+cfg.updated_at;
