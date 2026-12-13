@@ -60,6 +60,16 @@ https://lewislunora.onrender.com/shop.html?utm_source=threads&utm_medium=social&
 
 `POST /api/insights/refresh`（管理員）會跑一輪；缺金鑰的平台回 `skipped`，不當失敗。
 
+### 自動累積（不需要手動按）
+- 服務啟動時先跑一次，之後由 `ContentScheduler` 每 **6 小時**跑一次 `auto_refresh()`。
+- 每次都會：
+  1. 回補最近 30 天的站內每日數字（`platform=website`）：瀏覽、不重複訪客、分潤點擊。
+  2. 抓 Telegram／YouTube／LINE 的當日指標（有金鑰才抓）。
+- 站內快照是「回補」而不是只寫今天，所以 Render 休眠、排程延遲或錯過一天都不會留空洞。
+- 外部平台 API 多半不提供歷史，錯過的那天無法補；但從上線後每天會有一列。
+- 同一平台同一天重跑是 upsert，不會重複累加。
+- 狀態可在 `/api/status` 的 `auto_engine.hooks / ticks` 看到 `platform_metrics`。
+
 ### 手動輸入（Dcard、momo、IG、FB、Threads、X、Coupang）
 `POST /api/insights/manual` 或在 `/admin/audience.html` 下方表單填：
 追蹤數、觸及／瀏覽、互動、點擊。每天一列，同日重送會覆蓋。

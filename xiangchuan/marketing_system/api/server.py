@@ -276,6 +276,11 @@ def startup():
     # 到期的 Telegram 提醒由既有排程迴圈送出（約每分鐘一次）。
     if not any(name == "reminders" for _, name, _ in scheduler.hooks):
         scheduler.add_hook(1, "reminders", lambda: personal.dispatch_due())
+    # 受眾指標自動累積：啟動先抓一次，之後每 6 小時一次（站內每日快照會回補）。
+    if not any(name == "platform_metrics" for _, name, _ in scheduler.hooks):
+        scheduler.add_hook(360, "platform_metrics", insights.auto_refresh)
+    if not os.getenv("DISABLE_INSIGHTS_AUTOREFRESH"):
+        insights.auto_refresh_async()
     scheduler.start()
     # Render 磁碟是臨時的：每次重啟 govdata 目錄都會歸零，啟動時自動補回。
     if os.getenv("RENDER") or os.getenv("GOVDATA_AUTOSEED"):

@@ -16,6 +16,8 @@ import hashlib
 import json
 import logging
 import os
+import threading
+import time
 from datetime import datetime, timedelta
 
 import requests as http
@@ -47,6 +49,7 @@ MAX_TOPICS = 5
 
 # 平台目錄：用來在儀表板顯示「哪個平台接什麼、還缺什麼」。
 PLATFORM_CATALOG = [
+    {"id": "website", "label": "網站（站內）", "kind": "internal", "env": []},
     {"id": "telegram", "label": "Telegram", "kind": "api", "env": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHANNEL_ID"]},
     {"id": "line", "label": "LINE 官方帳號", "kind": "api", "env": ["LINE_CHANNEL_ACCESS_TOKEN"]},
     {"id": "youtube", "label": "YouTube", "kind": "api", "env": ["YOUTUBE_API_KEY", "YOUTUBE_CHANNEL_ID"]},
@@ -367,15 +370,86 @@ def _refresh_line() -> dict:
         return {"platform": "line", "ok": False, "error": str(e)[:200]}
 
 
+def snapshot_site_metrics(days: int = 30) -> dict:
+    """把站內每日流量／分潤點擊寫進 platform_metrics_daily（platform=website）。
+
+    每次都回補最近 N 天，所以 Render 休眠或錯過排程也不會留下空洞。
+    外部平台的歷史數字 API 多半不給，只能從今天開始逐日累積。
+    """
+    days = _clamp_days(days)
+    since = f"-{days} days"
+    pv_rows = fetch(
+        "SELECT substr(visited_at, 1, 10) AS day, COUNT(*) AS pv, "
+        "COUNT(DISTINCT ip) AS visitors FROM page_views "
+        "WHERE visited_at >= datetime('now', ?) GROUP BY day ORDER BY day",
+        [since],
+    )
+    aff_rows = fetch(
+        "SELECT substr(clicked_at, 1, 10) AS day, COUNT(*) AS clicks, "
+        "COUNT(DISTINCT ip) AS visitors FROM affiliate_clicks "
+        "WHERE clicked_at >= datetime('now', ?) GROUP BY day",
+        [since],
+    )
+    aff_by_day = {r["day"]: r for r in aff_rows}
+    recorded = 0
+    seen = set()
+    for r in pv_rows:
+        day = r["day"]
+        a = aff_by_day.get(day, {})
+        record_metric(
+            "website", day,
+            followers=0,
+            reach=r["pv"],
+            engagement=r["visitors"],
+            clicks=a.get("clicks", 0),
+            source="internal",
+            extra={"affiliate_visitors": a.get("visitors", 0)},
+        )
+        seen.add(day)
+        recorded += 1
+    today = _today()
+    if today not in seen:
+        a = aff_by_day.get(today, {})
+        record_metric("website", today, reach=0, engagement=0,
+                      clicks=a.get("clicks", 0), source="internal")
+        recorded += 1
+    return {"days": days, "rows": recorded}
+
+
 def refresh_all() -> dict:
-    """跑一輪所有已設定的連接器；缺金鑰的平台會回 skipped，不視為失敗。"""
-    results = [_refresh_telegram(), _refresh_youtube(), _refresh_line()]
+    """跑一輪站內快照 + 所有已設定的連接器；缺金鑰的平台回 skipped，不視為失敗。"""
+    try:
+        snap = snapshot_site_metrics(days=30)
+        site = {"platform": "website", "ok": True, **snap}
+    except Exception as e:
+        logger.warning(f"site snapshot failed: {e}")
+        site = {"platform": "website", "ok": False, "error": str(e)[:200]}
+    results = [site, _refresh_telegram(), _refresh_youtube(), _refresh_line()]
     return {
         "results": results,
         "ok": [r["platform"] for r in results if r.get("ok")],
         "skipped": [r["platform"] for r in results if r.get("skipped")],
         "failed": [r["platform"] for r in results if not r.get("ok") and not r.get("skipped")],
     }
+
+
+_last_auto_refresh = 0.0
+_auto_lock = threading.Lock()
+
+
+def auto_refresh(min_interval_seconds: int = 6 * 3600) -> dict:
+    """排程用：最多每 6 小時跑一次，避免冷啟動或重複 hook 打爆平台 API。"""
+    global _last_auto_refresh
+    now = time.time()
+    with _auto_lock:
+        if now - _last_auto_refresh < min_interval_seconds:
+            return {"skipped": True, "reason": "recently_refreshed"}
+        _last_auto_refresh = now
+    return refresh_all()
+
+
+def auto_refresh_async() -> None:
+    threading.Thread(target=auto_refresh, daemon=True, name="platform-insights").start()
 
 
 def platform_status() -> list:
