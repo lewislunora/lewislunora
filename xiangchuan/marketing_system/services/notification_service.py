@@ -96,7 +96,8 @@ def notify_owner(event_type: str, data: dict, url: str = ""):
     event_type: contact / comment / thread / reply / reaction
     Returns a dict of per-channel results for testing/diagnostics.
     """
-    lines = [_build_message(event_type, data)]
+    subject, body = _render(event_type, data)
+    lines = [body]
     if url:
         lines.append(f"🔗 連結：{url}")
     text = "\n".join(lines)
@@ -107,7 +108,7 @@ def notify_owner(event_type: str, data: dict, url: str = ""):
         "line": bool(_send_with_retry(
             lambda: _send_line_notify(text), "LINE Notify notification")),
         "email": _send_with_retry(
-            lambda: _send_email(_subject_for(event_type), text), "Email notification",
+            lambda: _send_email(subject, text), "Email notification",
             is_success=lambda r: isinstance(r, dict) and r.get("status") == "sent"),
     }
     return results
@@ -126,20 +127,21 @@ def notify_owner_async(event_type: str, data: dict, url: str = ""):
     threading.Thread(target=_run, daemon=True).start()
 
 
-def _subject_for(event_type: str) -> str:
+def _render(event_type: str, data: dict) -> tuple:
+    """(主旨, 內容) 一次查完模板；任何錯誤都退回本次事件的預設文字。"""
     from . import notify_templates
     try:
-        return notify_templates.render(event_type, {})[0]
+        return notify_templates.render(event_type, data)
     except Exception:
-        return "🔔 翔川 Neo 通知"
+        return "🔔 翔川 Neo 通知", str(data)
+
+
+def _subject_for(event_type: str) -> str:
+    return _render(event_type, {})[0]
 
 
 def _build_message(event_type: str, data: dict) -> str:
-    from . import notify_templates
-    try:
-        return notify_templates.render(event_type, data)[1]
-    except Exception:
-        return str(data)
+    return _render(event_type, data)[1]
 
 
 def send_telegram_notification(data: dict):
