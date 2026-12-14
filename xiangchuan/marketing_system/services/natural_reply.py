@@ -77,6 +77,14 @@ def polish(text: str, max_lines: int = 2, max_chars: int = 45) -> str:
     return "".join(out)[:max_chars]
 
 
+def _default_persona() -> str:
+    try:
+        from . import bot_config
+        return bot_config.get("default_persona")
+    except Exception:
+        return "你是翔川 Neo 的助理，用繁體中文像朋友一樣自然聊天。"
+
+
 def reply(text: str, *, chat_id=None, history=None, kb_answer: str = "",
           generator=None, persona: str = "") -> str:
     """自然回覆：KB 命中就直接回，其餘交給模型但限字數與能力範圍。"""
@@ -97,7 +105,7 @@ def reply(text: str, *, chat_id=None, history=None, kb_answer: str = "",
         context = "近期對話：" + " | ".join(recent) + "\n" if recent else ""
 
     prompt = (
-        (persona or "你是翔川 Neo 的助理，用繁體中文像朋友一樣自然聊天。") + "\n"
+        (persona or _default_persona()) + "\n"
         + context
         + "對方說：" + (text or "") + "\n\n"
         + "請直接回覆：先回答，必要時最多再問一句。"

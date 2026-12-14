@@ -56,14 +56,15 @@ class TestContactFullPipeline:
 
     def test_smtp_not_configured_sends_telegram(self, client):
         """When SMTP_USER is empty, contact_form should fallback to Telegram notification"""
-        with patch.dict(os.environ, {"SMTP_USER": "", "SMTP_PASS": "", "TELEGRAM_BOT_TOKEN": "bot:test", "TELEGRAM_NOTIFY_CHAT_ID": "123"}, clear=False):
-            with patch("requests.post") as mock_post:
-                mock_post.return_value.json.return_value = {"ok": True}
-                resp = client.post("/api/contact", json={
-                    "姓名": "Bob", "聯絡方式": "@bob",
-                })
-                assert resp.status_code == 200
-                mock_post.assert_called_once()
+        with patch("marketing_system.api.server.threading.Thread", _SyncThread):
+            with patch.dict(os.environ, {"SMTP_USER": "", "SMTP_PASS": "", "TELEGRAM_BOT_TOKEN": "bot:test", "TELEGRAM_NOTIFY_CHAT_ID": "123"}, clear=False):
+                with patch("requests.post") as mock_post:
+                    mock_post.return_value.json.return_value = {"ok": True}
+                    resp = client.post("/api/contact", json={
+                        "姓名": "Bob", "聯絡方式": "@bob",
+                    })
+                    assert resp.status_code == 200
+                    mock_post.assert_called_once()
 
     def test_contact_stores_in_db(self, client):
         with patch("smtplib.SMTP") as mock_smtp:

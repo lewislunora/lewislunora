@@ -31,6 +31,10 @@ services:
       # Render 重啟可還原；未設定時這些表不會備份（重啟後消失）。
       - key: BACKUP_SECRET
         sync: false
+      # 站內金庫金鑰：設定後可在 /admin/config.html 直接改所有 API 金鑰，
+      # 值以 Fernet 加密存 DB；設好後不要再改（改了舊密文就解不開）。
+      - key: VAULT_SECRET
+        sync: false
       # 受眾洞察（Phase 1）：填了才會抓平台指標，沒填只在儀表板顯示「缺金鑰」。
       # YouTube 需要 Google Cloud 的 Data API v3 key；頻道可用 @handle 或 UCxxxx。
       - key: YOUTUBE_API_KEY

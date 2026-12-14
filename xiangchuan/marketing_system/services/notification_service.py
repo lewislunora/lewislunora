@@ -96,7 +96,8 @@ def notify_owner(event_type: str, data: dict, url: str = ""):
     event_type: contact / comment / thread / reply / reaction
     Returns a dict of per-channel results for testing/diagnostics.
     """
-    lines = [_build_message(event_type, data)]
+    subject, body = _render(event_type, data)
+    lines = [body]
     if url:
         lines.append(f"🔗 連結：{url}")
     text = "\n".join(lines)
@@ -107,7 +108,7 @@ def notify_owner(event_type: str, data: dict, url: str = ""):
         "line": bool(_send_with_retry(
             lambda: _send_line_notify(text), "LINE Notify notification")),
         "email": _send_with_retry(
-            lambda: _send_email(_subject_for(event_type), text), "Email notification",
+            lambda: _send_email(subject, text), "Email notification",
             is_success=lambda r: isinstance(r, dict) and r.get("status") == "sent"),
     }
     return results
@@ -126,68 +127,21 @@ def notify_owner_async(event_type: str, data: dict, url: str = ""):
     threading.Thread(target=_run, daemon=True).start()
 
 
+def _render(event_type: str, data: dict) -> tuple:
+    """(主旨, 內容) 一次查完模板；任何錯誤都退回本次事件的預設文字。"""
+    from . import notify_templates
+    try:
+        return notify_templates.render(event_type, data)
+    except Exception:
+        return "🔔 翔川 Neo 通知", str(data)
+
+
 def _subject_for(event_type: str) -> str:
-    return {
-        "contact": "🔔 新預約諮詢 - 翔川 Neo",
-        "comment": "💬 新留言 - 翔川 Neo",
-        "thread": "📌 新發案/貼文 - 翔川 Neo",
-        "reply": "↩️ 新回覆 - 翔川 Neo",
-        "reaction": "👍 新反應 - 翔川 Neo",
-        "incoming": "📥 社群進站訊息 - 翔川 Neo",
-    }.get(event_type, "🔔 翔川 Neo 通知")
+    return _render(event_type, {})[0]
 
 
 def _build_message(event_type: str, data: dict) -> str:
-    if event_type == "contact":
-        parts = ["🔔 新預約諮詢"]
-        for key, label in [("姓名", "姓名"), ("公司", "公司"), ("聯絡方式", "聯絡方式"),
-                           ("Email", "Email"), ("行業別", "行業別"), ("需求", "想了解的服務"),
-                           ("備註", "備註")]:
-            val = data.get(key, "").strip()
-            if val:
-                parts.append(f"{label}：{val}")
-        return "\n".join(parts)
-
-    if event_type == "comment":
-        page = data.get("page_path", "/")
-        return (
-            "💬 新留言\n"
-            f"留言者：{data.get('author_name', '匿名')}\n"
-            f"頁面：{page}\n"
-            f"內容：{(data.get('content') or '')[:500]}"
-        )
-
-    if event_type == "thread":
-        return (
-            "📌 新發案/貼文\n"
-            f"作者：{data.get('author_name', '匿名')}\n"
-            f"標題：{(data.get('title') or '')[:200]}\n"
-            f"內容：{(data.get('content') or '')[:500]}"
-        )
-
-    if event_type == "reply":
-        return (
-            "↩️ 新回覆\n"
-            f"回覆者：{data.get('author_name', '匿名')}\n"
-            f"回覆：{(data.get('content') or '')[:500]}"
-        )
-
-    if event_type == "reaction":
-        return (
-            "👍 新反應\n"
-            f"頁面：{data.get('page_path', '/')}\n"
-            f"表情：{data.get('emoji', '')}"
-        )
-
-    if event_type == "incoming":
-        return (
-            "📥 社群進站訊息\n"
-            f"平台：{data.get('platform', '')}\n"
-            f"發送者：{data.get('sender', '') or '匿名'}\n"
-            f"內容：{(data.get('content') or '')[:500]}"
-        )
-
-    return str(data)
+    return _render(event_type, data)[1]
 
 
 def send_telegram_notification(data: dict):
