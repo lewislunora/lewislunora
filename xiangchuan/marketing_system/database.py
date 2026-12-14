@@ -30,6 +30,8 @@ DB_TABLES = [
     "subscribers",
     "gov_catalog", "gov_datasets", "gov_rows",
     "affiliate_clicks",
+    # 站內加密金庫與 bot 設定；金鑰內容永遠只放加密私有備份
+    "secret_vault", "bot_settings", "notify_templates",
 ]
 
 # 備份檔放在公開的 docs/data/ 底下，會被 Render / GitHub Pages 直接下載，
@@ -60,6 +62,8 @@ PRIVATE_BACKUP_TABLES = (
     "admin_audit", "notes", "reminders", "subscribers",
     # 興趣調查的自由輸入欄位可能被訪客寫進個資，只放加密私有段。
     "audience_survey",
+    # 站內金庫（Fernet 加密後的密文）與 bot 設定（可能含內部指示）
+    "secret_vault", "bot_settings", "notify_templates",
 )
 
 PRIVATE_BACKUP_FIELD = "_private"
@@ -969,6 +973,29 @@ CREATE TABLE IF NOT EXISTS social_identities (
             reasons TEXT DEFAULT '[]',
             mode TEXT DEFAULT 'block',
             created_at TEXT DEFAULT (datetime('now'))
+        );
+
+        -- 站內金庫：只存 Fernet 密文，明文永不落 DB 或備份。
+        -- 需要 VAULT_SECRET 才能解密；沒有設定時整個金庫功能停用。
+        CREATE TABLE IF NOT EXISTS secret_vault (
+            name TEXT PRIMARY KEY,
+            cipher TEXT NOT NULL,
+            updated_by TEXT DEFAULT '',
+            updated_at TEXT DEFAULT (datetime('now'))
+        );
+
+        -- bot 內容與通知模板（單一 key/value，管理員可編輯）。
+        CREATE TABLE IF NOT EXISTS bot_settings (
+            key TEXT PRIMARY KEY,
+            value TEXT DEFAULT '',
+            updated_at TEXT DEFAULT (datetime('now'))
+        );
+
+        CREATE TABLE IF NOT EXISTS notify_templates (
+            event TEXT PRIMARY KEY,
+            subject TEXT DEFAULT '',
+            body TEXT DEFAULT '',
+            updated_at TEXT DEFAULT (datetime('now'))
         );
 
         INSERT OR IGNORE INTO ai_templates (name, prompt_template, platform, category) VALUES

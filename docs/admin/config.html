@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>金鑰與 Bot 內容 | 翔川 Neo</title>
+<meta name="description" content="在站內編輯所有 API 金鑰、bot 語氣、通知模板與 AI prompt。金鑰加密儲存，永不回傳內容。">
+<link rel="canonical" href="https://lewislunora.onrender.com/admin/config.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b1c;--card:#0e1530;--border:rgba(255,255,255,.1);--text:#e8ecf4;--muted:rgba(232,236,244,.5);--cyan:#00d4ff;--purple:#7b68ee;--green:#22c55e;--red:#ef4444;--orange:#f59e0b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:4rem}
+.wrap{max-width:1080px;margin:0 auto;padding:1.5rem 1rem}
+header{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between;margin-bottom:1rem}
+h1{font-size:1.5rem}
+.sub{font-size:.82rem;color:var(--muted)}
+a{color:var(--cyan)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+.card h2{font-size:1rem;color:var(--cyan);margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.card h2 .pill{font-size:.65rem;font-weight:700;border-radius:99px;padding:.12rem .5rem;background:rgba(255,255,255,.08);color:var(--muted)}
+.card h2 .pill.ok{background:rgba(34,197,94,.16);color:#7ee2a0}
+.card h2 .pill.warn{background:rgba(245,158,11,.16);color:#ffc66d}
+.card h3{font-size:.9rem;margin:.9rem 0 .4rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:.5rem 1rem;font-size:.85rem;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#061022;border-color:transparent;font-weight:800}
+section.tab{display:none}
+section.tab.on{display:block}
+label{display:block;font-size:.78rem;color:var(--muted);margin:.6rem 0 .25rem}
+input,textarea,select{width:100%;background:#080d20;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.5rem .65rem;font-size:.86rem;font-family:inherit}
+textarea{min-height:74px;resize:vertical}
+button{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.34rem .65rem;font-size:.78rem;cursor:pointer;font-family:inherit}
+button:hover{border-color:rgba(0,212,255,.5)}
+button.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#061022;border:none;font-weight:800}
+button.mini{padding:.18rem .45rem;font-size:.72rem;border-radius:6px}
+button.danger{border-color:rgba(239,68,68,.5);color:#ff9a9a}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{font-size:.76rem;color:var(--muted);margin-top:.4rem}
+.tablewrap{overflow:auto;margin-top:.6rem}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+tr.off td{background:rgba(245,158,11,.045)}
+tr.dim td{opacity:.6}
+.tag{font-size:.68rem;border-radius:99px;padding:.08rem .45rem;background:rgba(255,255,255,.08);white-space:nowrap;display:inline-block}
+.tag.ok{background:rgba(34,197,94,.16);color:#7ee2a0}
+.tag.warn{background:rgba(245,158,11,.16);color:#ffc66d}
+.tag.opt{background:rgba(123,104,238,.18);color:#c3b6ff}
+.tag.env{background:rgba(0,212,255,.14);color:#7fe4ff}
+.tag.vault{background:rgba(34,197,94,.2);color:#7ee2a0}
+code{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;padding:.06rem .3rem;font-size:.76rem;color:#9fe8ff;word-break:break-all}
+.keyedit{display:none;margin-top:.4rem;background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:9px;padding:.6rem}
+.keyedit.show{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.6rem .7rem}
+.kpi .k{font-size:.7rem;color:var(--muted)}
+.kpi .v{font-size:1.25rem;font-weight:800;margin-top:.1rem}
+.notice{border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);border-radius:10px;padding:.7rem .85rem;font-size:.82rem;margin-bottom:1rem}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#12203f;border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;font-size:.85rem;z-index:200;display:none;max-width:92vw}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>🔑 金鑰與 Bot 內容</h1>
+    <div class="sub">在站內改所有 API 金鑰、對話語氣、通知模板與 AI prompt。金鑰加密儲存、<b>永不回傳內容</b>。</div>
+  </div>
+  <div class="sub"><a href="master.html">← 控制總後台</a> · <a href="keys.html">授權總覽</a> · <a href="panel.html">舊後台（知識庫／貼文）</a></div>
+</header>
+
+<div id="gate" class="card" style="display:none">
+  <h2>🔐 需要管理員權限</h2>
+  <div class="hint" id="gateMsg">這頁可以修改金鑰與 bot 內容，只開放給管理員。</div>
+  <div class="row" style="margin-top:.8rem"><a href="master.html" style="text-decoration:none"><button class="primary">去控制總後台登入</button></a></div>
+</div>
+
+<div id="main" style="display:none">
+  <div id="vaultOff" class="notice" style="display:none">
+    ⚠️ 站內金庫尚未啟用：Render → Environment 加上 <code>VAULT_SECRET</code>（任意長字串，設好不要再改）後重新部署，就能在這裡直接改金鑰。
+    在那之前，金鑰只能存在 Render 環境變數；下方會標示目前來源。
+  </div>
+
+  <div class="card">
+    <div class="kpis">
+      <div class="kpi"><div class="k">已設定</div><div class="v" id="kSet">—</div></div>
+      <div class="kpi"><div class="k">總項目</div><div class="v" id="kTotal">—</div></div>
+      <div class="kpi"><div class="k">存在金庫</div><div class="v" id="kVault">—</div></div>
+      <div class="kpi"><div class="k">金庫狀態</div><div class="v" id="kVaultState" style="font-size:1rem">—</div></div>
+    </div>
+    <div class="row" style="margin-top:.8rem">
+      <button id="btnReload" class="ghost">↺ 重新載入</button>
+      <button id="btnHydrate">⟳ 立即套用到服務</button>
+      <span class="hint" style="margin:0">儲存或刪除時會自動套用；這個按鈕用在想確認目前生效值時。</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button data-tab="vault" class="on">🔑 金鑰</button>
+    <button data-tab="bot">🤖 Bot 對話</button>
+    <button data-tab="notify">🔔 通知模板</button>
+    <button data-tab="templates">🧩 AI 模板</button>
+  </div>
+
+  <section id="tab-vault" class="tab on">
+    <div class="card">
+      <h2>怎麼運作</h2>
+      <div class="hint" style="margin-top:0">
+        金庫的值會<b>覆寫</b> Render 環境變數；刪除覆寫後就回到環境變數的值。
+        金鑰用 <code>VAULT_SECRET</code> 派生金鑰加密後才寫進資料庫，備份裡也只有密文。
+        這一頁只會看到「有沒有設、存在哪裡」，不會看到值。
+      </div>
+      <div class="row" style="margin-top:.6rem"><input type="search" id="q" placeholder="搜尋名稱或功能，例如 TELEGRAM、GROQ" style="max-width:320px"></div>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="tab-bot" class="tab">
+    <div class="card">
+      <h2>🤖 對話語氣與招呼語</h2>
+      <div class="hint" style="margin-top:0">這裡的文字會直接進到網站 AI 精靈與 Telegram bot 的 prompt。留空＝使用預設。</div>
+      <div id="botForm"></div>
+    </div>
+    <div class="card">
+      <h2>📚 知識庫／FAQ</h2>
+      <div class="hint" style="margin-top:0">問答內容（關鍵字 + 答案）在舊後台的知識庫分頁編輯；bot 回答前會先查那裡。</div>
+      <div class="row"><a href="panel.html#kb" style="text-decoration:none"><button class="primary">去編輯知識庫 →</button></a></div>
+    </div>
+  </section>
+
+  <section id="tab-notify" class="tab">
+    <div class="card">
+      <h2>🔔 通知模板</h2>
+      <div class="hint" style="margin-top:0">
+        用 <code>{欄位}</code> 帶入內容；空欄位整行會自動移除。改壞了可按「還原預設」。
+        通知會送到 Telegram（及有設定的其他通道）。
+      </div>
+    </div>
+    <div id="notifyList"></div>
+  </section>
+
+  <section id="tab-templates" class="tab">
+    <div class="card">
+      <h2>🧩 AI 模板與 prompt</h2>
+      <div class="hint" style="margin-top:0">發文與回覆用的 prompt 模板。變數依模板而異，儲存後立即生效。</div>
+      <div class="tablewrap">
+        <table><thead><tr><th>名稱</th><th>平台</th><th>分類</th><th>prompt</th><th></th></tr></thead><tbody id="tplList"></tbody></table>
+      </div>
+      <h3 id="tplFormTitle">新增模板</h3>
+      <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 1rem">
+        <div><label>名稱（唯一）</label><input id="tplName" placeholder="例如 threads_hook"></div>
+        <div><label>平台（可留空）</label><input id="tplPlatform" placeholder="threads / instagram / facebook"></div>
+        <div><label>分類（可留空）</label><input id="tplCategory" placeholder="hook / promo / reply"></div>
+      </div>
+      <label>Prompt 模板</label>
+      <textarea id="tplPrompt" style="min-height:120px" placeholder="寫給模型的指示，可含 {變數}"></textarea>
+      <div class="row">
+        <button class="primary" id="btnTplSave">儲存模板</button>
+        <button class="ghost" id="btnTplNew">清空／新增</button>
+        <span class="hint" style="margin:0" id="tplMsg"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+</div>
+
+<script>
+var IS_PAGES = /\.github\.io$/i.test(location.hostname);
+var BASE = IS_PAGES ? 'https://lewislunora.onrender.com' : '';
+var VAULT = null, QUERY = '', TPL_EDIT = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.style.display = 'none'; }, 2100);
+}
+async function api(path, opts){
+  opts = opts || {};
+  var token = window.SiteBridge ? SiteBridge.getToken() : '';
+  var headers = { 'Content-Type': 'application/json' };
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+  var init = { method: opts.method || 'GET', credentials:'include', headers:headers };
+  if(opts.body !== undefined) init.body = JSON.stringify(opts.body);
+  var r = await fetch(BASE + path, init);
+  var data = await r.json().catch(function(){ return {}; });
+  if(!r.ok) throw new Error(data.detail || data.message || ('HTTP ' + r.status));
+  return data;
+}
+
+/* ───────── 金鑰 ───────── */
+function sourceTag(it){
+  if(it.source === 'vault') return '<span class="tag vault">站內金庫</span>';
+  if(it.source === 'env') return '<span class="tag env">環境變數</span>';
+  return '<span class="tag warn">未設定</span>';
+}
+
+function match(it){
+  if(!QUERY) return true;
+  return (it.key + ' ' + it.label + ' ' + (it.where || '')).toLowerCase().indexOf(QUERY) >= 0;
+}
+
+function itemRow(it){
+  var status = it.set ? '<span class="tag ok">已設定</span>' : '<span class="tag warn">未設定</span>';
+  var req = it.optional ? '<span class="tag opt">選用</span>' : '<span class="tag">必要</span>';
+  var where = it.url
+    ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.where || '前往') + ' ↗</a>'
+    : esc(it.where || '—');
+  var meta = it.source === 'vault'
+    ? '<div class="hint" style="margin:0">' + esc(it.updated_at || '') + (it.updated_by ? ' · ' + esc(it.updated_by) : '') + '</div>'
+    : '';
+  var editId = 'e_' + it.key;
+  var disabled = VAULT && VAULT.vault_enabled ? '' : ' disabled';
+  return '<tr class="' + (it.set ? 'dim' : 'off') + '">' +
+    '<td>' + status + '<div style="margin-top:.2rem">' + req + '</div></td>' +
+    '<td><b>' + esc(it.label) + '</b><div class="hint" style="margin:0"><code>' + esc(it.key) + '</code></div>' + meta + '</td>' +
+    '<td>' + sourceTag(it) + '</td>' +
+    '<td class="hint">' + where + (it.note ? '<div style="margin-top:.25rem">' + esc(it.note) + '</div>' : '') + '</td>' +
+    '<td><button class="mini" data-toggle="' + esc(editId) + '">' + (it.set ? '更新／覆寫' : '設定') + '</button>' +
+      (it.source === 'vault' ? ' <button class="mini danger" data-del="' + esc(it.key) + '">移除覆寫</button>' : '') +
+      '<div class="keyedit" id="' + esc(editId) + '">' +
+        '<label style="margin-top:0">新的值（不會顯示舊值）</label>' +
+        '<input type="password" data-input="' + esc(it.key) + '" autocomplete="off" placeholder="貼上新金鑰"' + disabled + '>' +
+        '<div class="row" style="margin-top:.4rem">' +
+          '<button class="primary mini" data-save="' + esc(it.key) + '"' + disabled + '>儲存</button>' +
+          '<button class="mini" data-toggle="' + esc(editId) + '">取消</button>' +
+        '</div>' +
+        (VAULT && !VAULT.vault_enabled ? '<div class="hint warn">要先設定 VAULT_SECRET 才能從站內儲存。</div>' : '') +
+      '</div>' +
+    '</td>' +
+    '</tr>';
+}
+
+function renderVault(){
+  if(!VAULT) return;
+  $('vaultOff').style.display = VAULT.vault_enabled ? 'none' : 'block';
+  $('kSet').textContent = (VAULT.counts && VAULT.counts.set) || 0;
+  $('kTotal').textContent = (VAULT.counts && VAULT.counts.total) || 0;
+  $('kVault').textContent = (VAULT.counts && VAULT.counts.vault) || 0;
+  $('kVaultState').textContent = VAULT.vault_enabled ? '啟用' : '未啟用';
+  $('kVaultState').className = 'v ' + (VAULT.vault_enabled ? 'ok' : 'warn');
+  var out = [];
+  (VAULT.groups || []).forEach(function(g){
+    var items = g.items.filter(match);
+    if(!items.length) return;
+    var pill = g.ready === null ? ''
+      : (g.ready ? '<span class="pill ok">' + esc(g.ready_label || '可用') + ' 就緒</span>'
+                 : '<span class="pill warn">' + esc(g.ready_label || '功能') + ' 未就緒</span>');
+    out.push('<div class="card"><h2>' + esc(g.icon || '•') + ' ' + esc(g.title) + ' ' + pill + '</h2>' +
+      (g.note ? '<div class="hint" style="margin-top:0">' + esc(g.note) + '</div>' : '') +
+      '<div class="tablewrap"><table><thead><tr><th>狀態</th><th>功能／變數</th><th>來源</th><th>去哪設定</th><th></th></tr></thead><tbody>' +
+      items.map(itemRow).join('') + '</tbody></table></div></div>');
+  });
+  $('groups').innerHTML = out.length ? out.join('') : '<div class="card"><div class="hint">沒有符合的項目。</div></div>';
+  bindVault();
+}
+
+function bindVault(){
+  $('groups').querySelectorAll('[data-toggle]').forEach(function(b){
+    b.onclick = function(){
+      var el = $(b.dataset.toggle);
+      if(el) el.classList.toggle('show');
+    };
+  });
+  $('groups').querySelectorAll('[data-save]').forEach(function(b){
+    b.onclick = async function(){
+      var key = b.dataset.save;
+      var input = $('groups').querySelector('[data-input="' + key + '"]');
+      var value = input ? input.value.trim() : '';
+      if(!value){ toast('請先貼上值'); return; }
+      b.disabled = true;
+      try{
+        await api('/api/admin/vault/' + encodeURIComponent(key), { method:'PUT', body:{ value:value } });
+        if(input) input.value = '';
+        toast('已儲存 ' + key + '，立即生效');
+        await loadVault();
+      }catch(e){ toast('儲存失敗：' + e.message); }
+      b.disabled = false;
+    };
+  });
+  $('groups').querySelectorAll('[data-del]').forEach(function(b){
+    b.onclick = async function(){
+      var key = b.dataset.del;
+      if(!confirm('移除 ' + key + ' 的站內覆寫？會回到 Render 環境變數的值（如果有的話）。')) return;
+      b.disabled = true;
+      try{
+        await api('/api/admin/vault/' + encodeURIComponent(key), { method:'DELETE' });
+        toast('已移除覆寫 ' + key);
+        await loadVault();
+      }catch(e){ toast('移除失敗：' + e.message); }
+      b.disabled = false;
+    };
+  });
+}
+
+async function loadVault(){
+  VAULT = await api('/api/admin/vault');
+  renderVault();
+}
+
+/* ───────── Bot 設定 ───────── */
+var BOT_LABELS = {
+  default_persona: '預設語氣（persona）',
+  welcome_message: '招呼語'
+};
+var BOT_HINTS = {
+  default_persona: '網站 AI 精靈與 Telegram bot 的預設角色設定。寫「你是誰、怎麼說話、不要做什麼」最有效。',
+  welcome_message: '第一次開啟對話時顯示的一句話。'
+};
+
+async function loadBot(){
+  var d = await api('/api/admin/bot-settings');
+  $('botForm').innerHTML = (d.items || []).map(function(it){
+    return '<div style="margin-bottom:1rem">' +
+      '<label style="margin-top:0">' + esc(BOT_LABELS[it.key] || it.key) + ' <code>' + esc(it.key) + '</code> ' +
+      (it.customized ? '<span class="tag vault">已自訂</span>' : '<span class="tag">預設</span>') + '</label>' +
+      (BOT_HINTS[it.key] ? '<div class="hint" style="margin:0 0 .3rem">' + esc(BOT_HINTS[it.key]) + '</div>' : '') +
+      '<textarea data-bot="' + esc(it.key) + '" style="min-height:110px">' + esc(it.value || '') + '</textarea>' +
+      '<div class="row" style="margin-top:.4rem">' +
+        '<button class="primary mini" data-botsave="' + esc(it.key) + '">儲存</button>' +
+        '<button class="mini" data-botreset="' + esc(it.key) + '">還原預設</button>' +
+        (it.updated_at ? '<span class="hint" style="margin:0">更新：' + esc(it.updated_at) + '</span>' : '') +
+      '</div></div>';
+  }).join('');
+  $('botForm').querySelectorAll('[data-botsave]').forEach(function(b){
+    b.onclick = async function(){
+      var key = b.dataset.botsave;
+      var ta = $('botForm').querySelector('[data-bot="' + key + '"]');
+      try{
+        await api('/api/admin/bot-settings', { method:'PUT', body:{ values:{ [key]: ta.value } } });
+        toast('已儲存 ' + key);
+        loadBot();
+      }catch(e){ toast('儲存失敗：' + e.message); }
+    };
+  });
+  $('botForm').querySelectorAll('[data-botreset]').forEach(function(b){
+    b.onclick = async function(){
+      var key = b.dataset.botreset;
+      if(!confirm('把 ' + key + ' 還原成預設？')) return;
+      try{
+        await api('/api/admin/bot-settings/' + encodeURIComponent(key) + '/reset', { method:'POST' });
+        toast('已還原');
+        loadBot();
+      }catch(e){ toast('還原失敗：' + e.message); }
+    };
+  });
+}
+
+/* ───────── 通知模板 ───────── */
+async function loadNotify(){
+  var d = await api('/api/admin/notify-templates');
+  $('notifyList').innerHTML = (d.items || []).map(function(it){
+    return '<div class="card" data-ev="' + esc(it.event) + '">' +
+      '<h2>' + esc(it.label) + ' <span class="pill">' + esc(it.event) + '</span> ' +
+      (it.customized ? '<span class="pill ok">已自訂</span>' : '<span class="pill">預設</span>') + '</h2>' +
+      '<div class="hint" style="margin-top:0">可用欄位：' + (it.fields || []).map(function(f){ return '<code>{' + esc(f) + '}</code>'; }).join(' ') + '</div>' +
+      '<label>主旨</label><input data-sub="' + esc(it.event) + '" value="' + esc(it.subject) + '">' +
+      '<label>內容</label><textarea data-body="' + esc(it.event) + '" style="min-height:130px">' + esc(it.body) + '</textarea>' +
+      '<div class="row" style="margin-top:.5rem">' +
+        '<button class="primary mini" data-nsave="' + esc(it.event) + '">儲存</button>' +
+        '<button class="mini" data-nreset="' + esc(it.event) + '">還原預設</button>' +
+        '<button class="mini" data-nfill="' + esc(it.event) + '">帶入預設文字</button>' +
+        (it.updated_at ? '<span class="hint" style="margin:0">更新：' + esc(it.updated_at) + '</span>' : '') +
+      '</div></div>';
+  }).join('');
+  $('notifyList').querySelectorAll('[data-nsave]').forEach(function(b){
+    b.onclick = async function(){
+      var ev = b.dataset.nsave;
+      var sub = $('notifyList').querySelector('[data-sub="' + ev + '"]').value;
+      var body = $('notifyList').querySelector('[data-body="' + ev + '"]').value;
+      try{
+        await api('/api/admin/notify-templates/' + encodeURIComponent(ev), { method:'PUT', body:{ subject:sub, body:body } });
+        toast('已儲存通知模板');
+        loadNotify();
+      }catch(e){ toast('儲存失敗：' + e.message); }
+    };
+  });
+  $('notifyList').querySelectorAll('[data-nreset]').forEach(function(b){
+    b.onclick = async function(){
+      var ev = b.dataset.nreset;
+      if(!confirm('把「' + ev + '」通知模板還原成預設？')) return;
+      try{
+        await api('/api/admin/notify-templates/' + encodeURIComponent(ev) + '/reset', { method:'POST' });
+        toast('已還原');
+        loadNotify();
+      }catch(e){ toast('還原失敗：' + e.message); }
+    };
+  });
+  $('notifyList').querySelectorAll('[data-nfill]').forEach(function(b){
+    b.onclick = function(){
+      var ev = b.dataset.nfill;
+      var it = (d.items || []).filter(function(x){ return x.event === ev; })[0];
+      if(!it) return;
+      $('notifyList').querySelector('[data-sub="' + ev + '"]').value = it.default_subject;
+      $('notifyList').querySelector('[data-body="' + ev + '"]').value = it.default_body;
+      toast('已帶入預設，記得按儲存');
+    };
+  });
+}
+
+/* ───────── AI 模板 ───────── */
+async function loadTemplates(){
+  var d = await api('/api/admin/templates');
+  $('tplList').innerHTML = (d.items || []).map(function(t){
+    return '<tr><td><b>' + esc(t.name) + '</b></td><td class="hint">' + esc(t.platform || '—') + '</td>' +
+      '<td class="hint">' + esc(t.category || '—') + '</td>' +
+      '<td class="hint" style="max-width:360px">' + esc((t.prompt_template || '').slice(0, 160)) + '</td>' +
+      '<td><button class="mini" data-tedit="' + t.id + '">編輯</button> ' +
+      '<button class="mini danger" data-tdel="' + t.id + '">刪除</button></td></tr>';
+  }).join('') || '<tr><td colspan="5" class="hint">尚無模板。</td></tr>';
+  var items = d.items || [];
+  $('tplList').querySelectorAll('[data-tedit]').forEach(function(b){
+    b.onclick = function(){
+      var t = items.filter(function(x){ return String(x.id) === String(b.dataset.tedit); })[0];
+      if(!t) return;
+      TPL_EDIT = t.id;
+      $('tplFormTitle').textContent = '編輯模板：' + t.name;
+      $('tplName').value = t.name || '';
+      $('tplPlatform').value = t.platform || '';
+      $('tplCategory').value = t.category || '';
+      $('tplPrompt').value = t.prompt_template || '';
+      window.scrollTo({ top: $('tplFormTitle').offsetTop - 80, behavior:'smooth' });
+    };
+  });
+  $('tplList').querySelectorAll('[data-tdel]').forEach(function(b){
+    b.onclick = async function(){
+      if(!confirm('刪除這個模板？')) return;
+      try{
+        await api('/api/admin/templates/' + b.dataset.tdel, { method:'DELETE' });
+        toast('已刪除');
+        loadTemplates();
+      }catch(e){ toast('刪除失敗：' + e.message); }
+    };
+  });
+}
+
+function resetTplForm(){
+  TPL_EDIT = null;
+  $('tplFormTitle').textContent = '新增模板';
+  $('tplName').value = '';
+  $('tplPlatform').value = '';
+  $('tplCategory').value = '';
+  $('tplPrompt').value = '';
+}
+
+async function saveTemplate(){
+  var payload = {
+    name: $('tplName').value.trim(),
+    prompt_template: $('tplPrompt').value,
+    platform: $('tplPlatform').value.trim(),
+    category: $('tplCategory').value.trim()
+  };
+  if(!payload.name || !payload.prompt_template.trim()){
+    $('tplMsg').textContent = '名稱與 prompt 都要填';
+    return;
+  }
+  try{
+    if(TPL_EDIT){
+      await api('/api/admin/templates/' + TPL_EDIT, { method:'PUT', body: payload });
+    } else {
+      await api('/api/admin/templates', { method:'POST', body: payload });
+    }
+    $('tplMsg').textContent = '已儲存';
+    toast('已儲存模板');
+    resetTplForm();
+    loadTemplates();
+  }catch(e){ $('tplMsg').textContent = '儲存失敗：' + e.message; }
+}
+
+/* ───────── 啟動 ───────── */
+function switchTab(name){
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
+  document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('on', s.id === 'tab-' + name); });
+}
+document.querySelector('.tabs').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-tab]');
+  if(b) switchTab(b.dataset.tab);
+});
+
+$('q').addEventListener('input', function(){ QUERY = this.value.trim().toLowerCase(); renderVault(); });
+$('btnReload').onclick = function(){ loadAll(); };
+$('btnHydrate').onclick = async function(){
+  try{
+    var d = await api('/api/admin/vault/reload', { method:'POST' });
+    toast('已套用 ' + (d.count || 0) + ' 個金庫項目');
+  }catch(e){ toast('套用失敗：' + e.message); }
+};
+$('btnTplSave').onclick = saveTemplate;
+$('btnTplNew').onclick = resetTplForm;
+
+async function loadAll(){
+  try{
+    await loadVault();
+    $('gate').style.display = 'none';
+    $('main').style.display = 'block';
+    await Promise.all([loadBot(), loadNotify(), loadTemplates()]);
+  }catch(e){
+    $('main').style.display = 'none';
+    $('gate').style.display = 'block';
+    $('gateMsg').textContent = /403|401/.test(e.message)
+      ? '這頁只開放給管理員。請先用管理員帳號登入控制總後台。'
+      : '讀取失敗：' + e.message;
+  }
+}
+
+loadAll();
+</script>
+</body>
+</html>

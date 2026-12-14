@@ -406,8 +406,11 @@ class TestTemplates:
 
 
 class TestBackup:
-    def test_backup_endpoint(self, client):
-        resp = client.get("/api/backup")
+    def test_backup_requires_admin(self, client):
+        assert client.get("/api/backup").status_code == 401
+
+    def test_backup_endpoint(self, admin_client):
+        resp = admin_client.get("/api/backup")
         assert resp.status_code == 200
         data = resp.json()
         assert data["status"] == "ok"

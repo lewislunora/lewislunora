@@ -270,6 +270,13 @@ class AccountCreate(BaseModel):
 @app.on_event("startup")
 def startup():
     init_db()
+    # 站內金庫要在建立 connectors 之前套用，讓畫面上改的金鑰立刻生效。
+    try:
+        from ..services import vault
+        if vault.configured():
+            vault.hydrate_env()
+    except Exception as e:
+        logger.warning("vault hydrate skipped: %s", e)
     chatops.init_tables()
     StudentDatabase.init_db()
     _sync_scheduler_connectors()
@@ -343,8 +350,9 @@ def health():
 
 
 @app.get("/api/notify/test")
-def notify_test():
+def notify_test(request: Request):
     """Synchronously test all notification channels and report results."""
+    _require_admin(request)
     from ..services import notification_service
     from ..services.email_service import channel_summary
     results = {
@@ -1176,15 +1184,9 @@ def create_account(request: Request, data: AccountCreate):
 
 @app.get("/api/accounts")
 def list_accounts(request: Request):
-    u = _current_user(request)
-    is_admin = False
-    if u:
-        full = fetch_one("SELECT is_admin FROM users WHERE id=?", (u["id"],))
-        is_admin = bool(full and full.get("is_admin"))
+    # 憑證只在管理員後台使用；一般會員不需要看到有哪些平台帳號。
+    _require_admin(request)
     rows = fetch("SELECT * FROM accounts ORDER BY created_at DESC")
-    if not is_admin:
-        for row in rows:
-            row["credentials"] = "***"
     return {"items": rows}
 
 
@@ -1652,8 +1654,10 @@ def incoming_messages(limit: int = 50, platform: str = ""):
 
 
 @app.get("/api/backup")
-def backup_database():
-    tables = ["contents", "schedules", "analytics", "contacts", "accounts", "ai_templates"]
+def backup_database(request: Request):
+    # 備份會寫出資料庫內容，只能由管理員觸發；帳號憑證一律不寫進檔案。
+    _require_admin(request)
+    tables = ["contents", "schedules", "analytics", "contacts", "ai_templates"]
     data = {}
     for t in tables:
         try:
@@ -2355,6 +2359,16 @@ async def serve_admin_master():
 @app.get("/admin/keys.html")
 async def serve_admin_keys():
     fp = DOCS_DIR / "admin" / "keys.html"
+    if fp.exists():
+        return HTMLResponse(fp.read_text(encoding="utf-8"))
+    raise HTTPException(404, "Not found")
+
+
+@app.get("/admin/config")
+@app.get("/admin/config/")
+@app.get("/admin/config.html")
+async def serve_admin_config():
+    fp = DOCS_DIR / "admin" / "config.html"
     if fp.exists():
         return HTMLResponse(fp.read_text(encoding="utf-8"))
     raise HTTPException(404, "Not found")
@@ -4151,13 +4165,211 @@ def admin_keys(request: Request):
     return credential_status()
 
 
+class VaultSetBody(BaseModel):
+    value: str
+
+
+@app.get("/api/admin/vault")
+def admin_vault(request: Request):
+    """站內金庫狀態：只回布林與來源，永不回值。"""
+    _require_admin(request)
+    from ..services import vault
+
+    return vault.status()
+
+
+@app.put("/api/admin/vault/{name}")
+def admin_vault_set(request: Request, name: str, body: VaultSetBody):
+    u = _require_admin(request)
+    from ..services import vault
+
+    actor = u.get("email") or u.get("username") or "admin"
+    try:
+        key = vault.set_secret(name, body.value, actor)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
+    _sync_scheduler_connectors()
+    return {"status": "ok", "name": key, "source": "vault", "set": True}
+
+
+@app.delete("/api/admin/vault/{name}")
+def admin_vault_delete(request: Request, name: str):
+    u = _require_admin(request)
+    from ..services import vault
+
+    actor = u.get("email") or u.get("username") or "admin"
+    try:
+        deleted = vault.delete_secret(name, actor)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    if not deleted:
+        raise HTTPException(404, "金庫裡沒有這個名稱")
+    _sync_scheduler_connectors()
+    return {"status": "ok", "name": name.upper(), "deleted": True}
+
+
+@app.post("/api/admin/vault/reload")
+def admin_vault_reload(request: Request):
+    _require_admin(request)
+    from ..services import vault
+
+    result = vault.hydrate_env()
+    _sync_scheduler_connectors()
+    return {"status": "ok", **result}
+
+
+class BotSettingsBody(BaseModel):
+    values: dict = {}
+
+
+@app.get("/api/admin/bot-settings")
+def admin_bot_settings(request: Request):
+    _require_admin(request)
+    from ..services import bot_config
+
+    return {"items": bot_config.list_settings()}
+
+
+@app.put("/api/admin/bot-settings")
+def admin_bot_settings_set(request: Request, body: BotSettingsBody):
+    u = _require_admin(request)
+    from ..services import bot_config
+
+    actor = u.get("email") or u.get("username") or "admin"
+    try:
+        result = bot_config.set_many(body.values, actor)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {"status": "ok", **result}
+
+
+@app.post("/api/admin/bot-settings/{key}/reset")
+def admin_bot_setting_reset(request: Request, key: str):
+    u = _require_admin(request)
+    from ..services import bot_config
+
+    actor = u.get("email") or u.get("username") or "admin"
+    if not bot_config.reset(key, actor):
+        raise HTTPException(404, "沒有這個設定")
+    return {"status": "ok", "key": key}
+
+
+class NotifyTemplateBody(BaseModel):
+    subject: str = ""
+    body: str = ""
+
+
+@app.get("/api/admin/notify-templates")
+def admin_notify_templates(request: Request):
+    _require_admin(request)
+    from ..services import notify_templates
+
+    return {"items": notify_templates.list_templates()}
+
+
+@app.put("/api/admin/notify-templates/{event}")
+def admin_notify_template_set(request: Request, event: str, body: NotifyTemplateBody):
+    u = _require_admin(request)
+    from ..services import notify_templates
+
+    actor = u.get("email") or u.get("username") or "admin"
+    try:
+        ok = notify_templates.set_template(event, body.subject, body.body, actor)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    if not ok:
+        raise HTTPException(404, "沒有這個通知事件")
+    return {"status": "ok", "event": event}
+
+
+@app.post("/api/admin/notify-templates/{event}/reset")
+def admin_notify_template_reset(request: Request, event: str):
+    u = _require_admin(request)
+    from ..services import notify_templates
+
+    actor = u.get("email") or u.get("username") or "admin"
+    if not notify_templates.reset_template(event, actor):
+        raise HTTPException(404, "沒有這個通知事件")
+    return {"status": "ok", "event": event}
+
+
+class AITemplateBody(BaseModel):
+    name: str
+    prompt_template: str
+    platform: str = ""
+    category: str = ""
+
+
+@app.get("/api/admin/templates")
+def admin_templates(request: Request):
+    _require_admin(request)
+    return {"items": fetch("SELECT * FROM ai_templates ORDER BY id")}
+
+
+@app.post("/api/admin/templates")
+def admin_template_create(request: Request, body: AITemplateBody):
+    u = _require_admin(request)
+    name = body.name.strip()
+    if not name or not body.prompt_template.strip():
+        raise HTTPException(400, "名稱與模板內容都要填")
+    if fetch_one("SELECT id FROM ai_templates WHERE name=?", [name]):
+        raise HTTPException(409, "這個名稱已經存在")
+    tid = execute(
+        "INSERT INTO ai_templates (name, prompt_template, platform, category) VALUES (?, ?, ?, ?)",
+        [name, body.prompt_template, body.platform, body.category],
+    )
+    execute(
+        "INSERT INTO admin_audit(actor, target, action) VALUES(?, ?, ?)",
+        [u.get("email") or u.get("username") or "admin", f"ai_template.{name}", "template_create"],
+    )
+    return {"status": "created", "id": tid}
+
+
+@app.put("/api/admin/templates/{tid}")
+def admin_template_update(request: Request, tid: int, body: AITemplateBody):
+    u = _require_admin(request)
+    if not fetch_one("SELECT id FROM ai_templates WHERE id=?", [tid]):
+        raise HTTPException(404, "Not found")
+    execute(
+        "UPDATE ai_templates SET name=?, prompt_template=?, platform=?, category=? WHERE id=?",
+        [body.name.strip(), body.prompt_template, body.platform, body.category, tid],
+    )
+    execute(
+        "INSERT INTO admin_audit(actor, target, action) VALUES(?, ?, ?)",
+        [u.get("email") or u.get("username") or "admin", f"ai_template.{tid}", "template_update"],
+    )
+    return {"status": "updated"}
+
+
+@app.delete("/api/admin/templates/{tid}")
+def admin_template_delete(request: Request, tid: int):
+    u = _require_admin(request)
+    if not fetch_one("SELECT id FROM ai_templates WHERE id=?", [tid]):
+        raise HTTPException(404, "Not found")
+    execute("DELETE FROM ai_templates WHERE id=?", [tid])
+    execute(
+        "INSERT INTO admin_audit(actor, target, action) VALUES(?, ?, ?)",
+        [u.get("email") or u.get("username") or "admin", f"ai_template.{tid}", "template_delete"],
+    )
+    return {"status": "deleted"}
+
+
 class SiteSettingsBody(BaseModel):
     key: str
     value: str
 
 
+# 這三個設定是前台公開內容（總後台開關、變現文案、分潤商店），任何人都能讀。
+# 其餘 key 一律只有管理員能讀，避免把未來的敏感設定（例如金鑰）誤存進去就公開。
+PUBLIC_SETTINGS = {"control_static", "monetize", "affiliate_shop"}
+
+
 @app.get("/api/site-settings/{key}")
-def get_site_settings(key: str):
+def get_site_settings(request: Request, key: str):
+    if key not in PUBLIC_SETTINGS:
+        _require_admin(request)
     row = fetch_one("SELECT value FROM site_settings WHERE key=?", [key])
     if not row or not row.get("value"):
         return {}
