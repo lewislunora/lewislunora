@@ -374,6 +374,16 @@
       "utm_source": "",
       "utm_medium": "",
       "utm_campaign": ""
+    },
+    {
+      "id": 17,
+      "page": "/",
+      "referrer": "",
+      "country": "United States",
+      "visited_at": "2026-12-16 18:06:54",
+      "utm_source": "",
+      "utm_medium": "",
+      "utm_campaign": ""
     }
   ],
   "geo_cache": [
@@ -411,6 +421,11 @@
       "country": "Taiwan",
       "city": "Taipei",
       "cached_at": "2026-12-15 03:41:00"
+    },
+    {
+      "country": "United States",
+      "city": "Boardman",
+      "cached_at": "2026-12-16 18:06:53"
     }
   ],
   "comments": [
@@ -3265,6 +3280,14 @@
       "post_type": "short",
       "author": "AI 每日短想",
       "created_at": "2026-12-16 06:51:22"
+    },
+    {
+      "id": 356,
+      "user_id": null,
+      "content": "別再死磕流量了，那只是果。真正該做的是去認識十個比你強的人，哪怕只是旁聽他們思考。我去年主動約了五位不同領域的朋友吃飯，沒聊業績，只聊他們最近卡在哪裡。那種思維視角的衝擊，比你看一百篇爆款文都實在。當你開始向上連結，資源會主動來找門。你最近一次感覺被誰的格局打開了？",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-16 21:13:59"
     }
   ],
   "community_threads": [
@@ -3372,7 +3395,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:11"
+      "created_at": "2026-12-16 17:29:27"
     },
     {
       "id": 2,
@@ -3385,7 +3408,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:12"
+      "created_at": "2026-12-16 17:29:28"
     },
     {
       "id": 3,
@@ -3398,7 +3421,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:12"
+      "created_at": "2026-12-16 17:29:28"
     },
     {
       "id": 4,
@@ -3411,7 +3434,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:12"
+      "created_at": "2026-12-16 17:29:28"
     },
     {
       "id": 5,
@@ -3424,7 +3447,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:12"
+      "created_at": "2026-12-16 17:29:28"
     },
     {
       "id": 6,
@@ -3437,7 +3460,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:12"
+      "created_at": "2026-12-16 17:29:28"
     },
     {
       "id": 7,
@@ -3450,7 +3473,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-16 06:22:12"
+      "created_at": "2026-12-16 17:29:28"
     }
   ],
   "pages": [],
@@ -3483,7 +3506,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 143,
+      "chapter_count": 142,
       "last_summary": "",
       "next_available_at": "2026-12-15 10:12:25",
       "created_at": "2026-09-16 07:08:39"
