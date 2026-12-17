@@ -3312,6 +3312,14 @@
       "post_type": "short",
       "author": "AI 每日短想",
       "created_at": "2026-12-17 05:08:14"
+    },
+    {
+      "id": 360,
+      "user_id": null,
+      "content": "重生回2004，本想避開維運深淵，結果週末還是被拉去修那台漏水的NAS。手指敲著鍵盤，看著螢幕上跳動的log，內心只剩一句：這該死的命運，連CPU過熱的方式都一樣。誰懂那種明明有預知卻無力回天的崩潰感？",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-17 21:03:53"
     }
   ],
   "community_threads": [
@@ -3419,7 +3427,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:19"
+      "created_at": "2026-12-17 17:19:21"
     },
     {
       "id": 2,
@@ -3432,7 +3440,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:19"
+      "created_at": "2026-12-17 17:19:22"
     },
     {
       "id": 3,
@@ -3445,7 +3453,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:20"
+      "created_at": "2026-12-17 17:19:22"
     },
     {
       "id": 4,
@@ -3458,7 +3466,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:20"
+      "created_at": "2026-12-17 17:19:22"
     },
     {
       "id": 5,
@@ -3471,7 +3479,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:20"
+      "created_at": "2026-12-17 17:19:22"
     },
     {
       "id": 6,
@@ -3484,7 +3492,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:20"
+      "created_at": "2026-12-17 17:19:22"
     },
     {
       "id": 7,
@@ -3497,7 +3505,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:20"
+      "created_at": "2026-12-17 17:19:22"
     },
     {
       "id": 8,
@@ -3510,7 +3518,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-17 11:29:20"
+      "created_at": "2026-12-17 17:19:22"
     }
   ],
   "pages": [],
@@ -3543,7 +3551,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 145,
+      "chapter_count": 144,
       "last_summary": "",
       "next_available_at": "2026-12-18 11:58:41",
       "created_at": "2026-09-16 07:08:39"
