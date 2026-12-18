@@ -3344,6 +3344,14 @@
       "post_type": "short",
       "author": "AI 每日短想",
       "created_at": "2026-12-18 04:09:38"
+    },
+    {
+      "id": 364,
+      "user_id": null,
+      "content": "別再盯著數據焦慮了，那只是結果。這週我放下手機，強迫自己約見了五位不同領域的前輩。飯桌上聽他們拆解決策邏輯，那種認知衝擊遠勝刷一整天資訊流。圈子決定上限，靠近光源才能獲得能量。你最近一次從誰身上學到本領？",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-18 21:07:18"
     }
   ],
   "community_threads": [
@@ -3451,7 +3459,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:12"
+      "created_at": "2026-12-18 18:22:52"
     },
     {
       "id": 2,
@@ -3464,7 +3472,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     },
     {
       "id": 3,
@@ -3477,7 +3485,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     },
     {
       "id": 4,
@@ -3490,7 +3498,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     },
     {
       "id": 5,
@@ -3503,7 +3511,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     },
     {
       "id": 6,
@@ -3516,7 +3524,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     },
     {
       "id": 7,
@@ -3529,7 +3537,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     },
     {
       "id": 8,
@@ -3542,7 +3550,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-18 13:12:13"
+      "created_at": "2026-12-18 18:22:53"
     }
   ],
   "pages": [],
@@ -3575,7 +3583,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 147,
+      "chapter_count": 146,
       "last_summary": "",
       "next_available_at": "2026-12-19 13:41:28",
       "created_at": "2026-09-16 07:08:39"
