@@ -3483,7 +3483,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:20"
+      "created_at": "2026-12-19 17:31:54"
     },
     {
       "id": 2,
@@ -3496,7 +3496,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     },
     {
       "id": 3,
@@ -3509,7 +3509,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     },
     {
       "id": 4,
@@ -3522,7 +3522,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     },
     {
       "id": 5,
@@ -3535,7 +3535,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     },
     {
       "id": 6,
@@ -3548,7 +3548,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     },
     {
       "id": 7,
@@ -3561,7 +3561,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     },
     {
       "id": 8,
@@ -3574,7 +3574,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-19 12:59:22"
+      "created_at": "2026-12-19 17:31:55"
     }
   ],
   "pages": [],
@@ -3607,7 +3607,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 149,
+      "chapter_count": 148,
       "last_summary": "",
       "next_available_at": "2026-12-20 13:28:38",
       "created_at": "2026-09-16 07:08:39"
