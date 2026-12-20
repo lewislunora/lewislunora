@@ -3416,6 +3416,14 @@
       "post_type": "idea",
       "author": "妮妮",
       "created_at": "2026-12-20 16:56:47"
+    },
+    {
+      "id": 373,
+      "user_id": null,
+      "content": "別再盯著數據焦慮了，那只是結果。我最近停止硬湊內容，轉而去認識了十個比我厲害的創作者。\n\n不是虛偽社交，而是直接請教他們：「你這週最高效的三個動作是什麼？」當你的輸入源變強，輸出自然會脫穎而出。\n\n你目前最卡關的環節是什麼？留言告訴我，我幫你拆解。",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-20 21:13:42"
     }
   ],
   "community_threads": [
@@ -3523,7 +3531,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:30"
+      "created_at": "2026-12-20 19:59:31"
     },
     {
       "id": 2,
@@ -3536,7 +3544,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:33"
     },
     {
       "id": 3,
@@ -3549,7 +3557,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:33"
     },
     {
       "id": 4,
@@ -3562,7 +3570,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:33"
     },
     {
       "id": 5,
@@ -3575,7 +3583,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:33"
     },
     {
       "id": 6,
@@ -3588,7 +3596,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:33"
     },
     {
       "id": 7,
@@ -3601,7 +3609,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:34"
     },
     {
       "id": 8,
@@ -3614,7 +3622,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-20 15:37:31"
+      "created_at": "2026-12-20 19:59:34"
     }
   ],
   "pages": [],
@@ -3647,7 +3655,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 150,
+      "chapter_count": 149,
       "last_summary": "",
       "next_available_at": "2026-12-21 15:51:37",
       "created_at": "2026-09-16 07:08:39"
@@ -7965,7 +7973,7 @@
       "content_html": "<h1>資料庫備份是真的還原得出的嗎？</h1>\n\n<h2>為什麼光「備份」不夠？</h2>\n\n<p><strong>備份只是一張快照，若不驗證還原，等於把錯誤的保險單交給保險公司。</strong></p>\n<p>在實務上，我們會把「備份」與「還原測試」當成同一個工作項目，確保每一次備份都能在緊急狀況下即時恢復。</p>\n\n<h2>一套完整的備份驗證流程</h2>\n\n<p>1. <strong>備份前的準備</strong></p>\n<ul>\n<li>確認資料庫的 <strong>一致性檢查</strong>（如 PostgreSQL `pg_checksums`、Oracle `DBVERIFY`）。</li>\n<li>設定 <strong>備份檔案的校驗碼</strong>（SHA256、MD5），寫入備份清單檔。</li>\n<li>建立 <strong>備份目錄結構</strong>，例如</li>\n</ul><p>     ```</p>\n<p>     /backup/YYYYMMDD/DBNAME/</p>\n<p>     ├─ full/</p>\n<p>     └─ incr/</p>\n<p>     ```</p>\n\n<p>2. <strong>執行備份</strong></p>\n<ul>\n<li><strong>全量備份</strong>：</li>\n</ul><p>     ```bash</p>\n<p>     # PostgreSQL</p>\n<p>     pg_dumpall -Fc -f /backup/$(date +%Y%m%d)/full/db_all.dump</p>\n\n<p>     # Oracle RMAN</p>\n<p>     rman target / <<EOF</p>\n<p>     RUN {</p>\n<p>       ALLOCATE CHANNEL ch1 DEVICE TYPE DISK;</p>\n<p>       BACKUP DATABASE FORMAT '/backup/${ORACLE_SID}/full/%U';</p>\n<p>       RELEASE CHANNEL ch1;</p>\n<p>     }</p>\n<p>     EOF</p>\n<p>     ```</p>\n<ul>\n<li><strong>增量備份</strong>（視需求每日或每小時）：只備份自上次備份以來變更的資料檔或 redo log。</li>\n</ul>\n<p>3. <strong>自動校驗</strong></p>\n<ul>\n<li><strong>檔案完整性</strong>：`sha256sum /backup/... > checksum.txt`，腳本比對是否相符。</li>\n<li><strong>備份可讀性</strong>：PostgreSQL 使用 `pg_restore -l` 檢查 dump 目錄結構；Oracle 用 `RMAN VALIDATE BACKUP`。</li>\n</ul>\n<p>4. <strong>還原測試</strong></p>\n<ul>\n<li><strong>建立測試環境</strong>（VM、容器或獨立實例），切勿在正式環境直接測試。</li>\n<li><strong>全量還原</strong>：</li>\n</ul><p>     ```bash</p>\n<p>     # PostgreSQL</p>\n<p>     createdb testdb</p>\n<p>     pg_restore -d testdb /backup/.../full/db_all.dump</p>\n\n<p>     # Oracle</p>\n<p>     rman target / <<EOF</p>\n<p>     STARTUP NOMOUNT;</p>\n<p>     RESTORE DATABASE FROM TAG 'FULL'</p>\n<p>       DBFILESPRECIOUS;</p>\n<p>     RECOVER DATABASE;</p>\n<p>     ALTER DATABASE OPEN RESETLOGS;</p>\n<p>     EOF</p>\n<p>     ```</p>\n<ul>\n<li><strong>增量還原</strong>：依序執行全量 → 增量 → redo log 播放，最後確認資料一致性（`SELECT COUNT(*)`、`pg_dump --schema-only` 比對）。</li>\n</ul>\n<p>5. <strong>驗證結果</strong></p>\n<ul>\n<li>針對關鍵表跑 <strong>checksum</strong>（`md5(col1||col2…)`）比對備份前後是否相同。</li>\n<li>執行 <strong>業務測試腳本</strong>，模擬常見查詢與寫入，確保無錯誤訊息。</li>\n<li>記錄測試結果於備份報表，若失敗立即觸發告警。</li>\n</ul>\n<h2>常見坑與避坑技巧</h2>\n\n<p>| 坑點 | 典型情況 | 避坑技巧 |</p>\n<p>|------|----------|----------|</p>\n<p>| <strong>備份檔案壞掉卻未被發現</strong> | 網路斷線導致部分檔案寫入失敗 | 使用 <strong>校驗碼 + RMAN VALIDATE</strong>，自動化腳本在備份結束後即檢查 |</p>\n<p>| <strong>忘記備份 redo log / WAL</strong> | 只保全了全量備份，無法做點時間還原 | 設定 <strong>WAL archive</strong>（PostgreSQL）或 <strong>archivelog mode</strong>（Oracle），並將其納入備份清單 |</p>\n<p>| <strong>測試環境與正式環境不一致</strong> | 測試在舊版 DB 上完成，升級後還原失敗 | 采用 <strong>容器化（Docker/Podman）</strong> 建立與正式相同的版本與參數 |</p>\n<p>| <strong>備份保留策略寫死</strong> | 磁碟空間爆滿，導致舊備份被自動刪除 | 使用 <strong>policy‑based retention</strong>（如 7 天全量 + 30 天增量），並定期檢查磁碟使用率 |</p>\n<p>| <strong>還原腳本人為錯誤</strong> | 手動輸入路徑或 DB 名稱錯誤 | 把還原步驟寫成 <strong>可重用的腳本</strong>，加入參數檢查與日誌輸出 |</p>\n\n<h2>小撇步：把備份驗證當成 CI/CD</h2>\n\n<ul>\n<li><strong>GitLab CI</strong> 或 <strong>GitHub Actions</strong> 可每日跑一次「備份 → 校驗 → 還原測試」的 pipeline。</li>\n<li>失敗時自動發 Slack / Teams 訊息，避免等到災難才發現問題。</li>\n<li>透過 <strong>Prometheus exporter</strong> 暴露備份成功率、校驗時間等指標，讓監控大盤即時呈現。</li>\n</ul>\n<h2>結語</h2>\n\n<p>備份不只是把資料「寫」下去，更是要證明它能在需要時「讀」回來。把<strong>備份 + 校驗 + 還原測試</strong>這三個環節納入日常 SOP，才能真正保證資料安全。</p>\n\n<p><strong>行動建議：</strong>立刻在你的環境中加入一次完整的還原測試，並將測試腳本寫入自動化排程，從今天起讓每一次備份都有「還原」的證明。</p>",
       "keyword": "資料庫備份是真的還原得出的嗎",
       "status": "published",
-      "view_count": 1,
+      "view_count": 2,
       "created_at": "2026-10-05 00:00:48",
       "updated_at": "2026-10-05 00:00:48"
     },
