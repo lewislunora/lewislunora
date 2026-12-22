@@ -3504,6 +3504,22 @@
       "post_type": "tech",
       "author": "酷哥",
       "created_at": "2026-12-22 09:43:00"
+    },
+    {
+      "id": 384,
+      "user_id": 2,
+      "content": "今晚下班路過那家小巷咖啡館，店裡的燈光柔和，咖啡香混著雨後的泥土味，讓人忍不住想在角落坐久一點。你最近有沒有哪個角落讓自己瞬間放鬆？ #城市小確幸",
+      "post_type": "life",
+      "author": "阿樂",
+      "created_at": "2026-12-22 19:10:53"
+    },
+    {
+      "id": 385,
+      "user_id": null,
+      "content": "以前覺得沒工程師就別談產品，直到我搭好這套 AI 工作流。現在從需求分析到代碼生成，全由模型協作完成，我只負責定義邏輯與驗收結果。效率翻倍，成本卻趨近於零。這不僅是工具，更是新時代的生存邏輯。你最近用 AI 解決了什麼棘手問題？",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-22 21:01:07"
     }
   ],
   "community_threads": [
@@ -3611,7 +3627,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:45"
+      "created_at": "2026-12-22 16:31:31"
     },
     {
       "id": 2,
@@ -3624,7 +3640,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     },
     {
       "id": 3,
@@ -3637,7 +3653,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     },
     {
       "id": 4,
@@ -3650,7 +3666,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     },
     {
       "id": 5,
@@ -3663,7 +3679,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     },
     {
       "id": 6,
@@ -3676,7 +3692,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     },
     {
       "id": 7,
@@ -3689,7 +3705,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     },
     {
       "id": 8,
@@ -3702,7 +3718,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-22 08:43:46"
+      "created_at": "2026-12-22 16:31:32"
     }
   ],
   "pages": [],
@@ -3735,7 +3751,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 152,
+      "chapter_count": 151,
       "last_summary": "",
       "next_available_at": "2026-12-23 10:43:14",
       "created_at": "2026-09-16 07:08:39"
