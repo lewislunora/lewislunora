@@ -305,6 +305,11 @@ def _dump_to_json():
                 "are NOT included in the backup and will be lost on restart"
             )
 
+    if not os.environ.get("BACKUP_SECRET", "").strip():
+        # 未設加密金鑰時，绝不允许把敏感表明文寫進可下載備份。
+        for table in PRIVATE_BACKUP_TABLES:
+            data.pop(table, None)
+
     DATABASE_BACKUP_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATABASE_BACKUP_PATH.write_text(
         json.dumps(data, ensure_ascii=False, default=str, indent=2),
