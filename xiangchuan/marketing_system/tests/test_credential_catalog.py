@@ -83,6 +83,19 @@ def test_admin_sees_set_state(admin_client, monkeypatch):
     assert items["GOOGLE_CLIENT_SECRET"]["set"] is False
 
 
+def test_coupang_partners_keys_listed_without_values(monkeypatch):
+    monkeypatch.setenv("COUPANG_PARTNERS_ACCESS_KEY", "EXPOSED-ACCESS-TEST")
+    monkeypatch.setenv("COUPANG_PARTNERS_SECRET_KEY", "EXPOSED-SECRET-TEST")
+    data = credential_status()
+    group = next(g for g in data["groups"] if g["id"] == "affiliate")
+    assert group["ready"] is True
+    items = {it["key"]: it for it in group["items"]}
+    assert set(items) == {"COUPANG_PARTNERS_ACCESS_KEY", "COUPANG_PARTNERS_SECRET_KEY"}
+    assert all(it["set"] is True and it["optional"] is True for it in items.values())
+    assert "EXPOSED-ACCESS-TEST" not in json.dumps(data)
+    assert "EXPOSED-SECRET-TEST" not in json.dumps(data)
+
+
 def test_redirect_uri_is_exact():
     assert credential_status()["oauth_redirect_uri"] == (
         "https://lewislunora.onrender.com/api/auth/oauth/google/callback"
