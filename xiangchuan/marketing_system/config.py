@@ -26,8 +26,12 @@ PLATFORMS = {
 }
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-GROQ_MODEL = "openai/gpt-oss-120b"
-GROQ_MAX_TOKENS = 2048
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+try:
+    # 免費方案 8,000 TPM：預設 1024 避免單次回覆就把每分鐘額度吃光
+    GROQ_MAX_TOKENS = int(os.environ.get("GROQ_MAX_TOKENS", "1024"))
+except ValueError:
+    GROQ_MAX_TOKENS = 1024
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 LINE_CHANNEL_ACCESS_TOKEN = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "")

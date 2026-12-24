@@ -3472,7 +3472,9 @@ Diff 變更：
         return {"review": review, "fallback": False}
 
     except Exception as e:
-        return {"review": f"⚠️ AI Review 錯誤：{str(e)}", "fallback": True}
+        logger.warning("ai-review failed: %s (rate_limit=%s)", type(e).__name__,
+                       "429" in str(e))
+        return {"review": "⚠️ AI Review 目前忙碌或額度已滿，請稍後再試。", "fallback": True}
 
 
 # ── Auto Promote ────────────────────────────────────────────────────────
