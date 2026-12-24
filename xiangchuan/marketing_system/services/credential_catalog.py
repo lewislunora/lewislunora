@@ -449,6 +449,32 @@ CREDENTIAL_GROUPS = [
             },
         ],
     },
+    {
+        "id": "affiliate",
+        "title": "電商分潤（Coupang Partners）",
+        "icon": "🛒",
+        "note": "Partners（分潤）API，不是 WING 卖家 API。請先在 Partners 後台登記推廣管道（網站／Threads），再張貼分潤連結；金鑰請填站內金庫或 Render Environment，絕不進 Git。",
+        "needs": ["COUPANG_PARTNERS_ACCESS_KEY", "COUPANG_PARTNERS_SECRET_KEY"],
+        "ready_label": "Coupang Partners API",
+        "items": [
+            {
+                "key": "COUPANG_PARTNERS_ACCESS_KEY",
+                "label": "Coupang Partners Access Key",
+                "where": "站內金庫 /admin/config.html 或 Render → Environment",
+                "url": "https://partners.tw.coupang.com/",
+                "optional": True,
+                "note": "已曝光的金鑰請先到 Partners 後台 Regenerate 再填入；填寫前先登記推廣管道，避免分潤被沒收。",
+            },
+            {
+                "key": "COUPANG_PARTNERS_SECRET_KEY",
+                "label": "Coupang Partners Secret Key",
+                "where": "站內金庫 /admin/config.html 或 Render → Environment",
+                "url": "https://partners.tw.coupang.com/",
+                "optional": True,
+                "note": "與 Access Key 成對使用；只回「是否已設定」，永遠不回傳值。",
+            },
+        ],
+    },
 ]
 
 # 顯示在頁面上的固定提示（不涉及秘密）
