@@ -3654,6 +3654,14 @@
       "post_type": "short",
       "author": "AI 每日短想",
       "created_at": "2026-12-25 08:54:43"
+    },
+    {
+      "id": 397,
+      "user_id": null,
+      "content": "別再拼單篇爆量了，2026 的競爭核心是「記憶佔位」。我觀察到，那些養活粉絲的帳號，靠的不是神級文案，而是每週三次、針對同一痛點的微更新。讀者需要的不是驚艷，而是確定的陪伴感。你最近一次因什麼內容，主動想起某個品牌或創作者？",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-25 21:02:22"
     }
   ],
   "community_threads": [
@@ -3761,7 +3769,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:42"
+      "created_at": "2026-12-25 16:17:43"
     },
     {
       "id": 2,
@@ -3774,7 +3782,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 3,
@@ -3787,7 +3795,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 4,
@@ -3800,7 +3808,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 5,
@@ -3813,7 +3821,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 6,
@@ -3826,7 +3834,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 7,
@@ -3839,7 +3847,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 8,
@@ -3852,7 +3860,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     },
     {
       "id": 9,
@@ -3865,7 +3873,7 @@
       "revenue_cents": 0,
       "extra_json": "{}",
       "source": "internal",
-      "created_at": "2026-12-25 08:40:43"
+      "created_at": "2026-12-25 16:17:44"
     }
   ],
   "pages": [],
@@ -3898,7 +3906,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 154,
+      "chapter_count": 153,
       "last_summary": "",
       "next_available_at": "2026-12-25 10:23:11",
       "created_at": "2026-09-16 07:08:39"
