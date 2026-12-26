@@ -1717,27 +1717,41 @@ class LicenseReturnRequest(BaseModel):
     code: str
 
 
-@app.post("/api/auth/register")
-def auth_register(body: AuthRegister):
-    email = body.email.strip().lower()
+def _register_user(email: str, password: str):
+    email = (email or "").strip().lower()
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+        raise HTTPException(400, "Email 格式不正確")
+    if len(password or "") < 4:
+        raise HTTPException(400, "密碼至少需要 4 個字元")
     existing = fetch_one("SELECT id FROM users WHERE email=? OR username=?", (email, email))
     if existing:
-        raise HTTPException(400, "此 Email 已經註冊過")
+        raise HTTPException(409, "此 Email 已經註冊過")
     salt = secrets.token_hex(8)
-    pw_hash = hashlib.sha256((body.password + salt).encode()).hexdigest()
+    pw_hash = hashlib.sha256((password + salt).encode()).hexdigest()
     token = secrets.token_hex(24)
-    execute("INSERT INTO users (username, email, password_hash, salt, token) VALUES (?,?,?,?,?)",
-            (email, email, pw_hash, salt, token))
+    try:
+        execute("INSERT INTO users (username, email, password_hash, salt, token) VALUES (?,?,?,?,?)",
+                (email, email, pw_hash, salt, token))
+    except Exception as exc:
+        if "UNIQUE" in str(exc).upper():
+            raise HTTPException(409, "此 Email 已經註冊過")
+        logger.warning("auth_register failed: %s", type(exc).__name__)
+        raise HTTPException(500, "註冊暫時失敗，請稍後再試")
     return {"token": token, "email": email, "name": email.split("@")[0]}
+
+
+@app.post("/api/auth/register")
+def auth_register(body: AuthRegister):
+    return _register_user(body.email, body.password)
 
 
 @app.post("/api/auth/login")
 def auth_login(body: AuthLogin):
-    email = body.email.strip().lower()
+    email = (body.email or "").strip().lower()
     row = fetch_one("SELECT id,password_hash,salt,token FROM users WHERE email=? OR username=?", (email, email))
     if not row:
         raise HTTPException(401, "Email 或密碼錯誤")
-    pw_hash = hashlib.sha256((body.password + row["salt"]).encode()).hexdigest()
+    pw_hash = hashlib.sha256(((body.password or "") + row["salt"]).encode()).hexdigest()
     if pw_hash != row["password_hash"]:
         raise HTTPException(401, "Email 或密碼錯誤")
     token = row["token"] or secrets.token_hex(24)
