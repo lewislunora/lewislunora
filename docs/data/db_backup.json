@@ -552,6 +552,11 @@
       "country": "Taiwan",
       "city": "Yilan",
       "cached_at": "2026-12-26 16:19:48"
+    },
+    {
+      "country": "Taiwan",
+      "city": "Yilan",
+      "cached_at": "2026-12-26 23:15:52"
     }
   ],
   "comments": [
@@ -3774,6 +3779,14 @@
       "post_type": "auto",
       "author": "小翔 AI",
       "created_at": "2026-12-26 05:11:18"
+    },
+    {
+      "id": 402,
+      "user_id": null,
+      "content": "別信「AI只是生成器」這鬼話。我讓它連寫一週小說，前六天全是套路，直到第七天，主角無意間翻出舊日信件，竟精準呼應了第一章被忽略的對話。\n\n那一刻我呆住了：它真的在「記」住整體結構。這根本不是隨機抽卡，而是隱形的敘事邏輯在底層運算。你覺得接下來，它會如何揭開這個伏筆？",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-26 21:03:52"
     }
   ],
   "community_threads": [
@@ -3873,19 +3886,6 @@
     {
       "id": 1,
       "platform": "website",
-      "day": "2026-11-26",
-      "followers": 0,
-      "reach": 1,
-      "engagement": 1,
-      "clicks": 0,
-      "revenue_cents": 0,
-      "extra_json": "{\"affiliate_visitors\": 0}",
-      "source": "internal",
-      "created_at": "2026-12-26 15:05:30"
-    },
-    {
-      "id": 2,
-      "platform": "website",
       "day": "2026-11-27",
       "followers": 0,
       "reach": 1,
@@ -3894,10 +3894,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:40"
     },
     {
-      "id": 3,
+      "id": 2,
       "platform": "website",
       "day": "2026-11-29",
       "followers": 0,
@@ -3907,10 +3907,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 4,
+      "id": 3,
       "platform": "website",
       "day": "2026-12-09",
       "followers": 0,
@@ -3920,10 +3920,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 5,
+      "id": 4,
       "platform": "website",
       "day": "2026-12-14",
       "followers": 0,
@@ -3933,10 +3933,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 6,
+      "id": 5,
       "platform": "website",
       "day": "2026-12-15",
       "followers": 0,
@@ -3946,10 +3946,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 7,
+      "id": 6,
       "platform": "website",
       "day": "2026-12-16",
       "followers": 0,
@@ -3959,10 +3959,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 8,
+      "id": 7,
       "platform": "website",
       "day": "2026-12-24",
       "followers": 0,
@@ -3972,10 +3972,10 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 9,
+      "id": 8,
       "platform": "website",
       "day": "2026-12-25",
       "followers": 0,
@@ -3985,20 +3985,20 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     },
     {
-      "id": 10,
+      "id": 9,
       "platform": "website",
       "day": "2026-12-26",
       "followers": 0,
-      "reach": 2,
+      "reach": 6,
       "engagement": 1,
       "clicks": 0,
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-26 15:05:31"
+      "created_at": "2026-12-26 19:34:41"
     }
   ],
   "pages": [],
@@ -4031,7 +4031,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 156,
+      "chapter_count": 155,
       "last_summary": "",
       "next_available_at": "2026-12-27 15:34:46",
       "created_at": "2026-09-16 07:08:39"
@@ -8879,7 +8879,7 @@
       "content_html": "<h1>一個優良 SLA 文件該長什麼樣</h1>\n\n<p><strong>直接說：一份好用的 SLA 必須兼具「可衡量」與「可執行」兩大特性，才能在服務爭議發生時成為雙方的「裁決尺」</strong>。</p>\n\n<p>---</p>\n\n<h2>1. SLA 必備的五大要素</h2>\n\n<p>| 要素 | 為什麼重要 | 實作小技巧 |</p>\n<p>|------|------------|------------|</p>\n<p>| <strong>服務範圍</strong> | 明確限定哪些功能、哪些不在合約內，避免模糊爭議 | 用「功能清單」+「例外說明」兩欄對照，列出 API、介面、報表等具體項目 |</p>\n<p>| <strong>服務等級指標 (KPI)</strong> | 量化服務品質，讓監控、報告都有依據 | 以 <strong>可自動抓取的指標</strong> 為主（例如：平均回應時間、成功率、故障恢復時間），避免使用「感覺好」的文字描述 |</p>\n<p>| <strong>計算方式 & 罰則</strong> | 讓違約成本透明，雙方都有動力遵守 | 設定 <strong>分段罰款</strong>（如：回應時間 > 2s 罰 5%，>5s 罰 15%），並在表格中列出公式，防止口頭協議產生歧義 |</p>\n<p>| <strong>監控與報告頻率</strong> | 確保指標真的被量測、雙方都能即時掌握 | 直接寫「每 5 分鐘自動收集、每月第一個工作日以 PDF 方式寄送」；同時提供 <strong>Dashboard 連結</strong>，讓客戶自行查閱 |</p>\n<p>| <strong>例外與升級流程</strong> | 任何不可抗力或突發事件，都需要明確處理路徑 | 建立「事件分級表」(P1–P4) + 「升級聯絡人」清單，並在 SLA 中寫明 <strong>回覆時限</strong>，避免「找不到負責人」的尷尬 |</p>\n\n<p>---</p>\n\n<h2>2. 實作步驟：從需求到成稿</h2>\n\n<p>1. <strong>收集需求</strong></p>\n<ul>\n<li>召開 30 分鐘的「服務使用者」工作坊，讓業務、開發、運維三方同時列出「最關心的指標」與「容忍的風險」；</li>\n<li>用 <strong>Miro</strong> 或 <strong>Google Sheet</strong> 即時記錄，會後直接匯出成表格。</li>\n</ul>\n<p>2. <strong>制定指標</strong></p>\n<ul>\n<li>先選「業界標準」(如：99.9% 可用性、< 200ms 延遲) 再根據自家基線微調；</li>\n<li>每個指標必須配 <strong>收集方式</strong> (Prometheus、Azure Monitor…) 與 <strong>計算週期</strong>，寫在同一行，避免「指標不清」的爛坑。</li>\n</ul>\n<p>3. <strong>寫罰則公式</strong></p>\n<ul>\n<li>用 Excel/Sheets 把「違約率」與「罰金」寫成公式，然後直接貼到 SLA 表格裡；</li>\n<li>這樣客戶在看合約時，就能直接算出「如果回應時間是 4.2 秒，我要付多少」——透明度大幅提升。</li>\n</ul>\n<p>4. <strong>審核與簽署</strong></p>\n<ul>\n<li>內部 <strong>Legal</strong>、<strong>Finance</strong>、<strong>Tech Lead</strong> 必須分別在同一份文件上註記「OK」或「需修正」；</li>\n<li>使用 <strong>DocuSign</strong> 或 <strong>Adobe Sign</strong> 完成電子簽署，省去紙本往返的時間。</li>\n</ul>\n<p>---</p>\n\n<h2>3. 常見坑與避坑技巧</h2>\n\n<ul>\n<li><strong>坑 1：指標過於抽象</strong></li>\n<li>*例子*：「系統穩定」 → 無法測量。</li>\n<li><strong>解法</strong>：把抽象詞拆解成具體數值，例如「系統穩定」改為「每月故障次數 ≤ 2 次、每次故障 MTTR ≤ 30 分鐘」。</li>\n</ul>\n<ul>\n<li><strong>坑 2：罰則寫死不變</strong></li>\n<li>*例子*：只寫「違約罰 10%」但沒有根據嚴重程度調整。</li>\n<li><strong>解法</strong>：設計 <strong>分段罰款</strong>，並在 SLA 附上「罰則計算表」供雙方查驗。</li>\n</ul>\n<ul>\n<li><strong>坑 3：忽略例外情況</strong></li>\n<li>*例子*：天災、第三方服務中斷全算違約。</li>\n<li><strong>解法</strong>：在 SLA 中加入「不可抗力條款」與「第三方服務 SLA」的引用，明確說明不計入罰則的條件。</li>\n</ul>\n<ul>\n<li><strong>坑 4：報告頻率過低</strong></li>\n<li>*例子*：每季一次報告，客戶無法即時掌握服務品質。</li>\n<li><strong>解法</strong>：提供 <strong>自助式 Dashboard</strong>，同時保留 <strong>月度書面報告</strong> 作為正式紀錄。</li>\n</ul>\n<ul>\n<li><strong>坑 5：沒有定期檢視</strong></li>\n<li>*例子*：SLA 簽完後一年不變，卻因業務成長需求大幅改變。</li>\n<li><strong>解法</strong>：在 SLA 最後加入「每 12 個月檢視」條款，指定負責人與檢視流程。</li>\n</ul>\n<p>---</p>\n\n<h2>4. 小撇步：讓 SLA 更「活」的技巧</h2>\n\n<ul>\n<li><strong>使用 Markdown + Table</strong>：在 GitHub 或 Confluence 上直接以 Markdown 撰寫 SLA，版本控管、變更記錄自動化。</li>\n<li><strong>把 KPI 當成 Alert 規則</strong>：在 Prometheus 中直接把 SLA 的 KPI 設為 Alert，違約即時發 Slack/Teams 通知，雙方都能即時感知。</li>\n<li><strong>加入「服務成熟度」指標</strong>：除了基本可用性，額外加上「變更成功率」或「部署回滾次數」等，讓 SLA 不只是「運作」層面，也能衡量 <strong>持續交付</strong> 的成熟度。</li>\n<li><strong>提供「自助計算器」</strong>：使用 Google Form + Apps Script，讓客戶輸入實際指標值，即時得到罰款金額，提升透明度與信任感。</li>\n</ul>\n<p>---</p>\n\n<h2>5. 範本速覽（僅示意）</h2>\n\n<pre>\n<h1>SLA - XYZ 雲端服務</h1>\n\n<h2>1. 服務範圍</h2>\n<ul>\n<li>API 讀寫（RESTful）</li>\n<li>Web UI 監控儀表板</li>\n<li>每月 1 次系統升級（維護窗口 02:00-04:00）</li>\n</ul>\n<h2>2. KPI 與計算方式</h2>\n<p>| KPI               | 目標值          | 測量方式          | 罰則計算式 |</p>\n<p>|-------------------|----------------|-------------------|------------|</p>\n<p>| 平均回應時間      | ≤ 200 ms       | Prometheus avg   | (實測-200)/200 × 5% |</p>\n<p>| 可用性 (月)       | ≥ 99.9%        | Azure Monitor    | (99.9% - 實測) × 10% |</p>\n<p>| MTTR (故障恢復)   | ≤ 30 分鐘      | Incident Log     | (實測-30)/30 × 8%   |</p>\n\n<h2>3. 例外條款</h2>\n<ul>\n<li>天災、政府禁令、第三方雲服務大規模中斷不計入罰則。</li>\n</ul>\n<h2>4. 報告與監控</h2>\n<ul>\n<li>Dashboard: https://monitor.example.com/xyz</li>\n<li>月度報告：每月第一個工作日 PDF 送至 admin@example.com</li>\n</ul>\n<h2>5. 檢視與修訂</h2>\n<ul>\n<li>本 SLA 每 12 個月檢視一次，由技術主管與客戶代表共同簽署修訂。</li>\n</ul><pre>\n\n<p>---</p>\n\n<h2>6. 結語與行動建議</h2>\n\n<p><strong>立即把你手上的服務合約拉出來，對照本文的五大要素與避坑清單，挑出缺口並在本週內完成第一版 SLA 草稿，然後用 Markdown 上傳至版本管理系統，讓每一次變更都有痕跡可循</strong>。</p>",
       "keyword": "一個優良 SLA 文件該長什麼樣",
       "status": "published",
-      "view_count": 3,
+      "view_count": 4,
       "created_at": "2026-10-12 04:56:45",
       "updated_at": "2026-10-12 04:56:45"
     },
