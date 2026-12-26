@@ -30,6 +30,9 @@ PROVIDER_LABELS = {
     "instagram": "Instagram",
     "line": "LINE",
     "telegram": "Telegram",
+    "github": "GitHub",
+    "discord": "Discord",
+    "microsoft": "Microsoft",
 }
 
 FB_API_VERSION = "v21.0"
@@ -40,6 +43,9 @@ OAUTH_ENV = {
     "line": ("LINE_LOGIN_CHANNEL_ID", "LINE_LOGIN_CHANNEL_SECRET"),
     "facebook": ("FACEBOOK_APP_ID", "FACEBOOK_APP_SECRET"),
     "instagram": ("INSTAGRAM_APP_ID", "INSTAGRAM_APP_SECRET"),
+    "github": ("GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"),
+    "discord": ("DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET"),
+    "microsoft": ("MICROSOFT_CLIENT_ID", "MICROSOFT_CLIENT_SECRET"),
 }
 
 
@@ -58,6 +64,12 @@ def oauth_credentials(provider):
         return _cred("FACEBOOK_APP_ID", FACEBOOK_APP_ID), _cred("FACEBOOK_APP_SECRET", FACEBOOK_APP_SECRET)
     if provider == "instagram":
         return _cred("INSTAGRAM_APP_ID", INSTAGRAM_APP_ID), _cred("INSTAGRAM_APP_SECRET", INSTAGRAM_APP_SECRET)
+    if provider == "github":
+        return _cred("GITHUB_CLIENT_ID", ""), _cred("GITHUB_CLIENT_SECRET", "")
+    if provider == "discord":
+        return _cred("DISCORD_CLIENT_ID", ""), _cred("DISCORD_CLIENT_SECRET", "")
+    if provider == "microsoft":
+        return _cred("MICROSOFT_CLIENT_ID", ""), _cred("MICROSOFT_CLIENT_SECRET", "")
     return "", ""
 
 
@@ -86,7 +98,8 @@ def is_configured(provider):
 
 
 def configured_providers():
-    return [p for p in ("google", "facebook", "instagram", "line", "telegram") if is_configured(p)]
+    return [p for p in ("google", "line", "github", "discord", "microsoft",
+                        "facebook", "instagram", "telegram") if is_configured(p)]
 
 
 def callback_uri(provider):
@@ -171,6 +184,33 @@ def authorize_url(provider, next_path=None, redirect_uri=None):
             "state": state["state"],
         }
         url = "https://access.line.me/oauth2/v2.1/authorize?" + urllib.parse.urlencode(params)
+    elif provider == "github":
+        params = {
+            "client_id": cid,
+            "redirect_uri": cb,
+            "scope": "read:user user:email",
+            "state": state["state"],
+        }
+        url = "https://github.com/login/oauth/authorize?" + urllib.parse.urlencode(params)
+    elif provider == "discord":
+        params = {
+            "client_id": cid,
+            "redirect_uri": cb,
+            "response_type": "code",
+            "scope": "identify email",
+            "state": state["state"],
+        }
+        url = "https://discord.com/oauth2/authorize?" + urllib.parse.urlencode(params)
+    elif provider == "microsoft":
+        params = {
+            "client_id": cid,
+            "redirect_uri": cb,
+            "response_type": "code",
+            "scope": "openid profile email User.Read",
+            "response_mode": "query",
+            "state": state["state"],
+        }
+        url = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?" + urllib.parse.urlencode(params)
     else:
         raise ValueError(f"不支援的登入方式: {provider}")
     return url, state
@@ -181,10 +221,14 @@ def _token_exchange(provider, code, token_url, data, redirect_uri=None):
     data["code"] = code
     data["redirect_uri"] = redirect_uri or callback_uri(provider)
     data["grant_type"] = "authorization_code"
-    resp = requests.post(token_url, data=data, timeout=20)
+    resp = requests.post(token_url, data=data,
+                         headers={"Accept": "application/json"}, timeout=20)
     if resp.status_code != 200:
         raise RuntimeError(f"Token 交換失敗 ({provider}): {resp.status_code} {resp.text[:200]}")
-    return resp.json()
+    try:
+        return resp.json()
+    except ValueError:
+        return {k: v[0] for k, v in urllib.parse.parse_qs(resp.text).items()}
 
 
 def exchange_and_profile(provider, code, redirect_uri=None):
@@ -249,6 +293,59 @@ def exchange_and_profile(provider, code, redirect_uri=None):
         return {"provider_id": str(u.get("id") or ig_user_id),
                 "name": u.get("username") or "Instagram 使用者",
                 "email": "", "avatar": u.get("profile_picture_url") or ""}
+    if provider == "github":
+        tokens = _token_exchange("github", code, "https://github.com/login/oauth/access_token", {
+            "client_id": cid,
+            "client_secret": csec,
+        }, redirect_uri=redirect_uri)
+        token = tokens.get("access_token")
+        if not token:
+            raise RuntimeError("GitHub 未回傳 access_token")
+        headers = {"Authorization": f"Bearer {token}",
+                   "Accept": "application/vnd.github+json"}
+        resp = requests.get("https://api.github.com/user", headers=headers, timeout=20)
+        resp.raise_for_status()
+        u = resp.json()
+        email = (u.get("email") or "").lower()
+        if not email:
+            emails = requests.get("https://api.github.com/user/emails", headers=headers, timeout=20)
+            if emails.status_code == 200:
+                for row in emails.json():
+                    if row.get("primary") and row.get("verified"):
+                        email = (row.get("email") or "").lower()
+                        break
+        return {"provider_id": str(u["id"]),
+                "name": u.get("name") or u.get("login") or "",
+                "email": email, "avatar": u.get("avatar_url") or ""}
+    if provider == "discord":
+        tokens = _token_exchange("discord", code, "https://discord.com/api/oauth2/token", {
+            "client_id": cid,
+            "client_secret": csec,
+        }, redirect_uri=redirect_uri)
+        resp = requests.get("https://discord.com/api/users/@me",
+                            headers={"Authorization": f"Bearer {tokens['access_token']}"}, timeout=20)
+        resp.raise_for_status()
+        u = resp.json()
+        avatar = ""
+        if u.get("avatar"):
+            avatar = f"https://cdn.discordapp.com/avatars/{u['id']}/{u['avatar']}.png"
+        return {"provider_id": str(u["id"]),
+                "name": u.get("global_name") or u.get("username") or "",
+                "email": (u.get("email") or "").lower(), "avatar": avatar}
+    if provider == "microsoft":
+        tokens = _token_exchange("microsoft", code,
+                                 "https://login.microsoftonline.com/common/oauth2/v2.0/token", {
+            "client_id": cid,
+            "client_secret": csec,
+        }, redirect_uri=redirect_uri)
+        resp = requests.get("https://graph.microsoft.com/v1.0/me",
+                            headers={"Authorization": f"Bearer {tokens['access_token']}"}, timeout=20)
+        resp.raise_for_status()
+        u = resp.json()
+        return {"provider_id": str(u["id"]),
+                "name": u.get("displayName") or "",
+                "email": (u.get("mail") or u.get("userPrincipalName") or "").lower(),
+                "avatar": ""}
     raise ValueError(f"不支援的登入方式: {provider}")
 
 

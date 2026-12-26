@@ -1674,26 +1674,19 @@ def backup_database(request: Request):
 
 @app.get("/api/config")
 def client_config():
-    google_ready = is_configured("google")
-    line_ready = is_configured("line")
+    oauth_providers = {}
+    for p in ("google", "line", "github", "discord", "microsoft"):
+        oauth_providers[p] = {
+            "enabled": is_configured(p),
+            "login": f"/api/auth/{p}/login",
+            "callback": f"/api/auth/{p}/callback",
+            "missing_env": missing_oauth_env(p),
+        }
     return {
         "google_client_id": oauth_credentials("google")[0],
-        "google_login_enabled": google_ready,
-        "line_login_enabled": line_ready,
-        "oauth_providers": {
-            "google": {
-                "enabled": google_ready,
-                "login": "/api/auth/google/login",
-                "callback": "/api/auth/google/callback",
-                "missing_env": missing_oauth_env("google"),
-            },
-            "line": {
-                "enabled": line_ready,
-                "login": "/api/auth/line/login",
-                "callback": "/api/auth/line/callback",
-                "missing_env": missing_oauth_env("line"),
-            },
-        },
+        "google_login_enabled": oauth_providers["google"]["enabled"],
+        "line_login_enabled": oauth_providers["line"]["enabled"],
+        "oauth_providers": oauth_providers,
     }
 
 
@@ -2137,13 +2130,85 @@ def novel_create(data: NovelCreateRequest, request: Request):
     return {"status": "ok", "novel_id": cid, "title": data.title}
 
 
+def _auth_status_inventory(base: str) -> list:
+    """唯讀登入平台盤點；永不回傳 Client Secret / Access Token / Session Token。"""
+    oauth = {
+        "google": "Google Identity Services",
+        "line": "LINE Login",
+        "github": "GitHub OAuth App",
+        "discord": "Discord Developer Application",
+        "microsoft": "Microsoft Entra ID",
+        "facebook": "Facebook Login",
+        "instagram": "Instagram Basic Display",
+    }
+    notes = {
+        "google": "免費；需於 Google Cloud Console 建立 OAuth Client 並登記回呼 URI",
+        "line": "免費；需建立 LINE Login Channel",
+        "github": "免費；需建立 OAuth App",
+        "discord": "免費；需建立 Developer Application",
+        "microsoft": "免費；需建立 App Registration（個人與組織帳號可用 common tenant）",
+        "facebook": "免費；需建立 Meta App",
+        "instagram": "僅 Basic Display，不建議作一般會員登入",
+    }
+    items = []
+    for p, official in oauth.items():
+        ready = is_configured(p)
+        has_route = p in ("google", "line", "github", "discord", "microsoft")
+        items.append({
+            "provider": p,
+            "official_name": official,
+            "supported": has_route,
+            "free_status": "FREE" if p != "instagram" else "NOT_RECOMMENDED",
+            "enabled": ready and has_route,
+            "configured": ready,
+            "callback_status": f"{base}/api/auth/{p}/callback" if has_route else f"{base}/api/auth/oauth/{p}/callback",
+            "test_status": "CREDENTIALS_CONFIGURED" if ready and has_route else ("CODE_COMPLETE" if has_route else "NOT_SUPPORTED"),
+            "missing_credentials": missing_oauth_env(p),
+            "login_url": f"{base}/api/auth/{p}/login" if has_route else f"{base}/api/auth/oauth/{p}/authorize",
+            "usage_limit": "依各平台免費方案政策，無本站額外收費",
+            "restrictions": notes[p],
+            "last_error": "",
+        })
+    items.append({
+        "provider": "telegram",
+        "official_name": "Telegram Login Widget",
+        "supported": True,
+        "free_status": "FREE",
+        "enabled": is_configured("telegram"),
+        "configured": is_configured("telegram"),
+        "callback_status": f"{base}/api/auth/telegram/callback",
+        "test_status": "CREDENTIALS_CONFIGURED" if is_configured("telegram") else "CODE_COMPLETE",
+        "missing_credentials": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_BOT_USERNAME"],
+        "login_url": f"{base}/api/auth/telegram/start",
+        "usage_limit": "免費",
+        "restrictions": "需設定 Bot 與網域",
+        "last_error": "",
+    })
+    items.append({
+        "provider": "email_password",
+        "official_name": "Email / Password",
+        "supported": True,
+        "free_status": "FREE",
+        "enabled": True,
+        "configured": True,
+        "callback_status": "",
+        "test_status": "CODE_COMPLETE",
+        "missing_credentials": [],
+        "login_url": f"{base}/api/auth/register",
+        "usage_limit": "無",
+        "restrictions": "無第三方憑證需求",
+        "last_error": "",
+    })
+    return items
+
+
 @app.get("/api/auth/providers")
 def auth_providers(request: Request):
     base = str(request.base_url).rstrip("/")
     providers = []
     for p in configured_providers():
         item = {"id": p, "name": PROVIDER_LABELS[p], "authorize_url": f"{base}/api/auth/oauth/{p}/authorize"}
-        if p in ("google", "line"):
+        if p in ("google", "line", "github", "discord", "microsoft"):
             item["authorize_url"] = f"{base}/api/auth/{p}/login"
             item["callback_url"] = f"{base}/api/auth/{p}/callback"
         if p == "telegram":
@@ -2151,6 +2216,7 @@ def auth_providers(request: Request):
         providers.append(item)
     return {
         "providers": providers,
+        "status": _auth_status_inventory(base),
         "email_password": True,
         "phone": {
             "enabled": phone_auth.is_configured(),
@@ -2227,8 +2293,12 @@ def _set_token_cookie(resp, token, request, max_age=86400 * 90):
     return resp
 
 
-OAUTH_PROVIDERS = ("google", "facebook", "instagram", "line")
-OAUTH_LABELS = {"google": "Google", "line": "LINE"}
+OAUTH_PROVIDERS = ("google", "line", "github", "discord", "microsoft", "facebook", "instagram")
+OAUTH_LABELS = {
+    "google": "Google", "line": "LINE", "github": "GitHub",
+    "discord": "Discord", "microsoft": "Microsoft",
+    "facebook": "Facebook", "instagram": "Instagram",
+}
 
 
 def _oauth_unavailable(provider: str):
@@ -2324,10 +2394,31 @@ def line_callback(request: Request, code: str = "", state: str = "", error: str 
                                 callback_path="/api/auth/line/callback", require_env_503=True)
 
 
+OAUTH_LINKABLE = ("google", "line", "github", "discord", "microsoft")
+
+
+@app.get("/api/auth/{provider}/login")
+def oauth_provider_login(provider: str, request: Request, next: str = ""):
+    """GitHub / Discord / Microsoft 等免費 OAuth2 登入入口。"""
+    if provider not in OAUTH_LINKABLE:
+        raise HTTPException(404, "此登入方式尚未設定")
+    return _oauth_authorize_impl(provider, request, next,
+                                 callback_path=f"/api/auth/{provider}/callback", require_env_503=True)
+
+
+@app.get("/api/auth/{provider}/callback")
+def oauth_provider_callback(provider: str, request: Request, code: str = "",
+                            state: str = "", error: str = ""):
+    if provider not in OAUTH_LINKABLE:
+        raise HTTPException(404, "此登入方式尚未設定")
+    return _oauth_callback_impl(provider, request, code, state, error,
+                                callback_path=f"/api/auth/{provider}/callback", require_env_503=True)
+
+
 @app.get("/api/auth/{provider}/link")
 def oauth_link_start(provider: str, request: Request, next: str = ""):
-    """已登入使用者明確綁定 Google / LINE 身分（OAuth 所有權驗證）。"""
-    if provider not in ("google", "line"):
+    """已登入使用者明確綁定社群身分（OAuth 所有權驗證）。"""
+    if provider not in OAUTH_LINKABLE:
         raise HTTPException(404, "此登入方式不支援綁定")
     if not _current_user(request):
         raise HTTPException(401, "請先登入後再綁定社群帳號")

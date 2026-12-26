@@ -202,8 +202,10 @@ input:focus{border-color:#f59e0b}
   var OFFLINE_MSG = '此登入方式尚未啟用，請改用 Email 註冊或登入';
   var oauthConfig = {};
 
+  var OAUTH2_IDS = ['google', 'line', 'github', 'discord', 'microsoft'];
+
   function oauthEnabled(id) {
-    if (id === 'google' || id === 'line') {
+    if (OAUTH2_IDS.indexOf(id) >= 0) {
       var c = oauthConfig[id];
       return !!(c && c.enabled);
     }
@@ -219,14 +221,17 @@ input:focus{border-color:#f59e0b}
 
   function renderButtons(providers) {
     var box = document.getElementById('social-btns');
-    var icons = { google: 'G', facebook: 'f', line: 'L', telegram: '✈' };
-    var labels = { google: '使用 Google 登入', line: '使用 LINE 登入', telegram: '使用 Telegram 登入',
-                   facebook: '使用 Facebook 登入' };
-    var classes = { google: 'btn-google', line: 'btn-line', telegram: 'btn-telegram',
-                    facebook: 'btn-facebook' };
+    var icons = { google: 'G', line: 'L', github: 'GH', discord: 'D', microsoft: 'M',
+                  facebook: 'f', telegram: '✈' };
+    var labels = { google: '使用 Google 登入', line: '使用 LINE 登入', github: '使用 GitHub 登入',
+                   discord: '使用 Discord 登入', microsoft: '使用 Microsoft 登入',
+                   telegram: '使用 Telegram 登入', facebook: '使用 Facebook 登入' };
+    var classes = { google: 'btn-google', line: 'btn-line', github: 'btn-github',
+                    discord: 'btn-discord', microsoft: 'btn-microsoft',
+                    telegram: 'btn-telegram', facebook: 'btn-facebook' };
     var byId = {};
     providers.forEach(function (p) { byId[p.id] = p; });
-    var order = ['google', 'line', 'telegram'];
+    var order = ['google', 'line', 'github', 'discord', 'microsoft', 'telegram'];
     providers.forEach(function (p) {
       if (order.indexOf(p.id) < 0 && labels[p.id]) order.push(p.id);
     });
