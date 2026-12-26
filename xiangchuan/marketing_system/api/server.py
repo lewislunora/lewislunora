@@ -86,17 +86,33 @@ _BACKUP_PATHS = ("/data/db_backup.json", "/data/test_backup.json")
 
 @app.middleware("http")
 async def _guard_backup_downloads(request: Request, call_next):
-    """備份檔預設不公開。
+    """備份檔一律不公開：必須有 BACKUP_PULL_TOKEN，無效回 401。
 
-    設定 BACKUP_PULL_TOKEN 後，只有帶正確 X-Backup-Token 的請求（GitHub
-    Actions 備份 job）能下載；未設定時仍允許讀取，但檔案本身已只含公開內容。
+    同時攔截明文敏感表：未設 BACKUP_SECRET 時绝不允许匯出，
+    即使舊備份檔殘留 users / contacts / accounts 也不會被送出。
     """
     if request.url.path.rstrip("/").lower() in _BACKUP_PATHS:
-        expected = os.getenv("BACKUP_PULL_TOKEN", "")
-        if expected:
-            got = request.headers.get("x-backup-token", "")
-            if not hmac.compare_digest(got, expected):
-                return JSONResponse({"detail": "Not found"}, status_code=404)
+        expected = os.getenv("BACKUP_PULL_TOKEN", "").strip()
+        got = request.headers.get("x-backup-token", "")
+        if not expected or not hmac.compare_digest(got, expected):
+            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+        from ..database import PRIVATE_BACKUP_TABLES
+
+        try:
+            payload = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
+        except FileNotFoundError:
+            return await call_next(request)
+        except (ValueError, OSError) as exc:
+            logger.warning("backup inspect failed: %s", type(exc).__name__)
+            return JSONResponse({"detail": "Backup unavailable"}, status_code=503)
+        if isinstance(payload, dict):
+            exposed = sorted(set(payload) & set(PRIVATE_BACKUP_TABLES))
+            if exposed:
+                logger.error("backup blocked: plaintext sensitive tables %s", exposed)
+                return JSONResponse(
+                    {"detail": "Backup blocked: sensitive tables require BACKUP_SECRET"},
+                    status_code=403,
+                )
     return await call_next(request)
 
 
