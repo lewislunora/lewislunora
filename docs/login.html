@@ -243,19 +243,43 @@ input:focus{border-color:#f59e0b}
     });
   }
 
+  function readJsonSafe(r) {
+    return r.text().then(function (t) {
+      try { return t ? JSON.parse(t) : {}; } catch (e) { return {}; }
+    });
+  }
+  function friendlyAuthError(d, status, isReg) {
+    var detail = d && (d.detail || d.message || d.error);
+    if (typeof detail === 'string' && detail.trim()) return detail.trim();
+    if (status === 409) return '此 Email 已經註冊過，請直接登入或改用其他 Email。';
+    if (status === 400) return isReg ? '註冊資料有誤，請確認 Email 格式與密碼（至少 4 碼）。' : '登入資料有誤，請確認後再試。';
+    if (status === 401) return 'Email 或密碼錯誤，請再試一次。';
+    if (status >= 500) return '伺服器暫時忙碌，請稍後再試。';
+    return isReg ? '註冊失敗，請稍後再試。' : '登入失敗，請稍後再試。';
+  }
+  function busy(on) {
+    var btn = document.getElementById('btn-submit');
+    btn.disabled = !!on;
+    btn.textContent = on ? '處理中…' : (regMode ? '註冊並登入' : '登入');
+  }
+
   document.getElementById('btn-submit').addEventListener('click', function () {
-    var email = regMode ? document.getElementById('reg-email').value : emailInput.value;
+    var email = (regMode ? document.getElementById('reg-email').value : emailInput.value || '').trim();
     var pass = regMode ? document.getElementById('reg-pass').value : document.getElementById('login-pass').value;
     if (!email || !pass) { showMsg('請填寫 Email 與密碼', false); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showMsg('Email 格式不正確，請檢查後再試。', false); return; }
+    if (regMode && pass.length < 4) { showMsg('密碼至少需要 4 個字元。', false); return; }
     var endpoint = Auth.API_ORIGIN + (regMode ? '/api/auth/register' : '/api/auth/login');
+    busy(true);
     fetch(endpoint, {
       method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, password: pass })
-    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    }).then(function (r) { return readJsonSafe(r).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function (r) {
-        if (r.ok && r.d.token) setToken(r.d.token);
-        else showMsg((r.d && r.d.detail) || (regMode ? '註冊失敗' : '登入失敗'), false);
-      }).catch(function () { showMsg('無法連線伺服器', false); });
+        if (r.ok && r.d && r.d.token) { showMsg(regMode ? '註冊成功，正在登入…' : '登入成功！', true); setToken(r.d.token); return; }
+        showMsg(friendlyAuthError(r.d, r.status, regMode), false);
+      }).catch(function () { showMsg('無法連線伺服器，請檢查網路後再試。', false); })
+      .finally(function () { busy(false); });
   });
 
   emailInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('btn-submit').click(); });
