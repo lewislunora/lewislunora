@@ -199,24 +199,49 @@ input:focus{border-color:#f59e0b}
     window.location.href = Auth.API_ORIGIN + '/api/auth/set-cookie?token=' + encodeURIComponent(token) + '&next=' + encodeURIComponent(next);
   }
 
+  var OFFLINE_MSG = '此登入方式尚未啟用，請改用 Email 註冊或登入';
+  var oauthConfig = {};
+
+  function oauthEnabled(id) {
+    if (id === 'google' || id === 'line') {
+      var c = oauthConfig[id];
+      return !!(c && c.enabled);
+    }
+    return true;
+  }
+
+  function goOAuth(provider, authorizeUrl) {
+    if (!oauthEnabled(provider)) { showMsg(OFFLINE_MSG, false); return; }
+    var url = authorizeUrl || (Auth.API_ORIGIN + '/api/auth/' + provider + '/login');
+    var sep = url.indexOf('?') >= 0 ? '&' : '?';
+    window.location.href = url + sep + 'next=' + encodeURIComponent(next);
+  }
+
   function renderButtons(providers) {
     var box = document.getElementById('social-btns');
-    var icons = { google: 'G', facebook: 'f', instagram: 'IG', line: 'L', telegram: '✈' };
-    var labels = { google: '使用 Google 登入', facebook: '使用 Facebook 登入', instagram: '使用 Instagram 登入', line: '使用 LINE 登入', telegram: '使用 Telegram 登入' };
-    var classes = { google: 'btn-google', facebook: 'btn-facebook', instagram: 'btn-instagram', line: 'btn-line', telegram: 'btn-telegram' };
-    box.innerHTML = '';
-    if (!providers.length) {
-      box.innerHTML = '<div class="hint">社群登入尚未設定（請在後端設定 client id/secret 並填入環境變數）</div>';
-      return;
-    }
+    var icons = { google: 'G', facebook: 'f', line: 'L', telegram: '✈' };
+    var labels = { google: '使用 Google 登入', line: '使用 LINE 登入', telegram: '使用 Telegram 登入',
+                   facebook: '使用 Facebook 登入' };
+    var classes = { google: 'btn-google', line: 'btn-line', telegram: 'btn-telegram',
+                    facebook: 'btn-facebook' };
+    var byId = {};
+    providers.forEach(function (p) { byId[p.id] = p; });
+    var order = ['google', 'line', 'telegram'];
     providers.forEach(function (p) {
-      var a = document.createElement('a');
-      var sep = p.authorize_url.indexOf('?') >= 0 ? '&' : '?';
-      var base = /^https?:/i.test(p.authorize_url) ? '' : Auth.API_ORIGIN;
-      a.href = base + p.authorize_url + sep + 'next=' + encodeURIComponent(next);
-      a.className = 'btn ' + (classes[p.id] || '');
-      a.innerHTML = '<span class="ic">' + (icons[p.id] || '·') + '</span>' + (labels[p.id] || p.name);
-      box.appendChild(a);
+      if (order.indexOf(p.id) < 0 && labels[p.id]) order.push(p.id);
+    });
+    box.innerHTML = '';
+    order.forEach(function (id) {
+      var p = byId[id] || {};
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-oauth-' + id;
+      btn.setAttribute('data-provider', id);
+      btn.setAttribute('data-enabled', oauthEnabled(id) ? 'true' : 'false');
+      btn.className = 'btn ' + (classes[id] || '');
+      btn.innerHTML = '<span class="ic">' + (icons[id] || '·') + '</span>' + (labels[id] || p.name || id);
+      btn.addEventListener('click', function () { goOAuth(id, p.authorize_url); });
+      box.appendChild(btn);
     });
   }
 
@@ -243,19 +268,43 @@ input:focus{border-color:#f59e0b}
     });
   }
 
+  function readJsonSafe(r) {
+    return r.text().then(function (t) {
+      try { return t ? JSON.parse(t) : {}; } catch (e) { return {}; }
+    });
+  }
+  function friendlyAuthError(d, status, isReg) {
+    var detail = d && (d.detail || d.message || d.error);
+    if (typeof detail === 'string' && detail.trim()) return detail.trim();
+    if (status === 409) return '此 Email 已經註冊過，請直接登入或改用其他 Email。';
+    if (status === 400) return isReg ? '註冊資料有誤，請確認 Email 格式與密碼（至少 4 碼）。' : '登入資料有誤，請確認後再試。';
+    if (status === 401) return 'Email 或密碼錯誤，請再試一次。';
+    if (status >= 500) return '伺服器暫時忙碌，請稍後再試。';
+    return isReg ? '註冊失敗，請稍後再試。' : '登入失敗，請稍後再試。';
+  }
+  function busy(on) {
+    var btn = document.getElementById('btn-submit');
+    btn.disabled = !!on;
+    btn.textContent = on ? '處理中…' : (regMode ? '註冊並登入' : '登入');
+  }
+
   document.getElementById('btn-submit').addEventListener('click', function () {
-    var email = regMode ? document.getElementById('reg-email').value : emailInput.value;
+    var email = (regMode ? document.getElementById('reg-email').value : emailInput.value || '').trim();
     var pass = regMode ? document.getElementById('reg-pass').value : document.getElementById('login-pass').value;
     if (!email || !pass) { showMsg('請填寫 Email 與密碼', false); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showMsg('Email 格式不正確，請檢查後再試。', false); return; }
+    if (regMode && pass.length < 4) { showMsg('密碼至少需要 4 個字元。', false); return; }
     var endpoint = Auth.API_ORIGIN + (regMode ? '/api/auth/register' : '/api/auth/login');
+    busy(true);
     fetch(endpoint, {
       method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, password: pass })
-    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    }).then(function (r) { return readJsonSafe(r).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function (r) {
-        if (r.ok && r.d.token) setToken(r.d.token);
-        else showMsg((r.d && r.d.detail) || (regMode ? '註冊失敗' : '登入失敗'), false);
-      }).catch(function () { showMsg('無法連線伺服器', false); });
+        if (r.ok && r.d && r.d.token) { showMsg(regMode ? '註冊成功，正在登入…' : '登入成功！', true); setToken(r.d.token); return; }
+        showMsg(friendlyAuthError(r.d, r.status, regMode), false);
+      }).catch(function () { showMsg('無法連線伺服器，請檢查網路後再試。', false); })
+      .finally(function () { busy(false); });
   });
 
   emailInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('btn-submit').click(); });
@@ -306,7 +355,21 @@ input:focus{border-color:#f59e0b}
     });
   });
 
-  Auth.providers().then(renderButtons);
+  fetch(Auth.API_ORIGIN + '/api/config', { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .catch(function () { return {}; })
+    .then(function (cfg) {
+      oauthConfig = cfg.oauth_providers || {};
+      if (typeof cfg.google_login_enabled === 'boolean') {
+        oauthConfig.google = Object.assign({}, oauthConfig.google, { enabled: cfg.google_login_enabled });
+      }
+      if (typeof cfg.line_login_enabled === 'boolean') {
+        oauthConfig.line = Object.assign({}, oauthConfig.line, { enabled: cfg.line_login_enabled });
+      }
+      return Auth.providers();
+    })
+    .then(renderButtons)
+    .catch(function () { renderButtons([]); });
   Auth.phoneConfig().then(function (c) {
     if (!c.enabled) document.getElementById('btn-mode-switch').style.display = 'none';
   });
@@ -318,7 +381,10 @@ input:focus{border-color:#f59e0b}
     }
   });
   Auth.updateAuthUI();
-  if (params.get('ok')) showMsg('登入成功！', true);
+  if (params.get('linked')) showMsg('社群帳號已綁定！', true);
+  else if (params.get('link_candidate')) showMsg('此 Email 已使用其他方式註冊；若為同一人，請先登入原帳號後再明確綁定此社群身分。', false);
+  else if (params.get('error')) showMsg('登入失敗或授權逾時，請重試。', false);
+  else if (params.get('ok')) showMsg('登入成功！', true);
 })();
 </script>
 <script src="analytics-beacon.js" defer></script>
