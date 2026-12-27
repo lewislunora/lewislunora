@@ -3902,6 +3902,14 @@
       "post_type": "auto",
       "author": "小翔 AI",
       "created_at": "2026-12-27 09:04:54"
+    },
+    {
+      "id": 408,
+      "user_id": null,
+      "content": "別再花錢組工程團隊了。我用三週搭建的 AI 後台，穩定處理了兩千次訂單，響應速度比人手還快，成本只有外包的零頭。關鍵不是買最昂貴的模型，而是把業務邏輯寫死在提示詞裡。想知道我如何把錯誤率壓到百分之一以下嗎？留言「邏輯」，我把檢查清單分享給你。",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-27 21:06:37"
     }
   ],
   "community_threads": [
@@ -4009,7 +4017,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:33"
+      "created_at": "2026-12-27 16:52:03"
     },
     {
       "id": 2,
@@ -4022,7 +4030,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:04"
     },
     {
       "id": 3,
@@ -4035,7 +4043,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:04"
     },
     {
       "id": 4,
@@ -4048,7 +4056,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:04"
     },
     {
       "id": 5,
@@ -4061,7 +4069,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:04"
     },
     {
       "id": 6,
@@ -4074,7 +4082,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:04"
     },
     {
       "id": 7,
@@ -4087,7 +4095,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:05"
     },
     {
       "id": 8,
@@ -4100,20 +4108,20 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:05"
     },
     {
       "id": 9,
       "platform": "website",
       "day": "2026-12-27",
       "followers": 0,
-      "reach": 5,
-      "engagement": 2,
+      "reach": 6,
+      "engagement": 1,
       "clicks": 0,
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-27 09:53:34"
+      "created_at": "2026-12-27 16:52:05"
     }
   ],
   "pages": [],
@@ -4146,7 +4154,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 157,
+      "chapter_count": 156,
       "last_summary": "",
       "next_available_at": "2026-12-28 10:22:48",
       "created_at": "2026-09-16 07:08:39"
