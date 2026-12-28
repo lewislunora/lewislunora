@@ -106,16 +106,33 @@ def callback_uri(provider):
     return f"{BASE_URL}/api/auth/oauth/{provider}/callback"
 
 
-ALLOWED_NEXT_PREFIXES = ("https://lewislunora.github.io", "https://lewislunora.onrender.com", "http://localhost")
+# 回跳白名單用「精確 host」比對，不用字首比對（避免 github.io.evil.com / github.io@evil.com）
+ALLOWED_NEXT_HOSTS = {
+    "lewislunora.github.io": ("https",),
+    "lewislunora.onrender.com": ("https",),
+    "localhost": ("http", "https"),
+    "127.0.0.1": ("http", "https"),
+    "testserver": ("http", "https"),
+}
 
 
 def _allowed_next(path):
     """允許站內路徑或本站 / GH Pages 完整網址，避免開放轉址。"""
-    if not path or path.startswith("//"):
+    if not path or path.startswith("//") or "\\" in path or "\r" in path or "\n" in path:
         return False
     if path.startswith("/"):
         return True
-    return any(path.startswith(p) for p in ALLOWED_NEXT_PREFIXES)
+    parts = urllib.parse.urlsplit(path)
+    schemes = ALLOWED_NEXT_HOSTS.get((parts.hostname or "").lower())
+    if not schemes or parts.scheme.lower() not in schemes or "@" in parts.netloc:
+        return False
+    try:
+        port = parts.port
+    except ValueError:
+        return False
+    if parts.hostname in ("localhost", "127.0.0.1", "testserver"):
+        return True
+    return parts.scheme.lower() == "https" and port in (None, 443)
 
 
 def _csrf_state(next_path):

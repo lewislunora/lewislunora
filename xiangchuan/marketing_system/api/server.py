@@ -7,6 +7,7 @@ import secrets
 import threading
 import time
 import logging
+import urllib.parse
 from datetime import datetime, timedelta
 from fastapi import FastAPI, HTTPException, Request, UploadFile, File, Form
 from fastapi.responses import HTMLResponse, JSONResponse, Response, RedirectResponse
@@ -40,7 +41,7 @@ from ..services import platform_webhooks, content_guard
 from ..services.social_auth import (
     is_configured, configured_providers, authorize_url, exchange_and_profile,
     verify_telegram, encode_next, decode_next, PROVIDER_LABELS, TELEGRAM_BOT_USERNAME,
-    missing_oauth_env, OAUTH_ENV, oauth_credentials,
+    missing_oauth_env, OAUTH_ENV, oauth_credentials, _allowed_next,
 )
 from ..services.openclaw_agent import (
     _handle_command as openclaw_handle,
@@ -1687,6 +1688,10 @@ def client_config():
         "google_login_enabled": oauth_providers["google"]["enabled"],
         "line_login_enabled": oauth_providers["line"]["enabled"],
         "oauth_providers": oauth_providers,
+        "general_login_excluded": [
+            {"provider": "instagram", "reason": "Basic Display 不適合作通用會員登入"},
+            {"provider": "facebook", "reason": "非主登入平台，僅保留舊版 API 相容"},
+        ],
     }
 
 
@@ -2130,93 +2135,168 @@ def novel_create(data: NovelCreateRequest, request: Request):
     return {"status": "ok", "novel_id": cid, "title": data.title}
 
 
-def _auth_status_inventory(base: str) -> list:
-    """唯讀登入平台盤點；永不回傳 Client Secret / Access Token / Session Token。"""
-    oauth = {
-        "google": "Google Identity Services",
-        "line": "LINE Login",
-        "github": "GitHub OAuth App",
-        "discord": "Discord Developer Application",
-        "microsoft": "Microsoft Entra ID",
-        "facebook": "Facebook Login",
-        "instagram": "Instagram Basic Display",
+def _public_base(request: Request) -> str:
+    """OAuth callback / 跨站 Cookie 使用的對外基底網址。
+
+    Render 反向代理有時讓 uvicorn 只看到 http；以 BASE_URL 覆蓋正式網域，
+    確保平台登記的 redirect_uri 與 SameSite=None; Secure Cookie 一致。
+    """
+    base = str(request.base_url).rstrip("/")
+    configured = (os.getenv("BASE_URL") or "").strip().rstrip("/")
+    host = (request.headers.get("host") or "").split(":")[0].lower()
+    if configured.startswith("https://") and host in ("lewislunora.onrender.com", "lewislunora.github.io"):
+        if urllib.parse.urlsplit(configured).hostname == host:
+            return configured
+    return base
+
+
+def _secure_request(request: Request) -> bool:
+    return _public_base(request).startswith("https://") or str(request.base_url).startswith("https://")
+
+
+def _safe_next(next_path: str, request: Request) -> str:
+    """允許站內路徑或本站 / GH Pages 完整網址，避免開放轉址。"""
+    if not next_path or not _allowed_next(next_path):
+        return ""
+    if next_path.startswith("/"):
+        return "" if next_path.startswith("//") else next_path
+    base_host = urllib.parse.urlsplit(str(request.base_url)).hostname or ""
+    parts = urllib.parse.urlsplit(next_path)
+    if parts.hostname == base_host or parts.hostname in ("lewislunora.github.io", "lewislunora.onrender.com"):
+        return next_path
+    return ""
+
+
+# 通用登入主平台（不含 Instagram / Facebook；舊版 /api/auth/oauth/* 仍保留相容）
+PRIMARY_LOGIN_PROVIDERS = ("google", "line", "telegram", "github", "discord", "microsoft")
+PRIMARY_LOGIN_PATHS = {
+    "google": ("/api/auth/google/login", "/api/auth/google/callback"),
+    "line": ("/api/auth/line/login", "/api/auth/line/callback"),
+    "telegram": ("/api/auth/telegram/start", "/api/auth/telegram/callback"),
+    "github": ("/api/auth/github/login", "/api/auth/github/callback"),
+    "discord": ("/api/auth/discord/login", "/api/auth/discord/callback"),
+    "microsoft": ("/api/auth/microsoft/login", "/api/auth/microsoft/callback"),
+}
+PRIMARY_LOGIN_LABELS = {
+    "google": "Google Identity Services",
+    "line": "LINE Login",
+    "telegram": "Telegram Login Widget",
+    "github": "GitHub OAuth App",
+    "discord": "Discord Developer Application",
+    "microsoft": "Microsoft Entra ID",
+    "email_password": "Email / Password",
+}
+PRIMARY_LOGIN_NOTES = {
+    "google": "免費；需於 Google Cloud Console 建立 OAuth Client 並登記回呼 URI",
+    "line": "免費；需建立 LINE Login Channel",
+    "telegram": "免費；需設定 Bot 與網域",
+    "github": "免費；需建立 OAuth App",
+    "discord": "免費；需建立 Developer Application",
+    "microsoft": "免費；需建立 App Registration（個人與組織帳號可用 common tenant）",
+    "email_password": "無第三方憑證需求",
+}
+GENERAL_LOGIN_EXCLUDED = (
+    {"provider": "instagram", "reason": "Basic Display 不適合作通用會員登入"},
+    {"provider": "facebook", "reason": "非主登入平台，僅保留舊版 API 相容"},
+)
+
+# 最近錯誤只存固定 generic 訊息，絕不存原始 exception / token / secret
+_OAUTH_ALLOWED_ERRORS = {
+    "NOT_CONFIGURED": "平台憑證尚未設定",
+    "DENIED": "使用者取消授權或平台拒絕",
+    "INVALID_STATE": "登入失敗或授權逾時，請重試",
+    "EXCHANGE_FAILED": "取得帳號資料失敗，請稍後再試",
+    "LINK_CONFLICT": "此社群身分已綁定其他帳號，無法重複綁定",
+    "LOGIN_REQUIRED": "請先登入後再綁定社群帳號",
+}
+_oauth_last_errors = {}
+
+
+def _redact_secrets(text: str) -> str:
+    """縱深防禦：把任何目前設定中的憑證值從字串中遮罩掉。"""
+    out = text or ""
+    for provider in OAUTH_ENV:
+        for value in oauth_credentials(provider):
+            if value and len(value) >= 4:
+                out = out.replace(value, "[REDACTED]")
+    from ..services.social_auth import _cred, TELEGRAM_BOT_TOKEN
+    value = _cred("TELEGRAM_BOT_TOKEN", TELEGRAM_BOT_TOKEN)
+    if value and len(value) >= 4:
+        out = out.replace(value, "[REDACTED]")
+    return out
+
+
+def _record_oauth_error(provider: str, code: str):
+    message = _OAUTH_ALLOWED_ERRORS.get(code)
+    if not message:
+        return
+    _oauth_last_errors[provider] = {
+        "code": code,
+        "message": _redact_secrets(message),
+        "at": datetime.now().isoformat(timespec="seconds"),
     }
-    notes = {
-        "google": "免費；需於 Google Cloud Console 建立 OAuth Client 並登記回呼 URI",
-        "line": "免費；需建立 LINE Login Channel",
-        "github": "免費；需建立 OAuth App",
-        "discord": "免費；需建立 Developer Application",
-        "microsoft": "免費；需建立 App Registration（個人與組織帳號可用 common tenant）",
-        "facebook": "免費；需建立 Meta App",
-        "instagram": "僅 Basic Display，不建議作一般會員登入",
-    }
+
+
+def _auth_status_inventory(request: Request) -> list:
+    """唯讀登入平台盤點：支援 / 已設定 / 缺漏憑證名稱 / 最近錯誤。
+
+    只回環境變數名稱與去識別化狀態，永不回傳 Client Secret / Access Token / Session Token。
+    """
+    from ..services.social_auth import _cred, TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME
+    base = _public_base(request)
     items = []
-    for p, official in oauth.items():
-        ready = is_configured(p)
-        has_route = p in ("google", "line", "github", "discord", "microsoft")
-        items.append({
+    for p in (*PRIMARY_LOGIN_PROVIDERS, "email_password"):
+        login_path, callback_path = PRIMARY_LOGIN_PATHS.get(p, ("/api/auth/register", ""))
+        if p == "email_password":
+            missing = []
+        elif p == "telegram":
+            missing = [name for name, val in (
+                ("TELEGRAM_BOT_TOKEN", _cred("TELEGRAM_BOT_TOKEN", TELEGRAM_BOT_TOKEN)),
+                ("TELEGRAM_BOT_USERNAME", _cred("TELEGRAM_BOT_USERNAME", TELEGRAM_BOT_USERNAME)),
+            ) if not val]
+        else:
+            missing = missing_oauth_env(p)
+        ready = not missing
+        err = _oauth_last_errors.get(p, {})
+        item = {
             "provider": p,
-            "official_name": official,
-            "supported": has_route,
-            "free_status": "FREE" if p != "instagram" else "NOT_RECOMMENDED",
-            "enabled": ready and has_route,
+            "official_name": PRIMARY_LOGIN_LABELS[p],
+            "supported": True,
+            "free_status": "FREE",
+            "enabled": ready,
             "configured": ready,
-            "callback_status": f"{base}/api/auth/{p}/callback" if has_route else f"{base}/api/auth/oauth/{p}/callback",
-            "test_status": "CREDENTIALS_CONFIGURED" if ready and has_route else ("CODE_COMPLETE" if has_route else "NOT_SUPPORTED"),
-            "missing_credentials": missing_oauth_env(p),
-            "login_url": f"{base}/api/auth/{p}/login" if has_route else f"{base}/api/auth/oauth/{p}/authorize",
-            "usage_limit": "依各平台免費方案政策，無本站額外收費",
-            "restrictions": notes[p],
-            "last_error": "",
-        })
-    items.append({
-        "provider": "telegram",
-        "official_name": "Telegram Login Widget",
-        "supported": True,
-        "free_status": "FREE",
-        "enabled": is_configured("telegram"),
-        "configured": is_configured("telegram"),
-        "callback_status": f"{base}/api/auth/telegram/callback",
-        "test_status": "CREDENTIALS_CONFIGURED" if is_configured("telegram") else "CODE_COMPLETE",
-        "missing_credentials": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_BOT_USERNAME"],
-        "login_url": f"{base}/api/auth/telegram/start",
-        "usage_limit": "免費",
-        "restrictions": "需設定 Bot 與網域",
-        "last_error": "",
-    })
-    items.append({
-        "provider": "email_password",
-        "official_name": "Email / Password",
-        "supported": True,
-        "free_status": "FREE",
-        "enabled": True,
-        "configured": True,
-        "callback_status": "",
-        "test_status": "CODE_COMPLETE",
-        "missing_credentials": [],
-        "login_url": f"{base}/api/auth/register",
-        "usage_limit": "無",
-        "restrictions": "無第三方憑證需求",
-        "last_error": "",
-    })
+            "callback_status": f"{base}{callback_path}" if callback_path else "",
+            "test_status": "CREDENTIALS_CONFIGURED" if ready and p != "email_password" else "CODE_COMPLETE",
+            "missing_credentials": missing,
+            "login_url": f"{base}{login_path}",
+            "usage_limit": "依各平台免費方案政策，無本站額外收費" if p != "email_password" else "無",
+            "restrictions": PRIMARY_LOGIN_NOTES[p],
+            "last_error": err.get("message", ""),
+            "last_error_at": err.get("at", ""),
+        }
+        items.append({k: (_redact_secrets(v) if isinstance(v, str) else v) for k, v in item.items()})
     return items
 
 
 @app.get("/api/auth/providers")
 def auth_providers(request: Request):
-    base = str(request.base_url).rstrip("/")
+    base = _public_base(request)
     providers = []
     for p in configured_providers():
-        item = {"id": p, "name": PROVIDER_LABELS[p], "authorize_url": f"{base}/api/auth/oauth/{p}/authorize"}
-        if p in ("google", "line", "github", "discord", "microsoft"):
-            item["authorize_url"] = f"{base}/api/auth/{p}/login"
-            item["callback_url"] = f"{base}/api/auth/{p}/callback"
-        if p == "telegram":
-            item["authorize_url"] = f"{base}/api/auth/telegram/start"
-        providers.append(item)
+        if p not in PRIMARY_LOGIN_PATHS:
+            continue
+        login_path, callback_path = PRIMARY_LOGIN_PATHS[p]
+        providers.append({
+            "id": p,
+            "name": PROVIDER_LABELS[p],
+            "authorize_url": f"{base}{login_path}",
+            "login_url": f"{base}{login_path}",
+            "callback_url": f"{base}{callback_path}",
+        })
     return {
         "providers": providers,
-        "status": _auth_status_inventory(base),
+        "status": _auth_status_inventory(request),
+        "general_login_excluded": list(GENERAL_LOGIN_EXCLUDED),
         "email_password": True,
         "phone": {
             "enabled": phone_auth.is_configured(),
@@ -2274,19 +2354,8 @@ def _login_or_register(provider, profile):
     return user
 
 
-def _safe_next(next_path: str, request: Request) -> str:
-    """允許站內路徑或本站 / GH Pages 完整網址，避免開放轉址。"""
-    if not next_path or next_path.startswith("//"):
-        return ""
-    if next_path.startswith("/"):
-        return next_path
-    base = str(request.base_url).rstrip("/")
-    allowed = [u for u in ("https://lewislunora.github.io", base) if u]
-    return next_path if any(next_path.startswith(u) for u in allowed) else ""
-
-
 def _set_token_cookie(resp, token, request, max_age=86400 * 90):
-    secure = str(request.base_url).startswith("https://")
+    secure = _secure_request(request)
     resp.set_cookie("token", token, httponly=True,
                     samesite="none" if secure else "lax",
                     secure=secure, max_age=max_age, path="/")
@@ -2303,6 +2372,7 @@ OAUTH_LABELS = {
 
 def _oauth_unavailable(provider: str):
     """缺少 env / 金庫設定時回 503 與友善提示，不回 500 或原始設定值。"""
+    _record_oauth_error(provider, "NOT_CONFIGURED")
     missing = "、".join(missing_oauth_env(provider)) or "OAuth 設定"
     label = OAUTH_LABELS.get(provider, provider)
     return HTTPException(503, f"{label} 登入尚未啟用（缺少 {missing}），請改用 Email 註冊或登入")
@@ -2314,14 +2384,15 @@ def _oauth_authorize_impl(provider: str, request: Request, next: str = "",
         raise HTTPException(404, "此登入方式尚未設定")
     if not is_configured(provider):
         raise _oauth_unavailable(provider) if require_env_503 else HTTPException(404, "此登入方式尚未設定")
-    base = str(request.base_url).rstrip("/")
+    base = _public_base(request)
     redirect_uri = f"{base}{callback_path}" if callback_path else f"{base}/api/auth/oauth/{provider}/callback"
     url, state = authorize_url(provider, _safe_next(next, request), redirect_uri=redirect_uri)
     resp = RedirectResponse(url)
-    resp.set_cookie("oauth_state", state["state"], httponly=True, samesite="lax", max_age=600, path="/")
-    resp.set_cookie("oauth_next", encode_next(state["next"]), httponly=True, samesite="lax", max_age=600, path="/")
+    secure = _secure_request(request)
+    resp.set_cookie("oauth_state", state["state"], httponly=True, samesite="lax", secure=secure, max_age=600, path="/")
+    resp.set_cookie("oauth_next", encode_next(state["next"]), httponly=True, samesite="lax", secure=secure, max_age=600, path="/")
     if link:
-        resp.set_cookie("oauth_link", "1", httponly=True, samesite="lax", max_age=600, path="/")
+        resp.set_cookie("oauth_link", "1", httponly=True, samesite="lax", secure=secure, max_age=600, path="/")
     return resp
 
 
@@ -2335,20 +2406,24 @@ def _oauth_callback_impl(provider: str, request: Request, code: str = "", state:
     next_path = _safe_next(decode_next(request.cookies.get("oauth_next", "")), request)
     is_link = request.cookies.get("oauth_link", "") == "1"
     if error or not code or not saved_state or not hmac.compare_digest(saved_state, state):
+        _record_oauth_error(provider, "DENIED" if error else "INVALID_STATE")
         raise HTTPException(400, "登入失敗或授權逾時，請重試")
-    base = str(request.base_url).rstrip("/")
+    base = _public_base(request)
     redirect_uri = f"{base}{callback_path}" if callback_path else f"{base}/api/auth/oauth/{provider}/callback"
     try:
         profile = exchange_and_profile(provider, code, redirect_uri=redirect_uri)
     except Exception:
+        _record_oauth_error(provider, "EXCHANGE_FAILED")
         logger.warning("oauth callback failed: provider=%s", provider)
         raise HTTPException(502, "取得帳號資料失敗，請稍後再試")
     if is_link:
         user = _current_user(request)
         if not user:
+            _record_oauth_error(provider, "LOGIN_REQUIRED")
             raise HTTPException(401, "請先登入後再綁定社群帳號")
         bound = _find_identity(provider, profile["provider_id"])
         if bound and bound["user_id"] != user["id"]:
+            _record_oauth_error(provider, "LINK_CONFLICT")
             raise HTTPException(409, "此社群身分已綁定其他帳號，無法重複綁定")
         _bind_identity(user["id"], provider, profile["provider_id"])
         session_token = request.cookies.get("token", "")
@@ -2362,9 +2437,10 @@ def _oauth_callback_impl(provider: str, request: Request, code: str = "", state:
                                               (profile["email"], user["id"])):
             target += "&link_candidate=1"
     resp = RedirectResponse(target)
-    resp.delete_cookie("oauth_state", path="/")
-    resp.delete_cookie("oauth_next", path="/")
-    resp.delete_cookie("oauth_link", path="/")
+    secure = _secure_request(request)
+    resp.delete_cookie("oauth_state", path="/", samesite="lax", secure=secure)
+    resp.delete_cookie("oauth_next", path="/", samesite="lax", secure=secure)
+    resp.delete_cookie("oauth_link", path="/", samesite="lax", secure=secure)
     if session_token:
         _set_token_cookie(resp, session_token, request)
     return resp
@@ -2479,7 +2555,8 @@ new TelegramLoginWidget({{"data-telegram-login":"{TELEGRAM_BOT_USERNAME}",
     resp = HTMLResponse(widget)
     safe_next = _safe_next(next, request)
     if safe_next:
-        resp.set_cookie("oauth_next", encode_next(safe_next), httponly=True, samesite="lax", max_age=600, path="/")
+        resp.set_cookie("oauth_next", encode_next(safe_next), httponly=True,
+                        samesite="lax", secure=_secure_request(request), max_age=600, path="/")
     return resp
 
 
@@ -2496,7 +2573,7 @@ async def telegram_callback(request: Request):
     next_path = _safe_next(decode_next(request.cookies.get("oauth_next", "")), request)
     resp = RedirectResponse(next_path or "/login.html?ok=1")
     _set_token_cookie(resp, user["token"], request)
-    resp.delete_cookie("oauth_next", path="/")
+    resp.delete_cookie("oauth_next", path="/", samesite="lax", secure=_secure_request(request))
     return resp
 
 
@@ -2516,7 +2593,7 @@ def auth_logout(request: Request, next: str = ""):
     old_token = request.cookies.get("token", "")
     if old_token:
         execute("DELETE FROM sessions WHERE token=?", [old_token])
-    secure = str(request.base_url).startswith("https://")
+    secure = _secure_request(request)
     resp = RedirectResponse(_safe_next(next, request) or "/login.html")
     resp.delete_cookie("token", path="/",
                        samesite="none" if secure else "lax", secure=secure)
@@ -4851,7 +4928,7 @@ async def security_and_cache_headers(request, call_next):
     # CSP — allow only own domain + inline styles/scripts (existing site uses them)
     csp = (
         "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdn.jsdelivr.net; "
+        "script-src 'self' 'unsafe-inline' https://accounts.google.com https://cdn.jsdelivr.net https://telegram.org; "
         "style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data: https:; "
         "connect-src 'self' https://lewislunora.onrender.com https://accounts.google.com; "

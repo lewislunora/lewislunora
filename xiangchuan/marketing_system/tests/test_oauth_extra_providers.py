@@ -137,5 +137,6 @@ class TestFrontend:
         html = (DOCS_DIR / "login.html").read_text(encoding="utf-8")
         for label in ("使用 GitHub 登入", "使用 Discord 登入", "使用 Microsoft 登入"):
             assert label in html
-        assert "OAUTH2_IDS = ['google', 'line', 'github', 'discord', 'microsoft']" in html
+        assert "PRIMARY_ORDER = ['google', 'line', 'github', 'discord', 'microsoft', 'telegram']" in html
+        assert "data.status" in html
         assert "此登入方式尚未啟用，請改用 Email 註冊或登入" in html
