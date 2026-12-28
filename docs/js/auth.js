@@ -3,6 +3,8 @@
   'use strict';
 
   function apiOrigin() {
+    // 與 site-bridge.js 共用同一個 API Base URL，避免 GH Pages 鏡像與登入流程不一致
+    if (window.SiteBridge && window.SiteBridge.API) return window.SiteBridge.API;
     if (/\.github\.io/i.test(window.location.hostname)) return 'https://lewislunora.onrender.com';
     return window.location.origin;
   }

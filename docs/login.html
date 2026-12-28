@@ -20,6 +20,7 @@ main{width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px}
 .social{display:flex;flex-direction:column;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 14px;border:none;border-radius:10px;font-size:14.5px;font-weight:600;color:#fff;cursor:pointer;text-decoration:none;transition:transform .12s ease,filter .12s ease}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
 .btn .ic{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;flex:none;line-height:1}
 .btn-google{background:#fff;color:#1f2937;border:1px solid #e2e8f0}.btn-google .ic{color:#ea4335;background:#f1f5f9}
 .btn-facebook{background:#1877f2}.btn-facebook .ic{background:rgba(0,0,0,.15)}
@@ -183,7 +184,17 @@ input:focus{border-color:#f59e0b}
 (function () {
   'use strict';
   var params = new URLSearchParams(location.search);
-  var next = params.get('next') || location.origin + (window.Auth.SITE_BASE || '/');
+  var ALLOWED_NEXT_HOSTS = ['lewislunora.github.io', 'lewislunora.onrender.com', 'localhost', '127.0.0.1'];
+  function allowedNext(value) {
+    if (!value || value.charAt(0) !== '/' || value.indexOf('//') === 0) return false;
+    try {
+      var u = new URL(value, location.origin);
+      return ALLOWED_NEXT_HOSTS.indexOf(u.hostname) >= 0 &&
+        (u.protocol === 'https:' || u.hostname === 'localhost' || u.hostname === '127.0.0.1');
+    } catch (e) { return false; }
+  }
+  var requestedNext = params.get('next');
+  var next = allowedNext(requestedNext) ? requestedNext : location.origin + (window.Auth.SITE_BASE || '/');
   var regMode = false;
   var emailInput = document.getElementById('login-email');
 
@@ -201,46 +212,64 @@ input:focus{border-color:#f59e0b}
 
   var OFFLINE_MSG = '此登入方式尚未啟用，請改用 Email 註冊或登入';
   var oauthConfig = {};
+  var oauthStatus = {};
 
   function oauthEnabled(id) {
+    var s = oauthStatus[id];
+    if (s) return !!(s.supported && s.enabled);
     if (id === 'google' || id === 'line') {
       var c = oauthConfig[id];
       return !!(c && c.enabled);
     }
-    return true;
+    return false;
   }
 
   function goOAuth(provider, authorizeUrl) {
-    if (!oauthEnabled(provider)) { showMsg(OFFLINE_MSG, false); return; }
-    var url = authorizeUrl || (Auth.API_ORIGIN + '/api/auth/' + provider + '/login');
+    var s = oauthStatus[provider] || {};
+    if (!oauthEnabled(provider)) {
+      var missing = (s.missing_credentials || []).join('、');
+      showMsg(OFFLINE_MSG + (missing ? '（缺少 ' + missing + '）' : ''), false);
+      return;
+    }
+    var url = s.login_url || authorizeUrl || (Auth.API_ORIGIN + '/api/auth/' + provider + '/login');
     var sep = url.indexOf('?') >= 0 ? '&' : '?';
     window.location.href = url + sep + 'next=' + encodeURIComponent(next);
   }
 
   function renderButtons(providers) {
     var box = document.getElementById('social-btns');
-    var icons = { google: 'G', facebook: 'f', line: 'L', telegram: '✈' };
+    var icons = { google: 'G', facebook: 'f', instagram: 'IG', line: 'L', telegram: '✈' };
     var labels = { google: '使用 Google 登入', line: '使用 LINE 登入', telegram: '使用 Telegram 登入',
-                   facebook: '使用 Facebook 登入' };
+                   facebook: '使用 Facebook 登入', instagram: '使用 Instagram 登入' };
     var classes = { google: 'btn-google', line: 'btn-line', telegram: 'btn-telegram',
-                    facebook: 'btn-facebook' };
+                    facebook: 'btn-facebook', instagram: 'btn-instagram' };
     var byId = {};
     providers.forEach(function (p) { byId[p.id] = p; });
     var order = ['google', 'line', 'telegram'];
+    var ids = Object.keys(oauthStatus).filter(function (id) {
+      return oauthStatus[id].supported && labels[id] && id !== 'instagram';
+    });
+    ids.forEach(function (id) { if (order.indexOf(id) < 0 && labels[id]) order.push(id); });
     providers.forEach(function (p) {
       if (order.indexOf(p.id) < 0 && labels[p.id]) order.push(p.id);
     });
     box.innerHTML = '';
     order.forEach(function (id) {
       var p = byId[id] || {};
+      var s = oauthStatus[id] || {};
+      var enabled = oauthEnabled(id);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'btn-oauth-' + id;
       btn.setAttribute('data-provider', id);
-      btn.setAttribute('data-enabled', oauthEnabled(id) ? 'true' : 'false');
+      btn.setAttribute('data-enabled', enabled ? 'true' : 'false');
+      if (!enabled) btn.disabled = true;
+      if (s.missing_credentials && s.missing_credentials.length) {
+        btn.title = '尚未設定：' + s.missing_credentials.join('、');
+      }
       btn.className = 'btn ' + (classes[id] || '');
       btn.innerHTML = '<span class="ic">' + (icons[id] || '·') + '</span>' + (labels[id] || p.name || id);
-      btn.addEventListener('click', function () { goOAuth(id, p.authorize_url); });
+      btn.addEventListener('click', function () { goOAuth(id, s.login_url || p.authorize_url); });
       box.appendChild(btn);
     });
   }
@@ -297,7 +326,7 @@ input:focus{border-color:#f59e0b}
     var endpoint = Auth.API_ORIGIN + (regMode ? '/api/auth/register' : '/api/auth/login');
     busy(true);
     fetch(endpoint, {
-      method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, password: pass })
     }).then(function (r) { return readJsonSafe(r).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function (r) {
@@ -355,19 +384,24 @@ input:focus{border-color:#f59e0b}
     });
   });
 
-  fetch(Auth.API_ORIGIN + '/api/config', { credentials: 'omit' })
-    .then(function (r) { return r.ok ? r.json() : {}; })
-    .catch(function () { return {}; })
-    .then(function (cfg) {
-      oauthConfig = cfg.oauth_providers || {};
-      if (typeof cfg.google_login_enabled === 'boolean') {
-        oauthConfig.google = Object.assign({}, oauthConfig.google, { enabled: cfg.google_login_enabled });
-      }
-      if (typeof cfg.line_login_enabled === 'boolean') {
-        oauthConfig.line = Object.assign({}, oauthConfig.line, { enabled: cfg.line_login_enabled });
-      }
-      return Auth.providers();
-    })
+  Promise.all([
+    fetch(Auth.API_ORIGIN + '/api/config', { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch(Auth.API_ORIGIN + '/api/auth/providers', { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (results) {
+    var cfg = results[0] || {};
+    var statusData = results[1] || {};
+    oauthConfig = cfg.oauth_providers || {};
+    if (typeof cfg.google_login_enabled === 'boolean') {
+      oauthConfig.google = Object.assign({}, oauthConfig.google, { enabled: cfg.google_login_enabled });
+    }
+    if (typeof cfg.line_login_enabled === 'boolean') {
+      oauthConfig.line = Object.assign({}, oauthConfig.line, { enabled: cfg.line_login_enabled });
+    }
+    (statusData.status || []).forEach(function (s) { oauthStatus[s.provider] = s; });
+    return statusData.providers || [];
+  })
     .then(renderButtons)
     .catch(function () { renderButtons([]); });
   Auth.phoneConfig().then(function (c) {
