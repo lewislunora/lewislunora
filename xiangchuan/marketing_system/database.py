@@ -18,7 +18,8 @@ DB_TABLES = [
     "page_views", "geo_cache",
     "comments", "reactions", "feed_posts", "community_threads",
     "community_replies", "article_views", "promo_queue",
-    "social_identities", "conversations", "messages", "follows",
+    "social_identities", "user_identities", "sessions",
+    "conversations", "messages", "follows",
     "incoming_messages", "pages",
     "novels", "novel_chapters",
     "seo_articles",
@@ -56,7 +57,7 @@ PUBLIC_BACKUP_TABLES = (
 # 設定 BACKUP_SECRET（Render 環境變數）後，這些表會用 Fernet 加密成
 # `_private` 區塊；沒有設定時不備份（退化成與修正前相同的公開內容備份）。
 PRIVATE_BACKUP_TABLES = (
-    "users", "contacts", "accounts", "social_identities",
+    "users", "contacts", "accounts", "social_identities", "user_identities", "sessions",
     "conversations", "messages", "follows", "incoming_messages",
     "schedules", "bot_chat_habits", "ai_bot_actions",
     "admin_audit", "notes", "reminders", "subscribers",
@@ -672,6 +673,25 @@ CREATE TABLE IF NOT EXISTS social_identities (
             UNIQUE(provider, provider_id)
         );
 
+        -- 統一帳號身分：同一 provider 的 provider_user_id 只能綁定一個使用者。
+        -- 不同平台即使回傳相同 Email，也不會自動合併；需透過 OAuth 明確綁定。
+        CREATE TABLE IF NOT EXISTS user_identities (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            provider TEXT NOT NULL,
+            provider_user_id TEXT NOT NULL,
+            created_at TEXT DEFAULT (datetime('now')),
+            UNIQUE(provider, provider_user_id)
+        );
+
+        -- 跨平台統一 session：token 對映到單一使用者，保留登入來源與建立時間。
+        CREATE TABLE IF NOT EXISTS sessions (
+            token TEXT PRIMARY KEY,
+            user_id INTEGER NOT NULL,
+            provider TEXT DEFAULT 'email',
+            created_at TEXT DEFAULT (datetime('now'))
+        );
+
         CREATE TABLE IF NOT EXISTS phone_otps (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             phone TEXT NOT NULL,
@@ -1064,6 +1084,11 @@ CREATE TABLE IF NOT EXISTS social_identities (
         except sqlite3.OperationalError:
             pass
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone_e164) WHERE phone_e164 != ''")
+    # 統一帳號：把既有 social_identities / users.token 搬進新表（冪等）
+    conn.execute("""INSERT OR IGNORE INTO user_identities (user_id, provider, provider_user_id)
+                    SELECT user_id, provider, provider_id FROM social_identities""")
+    conn.execute("""INSERT OR IGNORE INTO sessions (token, user_id, provider)
+                    SELECT token, id, 'legacy' FROM users WHERE token != ''""")
     conn.commit()
     conn.close()
 

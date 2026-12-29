@@ -3,6 +3,8 @@
   'use strict';
 
   function apiOrigin() {
+    // GH Pages 鏡像與主站共用 site-bridge.js 的單一 API Base URL
+    if (window.SiteBridge && window.SiteBridge.API) return window.SiteBridge.API;
     if (/\.github\.io/i.test(window.location.hostname)) return 'https://lewislunora.onrender.com';
     return window.location.origin;
   }
@@ -48,15 +50,22 @@
     }
   }
 
-  async function providers() {
+  async function providerData() {
     try {
       var res = await api('/providers');
-      if (!res.ok) return [];
-      var data = await res.json();
-      return data.providers || [];
+      if (!res.ok) return { providers: [], status: [] };
+      return await res.json();
     } catch (e) {
-      return [];
+      return { providers: [], status: [] };
     }
+  }
+
+  async function providers() {
+    return (await providerData()).providers;
+  }
+
+  async function providerStatus() {
+    return (await providerData()).status;
   }
 
   function logout() {
@@ -91,6 +100,8 @@
     SITE_BASE: siteBase(),
     me: me,
     providers: providers,
+    providerData: providerData,
+    providerStatus: providerStatus,
     phoneConfig: phoneConfig,
     storeToken: storeToken,
     logout: logout,
