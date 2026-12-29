@@ -40,6 +40,7 @@ from ..services import platform_webhooks, content_guard
 from ..services.social_auth import (
     is_configured, configured_providers, authorize_url, exchange_and_profile,
     verify_telegram, encode_next, decode_next, PROVIDER_LABELS, TELEGRAM_BOT_USERNAME,
+    missing_oauth_env, OAUTH_ENV, oauth_credentials,
 )
 from ..services.openclaw_agent import (
     _handle_command as openclaw_handle,
@@ -1673,8 +1674,26 @@ def backup_database(request: Request):
 
 @app.get("/api/config")
 def client_config():
+    google_ready = is_configured("google")
+    line_ready = is_configured("line")
     return {
-        "google_client_id": os.environ.get("GOOGLE_CLIENT_ID", ""),
+        "google_client_id": oauth_credentials("google")[0],
+        "google_login_enabled": google_ready,
+        "line_login_enabled": line_ready,
+        "oauth_providers": {
+            "google": {
+                "enabled": google_ready,
+                "login": "/api/auth/google/login",
+                "callback": "/api/auth/google/callback",
+                "missing_env": missing_oauth_env("google"),
+            },
+            "line": {
+                "enabled": line_ready,
+                "login": "/api/auth/line/login",
+                "callback": "/api/auth/line/callback",
+                "missing_env": missing_oauth_env("line"),
+            },
+        },
     }
 
 
@@ -1717,32 +1736,54 @@ class LicenseReturnRequest(BaseModel):
     code: str
 
 
-@app.post("/api/auth/register")
-def auth_register(body: AuthRegister):
-    email = body.email.strip().lower()
+def _ensure_session(user_id, token: str, provider: str = "email"):
+    """把 token 記入跨平台統一 sessions 表（冪等，保留既有 token 以相容既有用戶）。"""
+    execute("INSERT OR IGNORE INTO sessions (token, user_id, provider) VALUES (?,?,?)",
+            (token, user_id, provider))
+
+
+def _register_user(email: str, password: str):
+    email = (email or "").strip().lower()
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+        raise HTTPException(400, "Email 格式不正確")
+    if len(password or "") < 4:
+        raise HTTPException(400, "密碼至少需要 4 個字元")
     existing = fetch_one("SELECT id FROM users WHERE email=? OR username=?", (email, email))
     if existing:
-        raise HTTPException(400, "此 Email 已經註冊過")
+        raise HTTPException(409, "此 Email 已經註冊過")
     salt = secrets.token_hex(8)
-    pw_hash = hashlib.sha256((body.password + salt).encode()).hexdigest()
+    pw_hash = hashlib.sha256((password + salt).encode()).hexdigest()
     token = secrets.token_hex(24)
-    execute("INSERT INTO users (username, email, password_hash, salt, token) VALUES (?,?,?,?,?)",
-            (email, email, pw_hash, salt, token))
+    try:
+        user_id = execute("INSERT INTO users (username, email, password_hash, salt, token) VALUES (?,?,?,?,?)",
+                          (email, email, pw_hash, salt, token))
+    except Exception as exc:
+        if "UNIQUE" in str(exc).upper():
+            raise HTTPException(409, "此 Email 已經註冊過")
+        logger.warning("auth_register failed: %s", type(exc).__name__)
+        raise HTTPException(500, "註冊暫時失敗，請稍後再試")
+    _ensure_session(user_id, token, "email")
     return {"token": token, "email": email, "name": email.split("@")[0]}
+
+
+@app.post("/api/auth/register")
+def auth_register(body: AuthRegister):
+    return _register_user(body.email, body.password)
 
 
 @app.post("/api/auth/login")
 def auth_login(body: AuthLogin):
-    email = body.email.strip().lower()
+    email = (body.email or "").strip().lower()
     row = fetch_one("SELECT id,password_hash,salt,token FROM users WHERE email=? OR username=?", (email, email))
     if not row:
         raise HTTPException(401, "Email 或密碼錯誤")
-    pw_hash = hashlib.sha256((body.password + row["salt"]).encode()).hexdigest()
+    pw_hash = hashlib.sha256(((body.password or "") + row["salt"]).encode()).hexdigest()
     if pw_hash != row["password_hash"]:
         raise HTTPException(401, "Email 或密碼錯誤")
     token = row["token"] or secrets.token_hex(24)
     if not row["token"]:
         execute("UPDATE users SET token=? WHERE id=?", (token, row["id"]))
+    _ensure_session(row["id"], token, "email")
     return {"token": token, "email": email, "name": email.split("@")[0]}
 
 
@@ -2102,6 +2143,9 @@ def auth_providers(request: Request):
     providers = []
     for p in configured_providers():
         item = {"id": p, "name": PROVIDER_LABELS[p], "authorize_url": f"{base}/api/auth/oauth/{p}/authorize"}
+        if p in ("google", "line"):
+            item["authorize_url"] = f"{base}/api/auth/{p}/login"
+            item["callback_url"] = f"{base}/api/auth/{p}/callback"
         if p == "telegram":
             item["authorize_url"] = f"{base}/api/auth/telegram/start"
         providers.append(item)
@@ -2115,15 +2159,28 @@ def auth_providers(request: Request):
     }
 
 
+def _find_identity(provider, provider_user_id):
+    """只依 (provider, provider_user_id) 查身分，絕不因 Email 相同而自動合併帳號。"""
+    return (fetch_one("SELECT user_id FROM user_identities WHERE provider=? AND provider_user_id=?",
+                      (provider, provider_user_id))
+            or fetch_one("SELECT user_id FROM social_identities WHERE provider=? AND provider_id=?",
+                         (provider, provider_user_id)))
+
+
+def _bind_identity(user_id, provider, provider_user_id):
+    """明確綁定 OAuth/Telegram 身分到指定使用者（需已完成所有權驗證）。"""
+    execute("INSERT OR IGNORE INTO user_identities (user_id, provider, provider_user_id) VALUES (?,?,?)",
+            (user_id, provider, provider_user_id))
+    execute("INSERT OR IGNORE INTO social_identities (user_id, provider, provider_id) VALUES (?,?,?)",
+            (user_id, provider, provider_user_id))
+
+
 def _login_or_register(provider, profile):
-    """依 provider profile 找尋或建立使用者，回傳 {token, user}。"""
-    row = fetch_one("SELECT user_id FROM social_identities WHERE provider=? AND provider_id=?",
-                    (provider, profile["provider_id"]))
+    """依 (provider, provider_user_id) 找尋或建立獨立使用者，回傳含 token 的 dict。"""
+    row = _find_identity(provider, profile["provider_id"])
     user = None
     if row:
         user = fetch_one("SELECT id, token FROM users WHERE id=? AND is_active=1", (row["user_id"],))
-    if not user and profile.get("email"):
-        user = fetch_one("SELECT id, token FROM users WHERE email=? AND is_active=1", (profile["email"],))
     if not user:
         base = (profile.get("name") or (profile.get("email") or "").split("@")[0] or f"{provider}_user")[:24]
         username = base
@@ -2133,21 +2190,21 @@ def _login_or_register(provider, profile):
             suffix += 1
         user_id = execute(
             "INSERT INTO users (username, email, password_hash, salt, token, name, avatar) VALUES (?,?,?,?,?,?,?)",
-            (username, profile.get("email", ""), "", "", secrets.token_hex(24),
+            (username, profile.get("email", ""), "", "", "",
              profile.get("name", ""), profile.get("avatar", "")))
-        user = fetch_one("SELECT id, token FROM users WHERE id=?", (user_id,))
+        user = {"id": user_id, "token": ""}
     else:
-        if user and user["token"] is None or not user["token"]:
-            token = secrets.token_hex(24)
-            execute("UPDATE users SET token=? WHERE id=?", (token, user["id"]))
-            user["token"] = token
         if profile.get("avatar"):
             execute("UPDATE users SET avatar=? WHERE id=? AND avatar=''", (profile["avatar"], user["id"]))
         if profile.get("name"):
             execute("UPDATE users SET name=? WHERE id=? AND name=''", (profile["name"], user["id"]))
+    # 每次社群登入建立統一 session，並同步更新 users.token 供既有流程使用。
+    token = secrets.token_hex(24)
+    execute("UPDATE users SET token=? WHERE id=?", (token, user["id"]))
+    _ensure_session(user["id"], token, provider)
+    user["token"] = token
     if not row:
-        execute("INSERT OR IGNORE INTO social_identities (user_id, provider, provider_id) VALUES (?,?,?)",
-                (user["id"], provider, profile["provider_id"]))
+        _bind_identity(user["id"], provider, profile["provider_id"])
     return user
 
 
@@ -2170,36 +2227,136 @@ def _set_token_cookie(resp, token, request, max_age=86400 * 90):
     return resp
 
 
-@app.get("/api/auth/oauth/{provider}/authorize")
-def oauth_authorize(provider: str, request: Request, next: str = ""):
-    if provider not in ("google", "facebook", "instagram", "line") or not is_configured(provider):
+OAUTH_PROVIDERS = ("google", "facebook", "instagram", "line")
+OAUTH_LABELS = {"google": "Google", "line": "LINE"}
+
+
+def _oauth_unavailable(provider: str):
+    """缺少 env / 金庫設定時回 503 與友善提示，不回 500 或原始設定值。"""
+    missing = "、".join(missing_oauth_env(provider)) or "OAuth 設定"
+    label = OAUTH_LABELS.get(provider, provider)
+    return HTTPException(503, f"{label} 登入尚未啟用（缺少 {missing}），請改用 Email 註冊或登入")
+
+
+def _oauth_authorize_impl(provider: str, request: Request, next: str = "",
+                          callback_path: str = "", link: bool = False, require_env_503: bool = False):
+    if provider not in OAUTH_PROVIDERS:
         raise HTTPException(404, "此登入方式尚未設定")
-    url, state = authorize_url(provider, _safe_next(next, request))
+    if not is_configured(provider):
+        raise _oauth_unavailable(provider) if require_env_503 else HTTPException(404, "此登入方式尚未設定")
+    base = str(request.base_url).rstrip("/")
+    redirect_uri = f"{base}{callback_path}" if callback_path else f"{base}/api/auth/oauth/{provider}/callback"
+    url, state = authorize_url(provider, _safe_next(next, request), redirect_uri=redirect_uri)
     resp = RedirectResponse(url)
     resp.set_cookie("oauth_state", state["state"], httponly=True, samesite="lax", max_age=600, path="/")
     resp.set_cookie("oauth_next", encode_next(state["next"]), httponly=True, samesite="lax", max_age=600, path="/")
+    if link:
+        resp.set_cookie("oauth_link", "1", httponly=True, samesite="lax", max_age=600, path="/")
     return resp
+
+
+def _oauth_callback_impl(provider: str, request: Request, code: str = "", state: str = "",
+                         error: str = "", callback_path: str = "", require_env_503: bool = False):
+    if provider not in OAUTH_PROVIDERS:
+        raise HTTPException(404, "此登入方式尚未設定")
+    if require_env_503 and not is_configured(provider):
+        raise _oauth_unavailable(provider)
+    saved_state = request.cookies.get("oauth_state", "")
+    next_path = _safe_next(decode_next(request.cookies.get("oauth_next", "")), request)
+    is_link = request.cookies.get("oauth_link", "") == "1"
+    if error or not code or not saved_state or not hmac.compare_digest(saved_state, state):
+        raise HTTPException(400, "登入失敗或授權逾時，請重試")
+    base = str(request.base_url).rstrip("/")
+    redirect_uri = f"{base}{callback_path}" if callback_path else f"{base}/api/auth/oauth/{provider}/callback"
+    try:
+        profile = exchange_and_profile(provider, code, redirect_uri=redirect_uri)
+    except Exception:
+        logger.warning("oauth callback failed: provider=%s", provider)
+        raise HTTPException(502, "取得帳號資料失敗，請稍後再試")
+    if is_link:
+        user = _current_user(request)
+        if not user:
+            raise HTTPException(401, "請先登入後再綁定社群帳號")
+        bound = _find_identity(provider, profile["provider_id"])
+        if bound and bound["user_id"] != user["id"]:
+            raise HTTPException(409, "此社群身分已綁定其他帳號，無法重複綁定")
+        _bind_identity(user["id"], provider, profile["provider_id"])
+        session_token = request.cookies.get("token", "")
+        target = f"{next_path}{'&' if '?' in next_path else '?'}linked=1" if next_path else "/login.html?linked=1"
+    else:
+        user = _login_or_register(provider, profile)
+        session_token = user["token"]
+        target = f"{next_path}{'&' if '?' in next_path else '?'}ok=1" if next_path else "/login.html?ok=1"
+        # 同 Email 在别的平台已存在時不自動合併，只提示可另行明確綁定。
+        if profile.get("email") and fetch_one("SELECT id FROM users WHERE email=? AND id!=?",
+                                              (profile["email"], user["id"])):
+            target += "&link_candidate=1"
+    resp = RedirectResponse(target)
+    resp.delete_cookie("oauth_state", path="/")
+    resp.delete_cookie("oauth_next", path="/")
+    resp.delete_cookie("oauth_link", path="/")
+    if session_token:
+        _set_token_cookie(resp, session_token, request)
+    return resp
+
+
+@app.get("/api/auth/google/login")
+def google_login(request: Request, next: str = ""):
+    return _oauth_authorize_impl("google", request, next,
+                                 callback_path="/api/auth/google/callback", require_env_503=True)
+
+
+@app.get("/api/auth/google/callback")
+def google_callback(request: Request, code: str = "", state: str = "", error: str = ""):
+    return _oauth_callback_impl("google", request, code, state, error,
+                                callback_path="/api/auth/google/callback", require_env_503=True)
+
+
+@app.get("/api/auth/line/login")
+def line_login(request: Request, next: str = ""):
+    return _oauth_authorize_impl("line", request, next,
+                                 callback_path="/api/auth/line/callback", require_env_503=True)
+
+
+@app.get("/api/auth/line/callback")
+def line_callback(request: Request, code: str = "", state: str = "", error: str = ""):
+    return _oauth_callback_impl("line", request, code, state, error,
+                                callback_path="/api/auth/line/callback", require_env_503=True)
+
+
+@app.get("/api/auth/{provider}/link")
+def oauth_link_start(provider: str, request: Request, next: str = ""):
+    """已登入使用者明確綁定 Google / LINE 身分（OAuth 所有權驗證）。"""
+    if provider not in ("google", "line"):
+        raise HTTPException(404, "此登入方式不支援綁定")
+    if not _current_user(request):
+        raise HTTPException(401, "請先登入後再綁定社群帳號")
+    return _oauth_authorize_impl(provider, request, next,
+                                 callback_path=f"/api/auth/{provider}/callback",
+                                 link=True, require_env_503=True)
+
+
+@app.get("/api/auth/identities")
+def auth_identities(request: Request, token: str = ""):
+    """回傳目前登入帳號已綁定的社群身分（只回 provider 與去識別化 ID）。"""
+    user = _current_user(request, token)
+    if not user:
+        raise HTTPException(401, "未登入")
+    rows = fetch("SELECT provider, provider_user_id FROM user_identities WHERE user_id=? ORDER BY provider",
+                 [user["id"]])
+    return {"user_id": user["id"], "identities": [
+        {"provider": r["provider"], "provider_user_id": r["provider_user_id"]} for r in rows
+    ]}
+
+
+@app.get("/api/auth/oauth/{provider}/authorize")
+def oauth_authorize(provider: str, request: Request, next: str = ""):
+    return _oauth_authorize_impl(provider, request, next)
 
 
 @app.get("/api/auth/oauth/{provider}/callback")
 def oauth_callback(provider: str, request: Request, code: str = "", state: str = "", error: str = ""):
-    if provider not in ("google", "facebook", "instagram", "line"):
-        raise HTTPException(404, "此登入方式尚未設定")
-    saved_state = request.cookies.get("oauth_state", "")
-    next_path = _safe_next(decode_next(request.cookies.get("oauth_next", "")), request)
-    if error or not code or not saved_state or not hmac.compare_digest(saved_state, state):
-        raise HTTPException(400, "登入失敗或授權逾時，請重試")
-    try:
-        profile = exchange_and_profile(provider, code)
-    except Exception as e:
-        raise HTTPException(502, f"取得帳號資料失敗: {e}")
-    user = _login_or_register(provider, profile)
-    target = f"{next_path}{'&' if '?' in next_path else '?'}ok=1" if next_path else "/login.html?ok=1"
-    resp = RedirectResponse(target)
-    resp.delete_cookie("oauth_state", path="/")
-    resp.delete_cookie("oauth_next", path="/")
-    _set_token_cookie(resp, user["token"], request)
-    return resp
+    return _oauth_callback_impl(provider, request, code, state, error)
 
 
 @app.get("/api/auth/telegram/start")
@@ -2254,8 +2411,10 @@ async def telegram_callback(request: Request):
 
 @app.get("/api/auth/set-cookie")
 def auth_set_cookie(request: Request, token: str = "", next: str = ""):
-    if not token or not fetch_one("SELECT id FROM users WHERE token=?", (token,)):
+    row = fetch_one("SELECT id FROM users WHERE token=?", (token,)) if token else None
+    if not row:
         raise HTTPException(401, "Token 無效")
+    _ensure_session(row["id"], token, "token")
     resp = RedirectResponse(_safe_next(next, request) or "/login.html?ok=1")
     _set_token_cookie(resp, token, request)
     return resp
@@ -2263,6 +2422,9 @@ def auth_set_cookie(request: Request, token: str = "", next: str = ""):
 
 @app.get("/api/auth/logout")
 def auth_logout(request: Request, next: str = ""):
+    old_token = request.cookies.get("token", "")
+    if old_token:
+        execute("DELETE FROM sessions WHERE token=?", [old_token])
     secure = str(request.base_url).startswith("https://")
     resp = RedirectResponse(_safe_next(next, request) or "/login.html")
     resp.delete_cookie("token", path="/",
