@@ -53,18 +53,43 @@ def test_dump_excludes_sensitive_tables():
 
 def test_backup_download_requires_token_when_configured(client, monkeypatch):
     monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
-    assert client.get("/data/db_backup.json").status_code == 404
+    assert client.get("/data/db_backup.json").status_code == 401
     assert client.get(
         "/data/db_backup.json", headers={"X-Backup-Token": "wrong"}
-    ).status_code == 404
+    ).status_code == 401
     assert client.get(
         "/data/db_backup.json", headers={"X-Backup-Token": "s3cret"}
     ).status_code == 200
 
 
-def test_backup_download_is_allowed_without_token_config(client, monkeypatch):
+def test_backup_download_is_denied_without_token_config(client, monkeypatch):
     monkeypatch.delenv("BACKUP_PULL_TOKEN", raising=False)
-    assert client.get("/data/db_backup.json").status_code == 200
+    assert client.get("/data/db_backup.json").status_code == 401
+
+
+def test_backup_download_blocks_plaintext_sensitive_tables_without_secret(
+    client, monkeypatch, tmp_path
+):
+    monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+    path = tmp_path / "db_backup.json"
+    path.write_text(json.dumps({"accounts": [{"credentials": "plain"}]}), encoding="utf-8")
+    monkeypatch.setattr("marketing_system.api.server.DATABASE_BACKUP_PATH", path)
+    r = client.get("/data/db_backup.json", headers={"X-Backup-Token": "s3cret"})
+    assert r.status_code == 403
+    assert "plain" not in r.text
+
+
+def test_dump_never_writes_sensitive_tables_without_secret(monkeypatch):
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+    execute(
+        "INSERT INTO accounts (platform, label, credentials) "
+        "VALUES ('telegram', 'hijacked', 'bot_token')"
+    )
+    _dump_to_json()
+    data = _backup()
+    assert "accounts" not in data
+    assert "bot_token" not in json.dumps(data, ensure_ascii=False)
 
 
 def test_dump_omits_geo_cache_ip():
