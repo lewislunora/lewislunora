@@ -755,6 +755,16 @@
       "utm_source": "",
       "utm_medium": "",
       "utm_campaign": ""
+    },
+    {
+      "id": 54,
+      "page": "/",
+      "referrer": "https://lewislunora.github.io/lewislunora/",
+      "country": "Taiwan",
+      "visited_at": "2026-12-29 23:30:49",
+      "utm_source": "",
+      "utm_medium": "",
+      "utm_campaign": ""
     }
   ],
   "geo_cache": [
@@ -862,6 +872,11 @@
       "country": "Taiwan",
       "city": "Taipei",
       "cached_at": "2026-12-29 13:00:28"
+    },
+    {
+      "country": "Taiwan",
+      "city": "Taipei",
+      "cached_at": "2026-12-29 23:30:49"
     }
   ],
   "comments": [
@@ -4204,6 +4219,14 @@
       "post_type": "tech",
       "author": "酷哥",
       "created_at": "2026-12-29 13:30:51"
+    },
+    {
+      "id": 417,
+      "user_id": null,
+      "content": "別再被「必須組工程團隊」的迷思綁架。我前陣子用 AI 搭了個自動化客服系統，從分析用戶痛點、撰寫邏輯腳本，到後端部署，全由單兵操作完成。關鍵在於將任務拆解為 Prompt 鏈，讓模型互相校驗代碼錯誤。省下的不是預算，而是試錯的時間與認知負荷。想知道我是如何讓 AI 自動偵測並修復 Bug 的嗎？留言「拆解」，分享我的提示詞框架。",
+      "post_type": "short",
+      "author": "AI 每日短想",
+      "created_at": "2026-12-29 21:01:34"
     }
   ],
   "community_threads": [
@@ -4311,7 +4334,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:14"
+      "created_at": "2026-12-29 18:17:09"
     },
     {
       "id": 2,
@@ -4324,7 +4347,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 3,
@@ -4337,7 +4360,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 4,
@@ -4350,7 +4373,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 5,
@@ -4363,7 +4386,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 6,
@@ -4376,7 +4399,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 7,
@@ -4389,7 +4412,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 8,
@@ -4402,7 +4425,7 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 9,
@@ -4415,20 +4438,20 @@
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     },
     {
       "id": 10,
       "platform": "website",
       "day": "2026-12-29",
       "followers": 0,
-      "reach": 8,
-      "engagement": 2,
+      "reach": 9,
+      "engagement": 1,
       "clicks": 0,
       "revenue_cents": 0,
       "extra_json": "{\"affiliate_visitors\": 0}",
       "source": "internal",
-      "created_at": "2026-12-29 10:31:15"
+      "created_at": "2026-12-29 18:17:10"
     }
   ],
   "pages": [],
@@ -4461,7 +4484,7 @@
       "summary": "菜鳥網店老闆王小明，靠一張會自動回覆的 AI 符咒，從零開始把一家小店開成帝國。但有個道士警告他：這東西會吃夢。",
       "genre": "玄幻",
       "status": "serializing",
-      "chapter_count": 160,
+      "chapter_count": 159,
       "last_summary": "",
       "next_available_at": "2026-12-30 11:00:29",
       "created_at": "2026-09-16 07:08:39"
