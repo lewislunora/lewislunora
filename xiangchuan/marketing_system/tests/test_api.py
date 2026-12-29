@@ -450,7 +450,8 @@ class TestAuth:
             "email": "dupe@test.com",
             "password": "password123",
         })
-        assert resp.status_code == 400
+        assert resp.status_code == 409
+        assert "已經註冊" in resp.json()["detail"]
 
     def test_login_valid_credentials(self, client):
         client.post("/api/auth/register", json={
