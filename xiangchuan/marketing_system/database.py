@@ -4,7 +4,6 @@ import sqlite3
 import logging
 import threading
 import time
-from datetime import datetime
 from pathlib import Path
 from .config import DATABASE_PATH, DATABASE_BACKUP_PATH, DATA_DIR
 
@@ -274,14 +273,18 @@ def _dump_to_json():
             for r in rows
         ]
 
+    # 未設 BACKUP_SECRET 時拒絕匯出敏感表，不讀取、也不 fallback 成明文。
     private = {}
-    for table in PRIVATE_BACKUP_TABLES:
-        try:
-            rows = conn.execute(f"SELECT * FROM {table}").fetchall()
-        except Exception:
-            continue
-        private[table] = [dict(r) for r in rows]
+    if _private_backup_cipher():
+        for table in PRIVATE_BACKUP_TABLES:
+            try:
+                rows = conn.execute(f"SELECT * FROM {table}").fetchall()
+            except Exception:
+                continue
+            private[table] = [dict(r) for r in rows]
     conn.close()
+    for table in PRIVATE_BACKUP_TABLES:
+        data.pop(table, None)
 
     blob = _encrypt_private_backup(private) if private else None
     if blob:
@@ -314,37 +317,9 @@ def _dump_to_json():
 
 
 def _try_git_push():
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if not token:
-        return
-    try:
-        import subprocess
-        repo_dir = str(DATABASE_BACKUP_PATH.parent.parent)
-        rel = os.path.relpath(str(DATABASE_BACKUP_PATH), repo_dir)
-        subprocess.run(
-            ["git", "-C", repo_dir, "config", "user.name", "AI Backup"],
-            capture_output=True, timeout=10,
-        )
-        subprocess.run(
-            ["git", "-C", repo_dir, "config", "user.email", "bot@example.com"],
-            capture_output=True, timeout=10,
-        )
-        subprocess.run(
-            ["git", "-C", repo_dir, "add", rel],
-            capture_output=True, timeout=10,
-        )
-        subprocess.run(
-            ["git", "-C", repo_dir, "commit", "-m", f"auto-backup {datetime.now().isoformat()}"],
-            capture_output=True, timeout=10,
-        )
-        subprocess.run(
-            ["git", "-C", repo_dir, "push",
-             f"https://x-access-token:{token}@github.com/lewislunora/lewislunora.git",
-             "main"],
-            capture_output=True, timeout=30,
-        )
-    except Exception as e:
-        logger.warning(f"Git backup push failed: {e}")
+    """備份檔不再推上公開 repo：GitHub Pages 會直接提供 docs/data 靜態檔，
+    繞過 BACKUP_PULL_TOKEN。快照改由私人 Actions artifact 保存。
+    """
 
 
 def _cleanup_public_content():

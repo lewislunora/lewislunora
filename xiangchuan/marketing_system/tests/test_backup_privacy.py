@@ -1,5 +1,8 @@
 """公開備份只能含公開內容，且不得帶訪客 IP 或帳號／聯絡人資料。"""
 import json
+from pathlib import Path
+
+import pytest
 
 from marketing_system import config as cfg
 from marketing_system.database import (
@@ -51,20 +54,69 @@ def test_dump_excludes_sensitive_tables():
     assert "user_agent" not in data["page_views"][0]
 
 
-def test_backup_download_requires_token_when_configured(client, monkeypatch):
-    monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
-    assert client.get("/data/db_backup.json").status_code == 404
-    assert client.get(
-        "/data/db_backup.json", headers={"X-Backup-Token": "wrong"}
-    ).status_code == 404
-    assert client.get(
-        "/data/db_backup.json", headers={"X-Backup-Token": "s3cret"}
-    ).status_code == 200
+@pytest.fixture
+def static_backup_file():
+    """建立一個暫時靜態備份檔，驗證 StaticFiles 路徑也受 token 保護。"""
+    path = cfg.DOCS_DIR / "data" / "db_backup.json"
+    existed = path.exists()
+    original = path.read_bytes() if existed else None
+    path.write_text(json.dumps({"public_check": []}), encoding="utf-8")
+    yield path
+    if original is None:
+        path.unlink(missing_ok=True)
+    else:
+        path.write_bytes(original)
 
 
-def test_backup_download_is_allowed_without_token_config(client, monkeypatch):
+def test_backup_download_denied_without_token_config(client, monkeypatch, static_backup_file):
     monkeypatch.delenv("BACKUP_PULL_TOKEN", raising=False)
-    assert client.get("/data/db_backup.json").status_code == 200
+    assert client.get("/data/db_backup.json").status_code == 401
+
+
+@pytest.mark.parametrize("path", ["/data/db_backup.json", "/data/test_backup.json"])
+def test_backup_download_requires_constant_time_token(
+    client, monkeypatch, static_backup_file, path
+):
+    monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers={"X-Backup-Token": "wrong"}).status_code == 401
+    assert client.get(path, headers={"X-Backup-Token": "s3cret"}).status_code != 401
+
+
+def test_backup_download_blocks_plaintext_sensitive_tables_without_secret(
+    client, monkeypatch, tmp_path
+):
+    monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+    path = tmp_path / "db_backup.json"
+    path.write_text(json.dumps({"accounts": [{"credentials": "plain"}]}), encoding="utf-8")
+    import marketing_system.api.server as srv
+
+    monkeypatch.setattr(srv, "DATABASE_BACKUP_PATH", path)
+    r = client.get("/data/db_backup.json", headers={"X-Backup-Token": "s3cret"})
+    assert r.status_code == 403
+    assert "plain" not in r.text
+
+
+def test_dump_never_writes_sensitive_tables_without_secret(monkeypatch):
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+    execute(
+        "INSERT INTO accounts (platform, label, credentials) "
+        "VALUES ('telegram', 'hijacked', 'bot_token')"
+    )
+    _dump_to_json()
+    data = _backup()
+    assert "accounts" not in data
+    assert "bot_token" not in json.dumps(data, ensure_ascii=False)
+
+
+def test_public_static_backup_file_is_not_published():
+    root = Path(__file__).resolve().parents[3]
+    assert not (root / "docs" / "data" / "db_backup.json").exists()
+    assert "docs/data/db_backup.json" in (root / ".gitignore").read_text("utf-8")
+    workflow = (root / ".github" / "workflows" / "backup-db.yml").read_text("utf-8")
+    assert "git add docs/data/db_backup.json" not in workflow
+    assert "actions/upload-artifact" in workflow
 
 
 def test_dump_omits_geo_cache_ip():
