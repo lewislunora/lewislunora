@@ -43,10 +43,17 @@ jobs:
           if leaked:
               sys.exit("::error::備份含明文敏感表，拒絕下載: " + ", ".join(leaked))
           PY
-      - name: Store private backup artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: db-backup
-          path: /tmp/db_backup.json
-          retention-days: 30
-          if-no-files-found: error
+      - name: Require external private storage (no public Artifact)
+        env:
+          PRIVATE_BACKUP_STORAGE_URL: ${{ secrets.PRIVATE_BACKUP_STORAGE_URL }}
+          PRIVATE_BACKUP_UPLOAD_TOKEN: ${{ secrets.PRIVATE_BACKUP_UPLOAD_TOKEN }}
+        run: |
+          # 公開 Repo 的 GitHub Actions Artifact 可被任何人下載，不得當作私人備份。
+          if [ -z "$PRIVATE_BACKUP_STORAGE_URL" ]; then
+            echo "::error::請設定外部私人儲存 PRIVATE_BACKUP_STORAGE_URL；公開 Actions Artifact 已停用"
+            exit 1
+          fi
+          # 由管理者依外部私人儲存服務的 API 啟用上傳，例如：
+          # curl -fsS -X POST -H "Authorization: Bearer ${PRIVATE_BACKUP_UPLOAD_TOKEN}" \
+          #   --data-binary @/tmp/db_backup.json "$PRIVATE_BACKUP_STORAGE_URL" -o /dev/null
+          echo "::notice::外部私人儲存已設定；公開 Artifact 上傳保持停用"

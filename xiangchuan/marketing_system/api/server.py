@@ -7,6 +7,7 @@ import secrets
 import threading
 import time
 import logging
+from urllib.parse import unquote
 from datetime import datetime, timedelta
 from fastapi import FastAPI, HTTPException, Request, UploadFile, File, Form
 from fastapi.responses import HTMLResponse, JSONResponse, Response, RedirectResponse
@@ -84,6 +85,30 @@ app.include_router(student_router)
 _BACKUP_PATHS = ("/data/db_backup.json", "/data/test_backup.json")
 
 
+def _normalize_backup_path(raw: str) -> str:
+    """正規化路徑：多次 URL 解碼、消除 ../ 與 //、統一大小寫，杜絕旁路。"""
+    value = str(raw or "").split("\x00", 1)[0]
+    for _ in range(3):
+        decoded = unquote(value)
+        if decoded == value:
+            break
+        value = decoded
+    parts = []
+    for seg in value.replace("\\", "/").split("/"):
+        if seg in ("", "."):
+            continue
+        if seg == "..":
+            if parts:
+                parts.pop()
+            continue
+        parts.append(seg.lower())
+    return "/" + "/".join(parts)
+
+
+def _is_backup_path(*candidates) -> bool:
+    return any(_normalize_backup_path(c) in _BACKUP_PATHS for c in candidates)
+
+
 def _backup_token_denied(request: Request):
     """缺漏或錯誤的 BACKUP_PULL_TOKEN 一律 401，使用常數時間比對。"""
     expected = os.getenv("BACKUP_PULL_TOKEN", "").strip()
@@ -96,30 +121,29 @@ def _backup_token_denied(request: Request):
 @app.middleware("http")
 async def _guard_backup_downloads(request: Request, call_next):
     """備份檔（含 StaticFiles 提供的靜態檔）強制驗證 token，並擋下敏感表明文。"""
-    if request.url.path.rstrip("/").lower() in _BACKUP_PATHS:
+    raw_path = request.scope.get("raw_path", b"").decode("latin-1")
+    if _is_backup_path(request.url.path, raw_path):
         denied = _backup_token_denied(request)
         if denied is not None:
             return denied
         from ..database import PRIVATE_BACKUP_TABLES
 
-        target = DATABASE_BACKUP_PATH
-        if target.name == "db_backup.json":
-            try:
-                payload = json.loads(target.read_text("utf-8"))
-            except FileNotFoundError:
-                pass
-            except (ValueError, OSError) as exc:
-                logger.warning("backup inspect failed: %s", type(exc).__name__)
-                return JSONResponse({"detail": "Backup unavailable"}, status_code=503)
-            else:
-                if isinstance(payload, dict):
-                    exposed = sorted(set(payload) & set(PRIVATE_BACKUP_TABLES))
-                    if exposed:
-                        logger.error("backup blocked: plaintext sensitive tables %s", exposed)
-                        return JSONResponse(
-                            {"detail": "Backup blocked: sensitive tables require BACKUP_SECRET"},
-                            status_code=403,
-                        )
+        try:
+            payload = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
+        except FileNotFoundError:
+            pass
+        except (ValueError, OSError) as exc:
+            logger.warning("backup inspect failed: %s", type(exc).__name__)
+            return JSONResponse({"detail": "Backup unavailable"}, status_code=503)
+        else:
+            if isinstance(payload, dict):
+                exposed = sorted(set(payload) & set(PRIVATE_BACKUP_TABLES))
+                if exposed:
+                    logger.error("backup blocked: plaintext sensitive tables %s", exposed)
+                    return JSONResponse(
+                        {"detail": "Backup blocked: sensitive tables require BACKUP_SECRET"},
+                        status_code=403,
+                    )
     return await call_next(request)
 
 
@@ -127,7 +151,8 @@ class _GuardedStaticFiles(StaticFiles):
     """靜態挂载層第二道防線：backup 路徑永不未經驗證送出。"""
 
     async def get_response(self, path, scope):
-        if ("/" + path.lstrip("/")).rstrip("/").lower() in _BACKUP_PATHS:
+        raw_path = scope.get("raw_path", b"").decode("latin-1")
+        if _is_backup_path(path, scope.get("path", ""), raw_path):
             denied = _backup_token_denied(Request(scope))
             if denied is not None:
                 return denied

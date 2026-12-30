@@ -8,6 +8,7 @@ from marketing_system import config as cfg
 from marketing_system.database import (
     _cleanup_public_content,
     _dump_to_json,
+    _restore_from_backup,
     execute,
     fetch,
     fetch_one,
@@ -116,7 +117,117 @@ def test_public_static_backup_file_is_not_published():
     assert "docs/data/db_backup.json" in (root / ".gitignore").read_text("utf-8")
     workflow = (root / ".github" / "workflows" / "backup-db.yml").read_text("utf-8")
     assert "git add docs/data/db_backup.json" not in workflow
-    assert "actions/upload-artifact" in workflow
+    assert "actions/upload-artifact" not in workflow
+    assert "PRIVATE_BACKUP_STORAGE_URL" in workflow
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("/data/db_backup.json", "/data/db_backup.json"),
+        ("/DATA/DB_BACKUP.JSON", "/data/db_backup.json"),
+        ("//data//db_backup.json", "/data/db_backup.json"),
+        ("/data/../data/db_backup.json", "/data/db_backup.json"),
+        ("/data/%2e%2e/data/db_backup.json", "/data/db_backup.json"),
+        ("/data/..%2fdata/db_backup.json", "/data/db_backup.json"),
+        ("/data/%252e%252e/data/db_backup.json", "/data/db_backup.json"),
+        ("\\data\\..\\data\\DB_Backup.json", "/data/db_backup.json"),
+        ("/data/%2e%2e/data/test_backup.json", "/data/test_backup.json"),
+        ("/DATA/TEST_BACKUP.JSON", "/data/test_backup.json"),
+        ("/data/db_backup.json/../db_backup.json", "/data/db_backup.json"),
+    ],
+)
+def test_normalize_backup_path_blocks_traversal(raw, expected):
+    import marketing_system.api.server as srv
+
+    assert srv._normalize_backup_path(raw) == expected
+    assert srv._is_backup_path(raw)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/data/../data/db_backup.json",
+        "http://testserver//data//db_backup.json",
+        "/data/%2e%2e/data/db_backup.json",
+        "/data/..%2fdata/db_backup.json",
+        "/data/%252e%252e/data/db_backup.json",
+        "/DATA/DB_BACKUP.JSON",
+        "/data/../data/test_backup.json",
+        "/DATA/TEST_BACKUP.JSON",
+    ],
+)
+def test_backup_path_normalization_bypass_denied(client, monkeypatch, static_backup_file, path):
+    monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers={"X-Backup-Token": "wrong"}).status_code == 401
+    assert client.get(path, headers={"X-Backup-Token": "s3cret"}).status_code != 401
+
+
+@pytest.mark.parametrize(
+    "static_path",
+    [
+        "data/db_backup.json",
+        "data//db_backup.json",
+        "data/../data/db_backup.json",
+        "data/%2e%2e/data/db_backup.json",
+        "DATA/DB_BACKUP.JSON",
+        "data/test_backup.json",
+    ],
+)
+def test_guarded_static_files_denies_bypass_without_middleware(
+    monkeypatch, static_backup_file, static_path
+):
+    import asyncio
+    import marketing_system.api.server as srv
+
+    monkeypatch.delenv("BACKUP_PULL_TOKEN", raising=False)
+    scope = {
+        "type": "http",
+        "method": "GET",
+        "path": "/" + static_path,
+        "raw_path": ("/" + static_path).encode("latin-1"),
+        "headers": [],
+    }
+    guarded = srv._GuardedStaticFiles(directory=str(cfg.DOCS_DIR), html=True)
+    response = asyncio.run(guarded.get_response(static_path, scope))
+    assert response.status_code == 401
+
+
+def test_test_backup_download_blocks_plaintext_sensitive_tables_without_secret(
+    client, monkeypatch, tmp_path
+):
+    monkeypatch.setenv("BACKUP_PULL_TOKEN", "s3cret")
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+    path = tmp_path / "test_backup.json"
+    path.write_text(json.dumps({"users": [{"password_hash": "plain"}]}), encoding="utf-8")
+    import marketing_system.api.server as srv
+
+    monkeypatch.setattr(srv, "DATABASE_BACKUP_PATH", path)
+    r = client.get("/data/test_backup.json", headers={"X-Backup-Token": "s3cret"})
+    assert r.status_code == 403
+    assert "plain" not in r.text
+
+
+def test_restore_refused_without_backup_secret(monkeypatch):
+    monkeypatch.setenv("BACKUP_SECRET", "enc-only-secret")
+    execute(
+        "INSERT INTO users (username, password_hash, salt, is_active) "
+        "VALUES ('secret_user', 'hash', 'salt', 1)"
+    )
+    execute("INSERT INTO feed_posts (content, post_type) VALUES ('public-marker', 'story')")
+    _dump_to_json()
+    assert "_private" in _backup()
+
+    execute("DELETE FROM users")
+    execute("DELETE FROM feed_posts")
+    execute("INSERT INTO feed_posts (content, post_type) VALUES ('live-marker', 'story')")
+    monkeypatch.delenv("BACKUP_SECRET", raising=False)
+
+    _restore_from_backup()
+
+    assert fetch_one("SELECT id FROM users WHERE username='secret_user'") is None
+    assert fetch("SELECT content FROM feed_posts") == [{"content": "live-marker"}]
 
 
 def test_dump_omits_geo_cache_ip():

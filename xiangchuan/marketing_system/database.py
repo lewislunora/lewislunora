@@ -207,6 +207,12 @@ def _decrypt_private_backup(data: dict) -> dict:
 def _restore_from_backup():
     logger.info("Restoring database from backup JSON...")
     data = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
+    if PRIVATE_BACKUP_FIELD in data and not _private_backup_cipher():
+        # 備份含加密私有區塊但沒有 BACKUP_SECRET：拒絕還原，避免部分還原造成資料不一致。
+        logger.error(
+            "restore refused: backup contains encrypted private data but BACKUP_SECRET is not set"
+        )
+        return
     private = _decrypt_private_backup(data)
     data.pop(PRIVATE_BACKUP_FIELD, None)
     for table, rows in private.items():
@@ -318,7 +324,8 @@ def _dump_to_json():
 
 def _try_git_push():
     """備份檔不再推上公開 repo：GitHub Pages 會直接提供 docs/data 靜態檔，
-    繞過 BACKUP_PULL_TOKEN。快照改由私人 Actions artifact 保存。
+    繞過 BACKUP_PULL_TOKEN；公開 repo 的 Actions Artifact 亦非私人儲存，
+    快照須由外部私人儲存（PRIVATE_BACKUP_STORAGE_URL）保存。
     """
 
 
