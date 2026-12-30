@@ -1,1380 +1,690 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>翔川 Neo｜AI 自動化幫一人公司每天省 4 小時</title>
-<meta name="description" content="專為一人公司與超級個體設計的 AI 自動化解決方案。AI 智能客服 24/7 秒回、行銷自動化一鍵發文、技術架構穩定不當機。免費預約 30 分鐘 AI 盤點。">
+<title>Lewis Lunora｜讓 AI 成為你的工作夥伴 · 智慧客服與企業自動化</title>
+<meta name="description" content="Lewis Lunora 是 AI 助理、智慧客服、企業知識庫與工作流程自動化平台。從智慧客服到企業自動化，讓 AI 幫你把工作做得更快、更好；也提供個人 AI 工具免費體驗。">
 <link rel="canonical" href="https://lewislunora.onrender.com/">
-<link rel="alternate" type="application/rss+xml" title="翔川 Neo RSS" href="/feed.xml">
-<meta property="og:title" content="翔川 Neo｜AI 自動化幫一人公司每天省 4 小時">
-<meta property="og:description" content="專為一人公司設計的 AI 自動化系統。AI 客服 + 行銷自動化 + 技術架構，讓你專注賺錢。">
+<link rel="alternate" type="application/rss+xml" title="Lewis Lunora RSS" href="/feed.xml">
+<meta property="og:title" content="Lewis Lunora｜讓 AI 成為你的工作夥伴">
+<meta property="og:description" content="智慧客服、工作自動化、企業知識助理與個人 AI 工具，陪中小企業與個人把重複工作交給 AI。">
 <meta property="og:image" content="https://lewislunora.onrender.com/assets/og-image.png">
 <meta property="og:url" content="https://lewislunora.onrender.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Lewis Lunora",
-  "alternateName": "翔川 Neo",
-  "jobTitle": "Founder · Chief Architect · AI Automation Consultant",
-  "description": "10+ 年 DevOps、Kubernetes、GCP 雲端架構與 AI 系統整合。協助一人公司建置 24/7 AI 自動化系統。",
-  "knowsAbout": ["Kubernetes", "Docker", "GCP", "CI/CD", "AI integration", "AI automation", "solopreneur systems"],
-  "url": "https://lewislunora.onrender.com/",
-  "sameAs": [
-    "https://github.com/lewislunora",
-    "https://t.me/lewislunora"
-  ],
-  "worksFor": {
-    "@type": "ProfessionalService",
-    "name": "翔川 Neo",
-    "description": "AI 自動化與技術架構服務，專為一人公司與超級個體設計",
-    "priceRange": "NT$30K - NT$150K"
-  }
-}
-</script>
-<link rel="stylesheet" href="widget.css?v=20261005">
+<meta name="robots" content="index,follow">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+/* ════════════════════════════════════════════════════════════════
+   Creative Gradient AI — 淺色科技底、青綠／藍／紫漸層、輕玻璃卡片
+   所有正文 / 次要文字對比度 >= 4.5:1，光暈不覆蓋文字
+   ════════════════════════════════════════════════════════════════ */
 :root{
-  --fs-mega:clamp(36px,5.5vw + 10px,76px);
-  --fs-hero:clamp(28px,4.5vw + 10px,56px);
-  --fs-lg:clamp(22px,3vw + 8px,36px);
-  --fs-base:clamp(16px,1.4vw + 8px,20px);
-  --fs-sm:clamp(14px,1.1vw + 7px,17px);
-  --fs-xs:clamp(12px,0.9vw + 5px,14px);
-  --glass-bg:rgba(255,255,255,.035);
-  --glass-border:rgba(255,255,255,.07);
-  --glass-hover:rgba(255,255,255,.07);
-  --glow-blue:rgba(0,212,255,.15);
-  --glow-purple:rgba(123,104,238,.15);
+  --ink:#0f2238;
+  --ink-2:#314864;
+  --ink-3:#455d79;
+  --brand-1:#0e7490;
+  --brand-2:#1d4ed8;
+  --brand-3:#6d28d9;
+  --link:#0b5f7a;
+  --brand-grad:linear-gradient(120deg,#0e7490 0%,#1d4ed8 52%,#6d28d9 100%);
+  --glass-bg:rgba(255,255,255,.86);
+  --glass-strong:rgba(255,255,255,.94);
+  --glass-border:rgba(14,116,144,.16);
+  --shadow:0 10px 32px rgba(18,48,90,.07);
+  --shadow-hover:0 16px 40px rgba(29,78,216,.12);
   --radius-sm:10px;
   --radius-md:16px;
-  --radius-lg:24px
+  --radius-lg:22px;
+  --fs-lg:clamp(24px,3vw,36px);
+  --fs-base:clamp(16px,1.3vw + 9px,19px);
+  --fs-sm:clamp(15px,1vw + 9px,17px);
+  --fs-xs:clamp(13px,.8vw + 9px,15px);
 }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 html{font-size:16px;-webkit-text-size-adjust:100%}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% -5%,rgba(123,104,238,.16),transparent 70%),
-    radial-gradient(ellipse 45% 35% at 85% 15%,rgba(0,212,255,.08),transparent 70%),
-    radial-gradient(ellipse 50% 40% at 8% 40%,rgba(0,212,255,.06),transparent 70%),
-    #0a0e27;
-  color:#e8ecf4;min-height:100vh;overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
-  cursor:auto
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;
+  background:linear-gradient(180deg,#f0f8fd 0%,#f6f9ff 42%,#f4f6fe 100%);
+  color:var(--ink);min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
 }
-/* Tech grid overlay — fixed, behind content */
+/* 輕量科技格線與邊角漸層：固定在內容後方，不遮擋文字 */
 body::before{
   content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(0,212,255,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,212,255,.045) 1px,transparent 1px);
-  background-size:54px 54px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,#000 30%,transparent 85%);
-  mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,#000 30%,transparent 85%)
+  background:
+    radial-gradient(ellipse 38% 26% at 94% 3%,rgba(109,40,217,.08),transparent 70%),
+    radial-gradient(ellipse 40% 26% at 2% 10%,rgba(14,116,144,.08),transparent 70%),
+    linear-gradient(rgba(14,116,144,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(14,116,144,.035) 1px,transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 60%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 60%,transparent 100%)
 }
-/* Ambient glow orbs */
-body::after{
-  content:'';position:fixed;top:-20%;left:-10%;width:70vw;height:70vw;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,rgba(0,212,255,.1),transparent 60%);
-  animation:orb-drift 18s ease-in-out infinite
-}
-@keyframes orb-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vh)}}
-html.js body{cursor:none}
 a{color:inherit;text-decoration:none}
-/* keep content above the fixed background layers */
-.hero,.section,footer{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.cursor{display:none}body{cursor:auto}}
-@media(prefers-contrast:high){:root{--glass-bg:rgba(255,255,255,.06);--glass-border:rgba(255,255,255,.12)}body{color:#fff}}
-@media(prefers-color-scheme:light){
-  :root{--glass-bg:rgba(255,255,255,.5);--glass-border:rgba(0,0,0,.06);--glass-hover:rgba(255,255,255,.7);--glow-blue:rgba(8,145,178,.08);--glow-purple:rgba(99,102,241,.08)}
-  body{
-    background:
-      radial-gradient(ellipse 60% 45% at 50% -5%,rgba(99,102,241,.1),transparent 70%),
-      radial-gradient(ellipse 45% 35% at 85% 15%,rgba(8,145,178,.06),transparent 70%),
-      #f4f6fa;
-    color:#1a1a2e;
-  }
-  body::before{background-image:linear-gradient(rgba(8,145,178,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(8,145,178,.06) 1px,transparent 1px)}
-  body::after{background:radial-gradient(circle,rgba(8,145,178,.08),transparent 60%)}
-  #particle-canvas{opacity:.4}
-  .nav-brand{color:rgba(26,26,46,.5)}.nav-links a{color:rgba(26,26,46,.45)}.nav-links a:hover{color:#1a1a2e}
-  .nav-links a::after{background:#1a1a2e}
-  nav{background:rgba(255,255,255,.78)!important;border-bottom-color:rgba(0,212,255,.25)!important;box-shadow:0 8px 30px rgba(0,0,0,.08)!important}
-  nav::before{background:linear-gradient(90deg,transparent,rgba(0,212,255,.5),rgba(123,104,238,.5),transparent)}
-  .lang-select{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.06);color:rgba(26,26,46,.45)}
-  .hero h1 .line1{background:linear-gradient(135deg,#1a1a2e 0%,rgba(26,26,46,.3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p,.section-sub,.pain-card p,.svc-card p,.plan-desc,.plan-feats li,.founder-info p,.cta-form-wrap .desc{color:rgba(26,26,46,.45)!important}
-  .pain-card .sol{color:#00a3cc!important}
-  .bento-stat,.pain-bento .pain-card,.svcs-bento .svc-card,.svc-tech-card,.plan-card,.founder-section,.cta-form-wrap,.result-card,.process-step,.faq-item{background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.04);backdrop-filter:none}
-  .pain-bento .pain-card:hover,.svcs-bento .svc-card:hover,.svc-tech-card:hover,.plan-card:hover,.result-card:hover{background:rgba(255,255,255,.75)}
-  .pain-card h3,.svc-card h3,.plan-name,.founder-info h3,.result-card h3,.faq-q{color:#1a1a2e}
-  .founder-info .title{color:rgba(26,26,46,.25)}
-  .founder-chips .chip{background:rgba(0,0,0,.02);border-color:rgba(0,0,0,.04);color:rgba(26,26,46,.4)}
-  .contact-form label{color:rgba(26,26,46,.3)}
-  .plan-price small{-webkit-text-fill-color:rgba(26,26,46,.35)!important}
-  .plan-feats li::before{color:#0891b2}
-  .plan-card.featured{background:rgba(0,212,255,.06)}
-  .plan-note{color:rgba(26,26,46,.25)}
-  .contact-form input,.contact-form select{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.05);color:#1a1a2e;backdrop-filter:none}
-  .contact-form input::placeholder{color:rgba(26,26,46,.15)}
-  .contact-form select option{background:#fff;color:#1a1a2e}
-  footer{border-color:rgba(0,0,0,.025);background:rgba(255,255,255,.5);backdrop-filter:none}
-  .footer-info,.footer-links a,.footer-copy{color:rgba(26,26,46,.18)!important}
-  .footer-labs-title{color:rgba(26,26,46,.3)!important}
-  .footer-labs a{color:rgba(26,26,46,.25)!important}
-  .btn-outline{border-color:rgba(0,0,0,.06);color:rgba(26,26,46,.4)}
-  .btn-outline:hover{background:rgba(0,0,0,.02);border-color:rgba(0,212,255,.3);color:#1a1a2e}
-  .btn-line{background:#06c755;color:#fff}
-  .faq-a{color:rgba(26,26,46,.4)!important}
-  /* ── 補齊所有在亮色模式殘留白字的元素（原本是深底白字，切淺底後不可見）── */
-  .hero h1 .line1{background:linear-gradient(135deg,#1a1a2e 0%,rgba(26,26,46,.35) 100%)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
-  .hero-badge{color:rgba(26,26,46,.6)!important;background:rgba(0,212,255,.1)!important;border-color:rgba(0,212,255,.3)!important}
-  .bento-stat-label{color:rgba(26,26,46,.45)!important}
-  .svc-card .svc-meta{color:rgba(26,26,46,.35)!important}
-  .result-label{color:rgba(26,26,46,.45)!important}
-  .achieve-label{color:rgba(26,26,46,.45)!important}
-  .case-prob{color:rgba(26,26,46,.5)!important}
-  .case-sol{color:rgba(26,26,46,.6)!important}
-  .case-sol strong{color:#6d5bd0}
-  .work-desc{color:rgba(26,26,46,.55)!important}
-  .process-step p{color:rgba(26,26,46,.55)!important}
-  .feed-mini .feed-head{color:rgba(26,26,46,.5)!important}
-  .feed-mini .feed-head .autor{color:#1a1a2e!important}
-  .feed-mini .feed-body{color:#2b3345!important}
-  .feed-empty{color:rgba(26,26,46,.45)!important}
-}
-@media(max-width:768px){
-  :root{--fs-mega:clamp(28px,7vw,44px);--fs-hero:clamp(22px,5.5vw,36px);--fs-lg:clamp(18px,4vw,28px);--fs-base:clamp(15px,3.5vw,18px)}
-}
-/* Custom cursor */
-.cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:#00d4ff;pointer-events:none;z-index:9999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s}
-.cursor.hover{width:28px;height:28px;background:#7b68ee}
-@media(hover:none){body{cursor:auto}.cursor{display:none}}
+.hero,.section,footer,nav{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+@media(prefers-contrast:high){:root{--glass-bg:#fff;--glass-border:#0e7490}}
 
-/* Scroll reveal — only hidden when JS is running, so content never appears broken */
-html.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-html.js .reveal.visible{opacity:1;transform:translateY(0)}
-
-/* Nav */
+/* ── Header ── */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:clamp(.5rem,1.5vw,.8rem) clamp(1rem,3vw,2rem);
-  background:rgba(8,11,32,.7);backdrop-filter:blur(32px) saturate(1.4);
-  -webkit-backdrop-filter:blur(32px) saturate(1.4);
-  border-bottom:1px solid rgba(0,212,255,.12);
-  box-shadow:0 1px 0 rgba(0,212,255,.05),0 8px 30px rgba(0,0,0,.25);
-  display:flex;justify-content:space-between;align-items:center
+  padding:.75rem clamp(1rem,3vw,2rem);
+  background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:0 4px 24px rgba(18,48,90,.05);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem
 }
 nav::before{
-  content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(0,212,255,.4),rgba(123,104,238,.4),transparent)
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:var(--brand-grad);opacity:.85
 }
-.nav-brand{font-size:20px;font-weight:800;letter-spacing:1px;color:rgba(255,255,255,.8)}
-.nav-brand em{font-style:normal;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:1.5rem;align-items:center}
-.nav-right{display:flex;align-items:center;gap:1rem}
-.nav-links a{color:rgba(255,255,255,.5);font-size:13px;transition:color .3s;letter-spacing:.5px;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:#00d4ff;transition:width .3s}
-.nav-links a:hover{color:#fff}
-.nav-links a:hover::after{width:100%}
-.lang-select{background:var(--glass-bg);border:1px solid var(--glass-border);color:rgba(255,255,255,.5);padding:.3rem .6rem;border-radius:var(--radius-sm);font-size:12px;cursor:pointer}
+.nav-brand{font-size:1.2rem;font-weight:800;letter-spacing:.2px;color:var(--ink);white-space:nowrap}
+.nav-brand em{font-style:normal;background:var(--brand-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-fill-color:transparent}
+.nav-right{display:flex;align-items:center;gap:1.25rem;min-width:0}
+.nav-links{display:flex;gap:1.4rem;align-items:center}
+.nav-links a{color:var(--ink-2);font-size:14px;font-weight:600;white-space:nowrap;transition:color .2s}
+.nav-links a:hover{color:var(--brand-1)}
+.gsi-container{display:flex;align-items:center;flex-shrink:0}
+.sn-login-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  padding:.5rem 1.15rem;border-radius:999px;background:var(--brand-grad);
+  box-shadow:0 4px 14px rgba(29,78,216,.2);white-space:nowrap;transition:transform .2s
+}
+.sn-login-link:hover{transform:translateY(-1px);color:#fff}
+.gsi-user{
+  display:flex;align-items:center;gap:.5rem;background:var(--glass-bg);
+  border:1px solid var(--glass-border);border-radius:999px;
+  padding:.3rem .35rem .3rem .75rem;cursor:pointer;white-space:nowrap
+}
+.gsi-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.gsi-name{font-size:13px;font-weight:600;color:var(--ink);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.gsi-logout{font-size:12px;color:var(--ink-3);padding:.2rem .5rem;cursor:pointer;border-radius:6px}
+.gsi-logout:hover{color:#b42318;background:#fff1f0}
+.lang-select{background:#fff;border:1px solid var(--glass-border);color:var(--ink-2);padding:.35rem .55rem;border-radius:8px;font-size:13px;cursor:pointer}
 
-/* Hero — conversion focused */
-.hero{
-  min-height:auto;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;text-align:center;
-  padding:clamp(3rem,4.5vw,4rem) clamp(1rem,3vw,2rem) clamp(1rem,2vw,1.5rem);
-  position:relative;overflow:hidden
-}
-.hero>*{position:relative;z-index:1}
-/* Moon — fixed background behind everything */
-.hero-glow{
-  position:fixed;top:10%;right:6%;transform:none;
-  width:34vmin;height:34vmin;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#f5f7ff 0%,#d6dcff 18%,#8fa0ff 40%,rgba(123,104,238,.25) 62%,transparent 75%);
-  pointer-events:none;z-index:0;
-  box-shadow:0 0 40px rgba(160,175,255,.5),0 0 120px rgba(123,104,238,.35),inset -8px -6px 18px rgba(200,180,255,.35);
-  animation:moon-float 10s ease-in-out infinite
-}
-.hero-glow::before{
-  content:'';position:absolute;inset:-14%;
-  border-radius:50%;
-  border:1px dashed rgba(0,212,255,.22);
-  animation:ring-spin 24s linear infinite
-}
-.hero-glow::after{
-  content:'';position:absolute;inset:-32%;
-  border-radius:50%;
-  border:1px solid rgba(123,104,238,.12);
-  animation:ring-spin 36s linear infinite reverse
-}
-@keyframes ring-spin{to{transform:rotate(360deg)}}
-/* Central hero beam — tech/AI light column */
-.hero::before{
-  content:'';position:absolute;top:-10%;left:50%;transform:translateX(-50%);
-  width:min(900px,120vw);height:120%;
-  background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(0,212,255,.12),transparent 70%),
-             radial-gradient(ellipse 40% 50% at 50% 0%,rgba(123,104,238,.08),transparent 70%);
-  pointer-events:none;z-index:0;opacity:.8
-}
-@keyframes moon-float{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,10px)}}
-.hero::after{
-  content:'';position:fixed;top:6%;right:12%;width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,212,255,.14),transparent 70%);
-  pointer-events:none;z-index:0;animation:float-orb 8s ease-in-out infinite
-}
-@keyframes float-orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(15px,-20px) scale(1.05)}66%{transform:translate(-10px,12px) scale(.97)}}
-.hero-badge{
-  font-size:13px;letter-spacing:2px;text-transform:uppercase;
-  color:rgba(255,255,255,.6);margin-bottom:1.5rem;
-  padding:.45rem 1.3rem;border:1px solid rgba(0,212,255,.22);
-  border-radius:100px;background:rgba(0,212,255,.06);
-  backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:.5rem
-}
-.oc-announce{font-size:12px;letter-spacing:.06em;color:rgba(0,212,255,.85);margin-bottom:.9rem;
-  padding:.3rem 1rem;border:1px dashed rgba(0,212,255,.28);border-radius:8px;display:inline-block}
-.hero-badge::before{
-  content:'';width:7px;height:7px;border-radius:50%;
-  background:#00d4ff;box-shadow:0 0 10px #00d4ff;animation:badge-pulse 2s infinite
-}
-@keyframes badge-pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.hero h1{
-  font-size:var(--fs-mega);font-weight:800;line-height:1.08;
-  margin-bottom:.6rem;letter-spacing:-1px;max-width:90vw;font-size:clamp(34px,5.2vw,64px)
-}
-.hero h1 .line1{display:block;background:linear-gradient(135deg,#e8ecf4 0%,rgba(232,236,244,.4) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero h1 .line2{display:block;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:var(--fs-sm);color:rgba(255,255,255,.4);max-width:600px;margin:0 auto 1.4rem;line-height:1.65}
-.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+/* ── Shared layout ── */
+.section{padding:clamp(3rem,5vw,5.2rem) clamp(1rem,3vw,2rem)}
+.wrap{max-width:1140px;margin:0 auto}
+.section-label{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand-1);margin-bottom:.6rem;text-align:center;font-weight:700}
+.section-title{font-size:var(--fs-lg);font-weight:800;text-align:center;margin-bottom:.7rem;line-height:1.25;color:var(--ink)}
+.section-sub{text-align:center;color:var(--ink-2);margin-bottom:2.2rem;font-size:var(--fs-sm);max-width:640px;margin-left:auto;margin-right:auto;line-height:1.7}
 .btn{
-  display:inline-flex;align-items:center;gap:.5rem;
-  padding:.85rem 2rem;border-radius:var(--radius-sm);
-  font-weight:600;font-size:14px;transition:all .3s;cursor:pointer;border:none;letter-spacing:.3px
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.9rem 1.85rem;border-radius:999px;font-weight:700;font-size:15px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;border:1px solid transparent
 }
-.btn-primary{background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#fff;box-shadow:0 4px 20px rgba(0,212,255,.15),0 0 0 1px rgba(0,212,255,.25),0 0 30px rgba(123,104,238,.15)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,.25),0 0 0 1px rgba(0,212,255,.4),0 0 40px rgba(123,104,238,.25)}
-.btn-outline{background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.22);color:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
-.btn-outline:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.4);color:#fff;box-shadow:0 0 20px rgba(0,212,255,.15)}
-.btn-line{background:#06c755;border:1px solid rgba(6,199,85,.3);color:#fff;box-shadow:0 4px 20px rgba(6,199,85,.15)}
-.btn-line:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(6,199,85,.25);background:#05b34b}
-
-/* Bento stats */
-.bento-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:380px;margin:1.8rem auto 0}
-.bento-stat{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:.6rem .8rem;text-align:center;transition:all .3s;backdrop-filter:blur(8px)}
-.bento-stat:hover{background:var(--glass-hover);border-color:rgba(0,212,255,.12);transform:translateY(-2px)}
-.bento-stat-num{font-size:var(--fs-lg);font-weight:700;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.bento-stat-label{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;letter-spacing:.8px;text-transform:uppercase}
-
-/* Hero AI visual */
-.hero-visual{position:relative;margin:2rem auto 0;width:min(460px,92vw);text-align:left;z-index:1}
-.ai-chat{
-  background:rgba(10,15,38,.8);border:1px solid rgba(0,212,255,.18);
-  border-radius:var(--radius-lg);padding:1.1rem 1.2rem;backdrop-filter:blur(14px);
-  box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(0,212,255,.06),0 0 50px rgba(0,212,255,.05);
-  display:flex;flex-direction:column;gap:.6rem;position:relative;overflow:hidden
+.btn-primary{background:var(--brand-grad);color:#fff;box-shadow:0 8px 24px rgba(29,78,216,.2)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(29,78,216,.28);color:#fff}
+.btn-outline{background:var(--glass-strong);color:var(--brand-1);border-color:rgba(14,116,144,.35);box-shadow:0 4px 16px rgba(18,48,90,.05)}
+.btn-outline:hover{transform:translateY(-2px);border-color:var(--brand-2);color:var(--brand-2)}
+.glass-card{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);backdrop-filter:blur(10px);box-shadow:var(--shadow)
 }
-.ai-chat::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+html.js .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── Hero ── */
+.hero{
+  padding:clamp(7rem,10vw,8.5rem) clamp(1rem,3vw,2rem) clamp(2.5rem,4vw,4rem)
 }
-.ai-chat::after{
-  content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
-  background:linear-gradient(90deg,transparent,#00d4ff,transparent)
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;max-width:1140px;margin:0 auto}
+.hero-copy{text-align:left}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-size:13px;font-weight:700;letter-spacing:.4px;color:var(--brand-1);
+  padding:.45rem 1.05rem;border-radius:999px;
+  background:rgba(14,116,144,.08);border:1px solid rgba(14,116,144,.22)
 }
-.ai-chat-head{font-size:12px;font-weight:600;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:.45rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,255,255,.07)}
-.ai-chat-dot{width:8px;height:8px;border-radius:50%;background:#22e584;box-shadow:0 0 8px #22e584}
-.ai-msg{font-size:13px;line-height:1.55;padding:.55rem .8rem;border-radius:12px;max-width:85%}
-.ai-in{background:rgba(123,104,238,.14);border:1px solid rgba(123,104,238,.2);color:rgba(255,255,255,.85);align-self:flex-start}
-.ai-out{background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.22);color:rgba(255,255,255,.85);align-self:flex-end}
-.ai-tag{background:rgba(0,212,255,.06);border:1px dashed rgba(0,212,255,.25);color:#00d4ff;align-self:center;font-size:12px}
-.ai-float{
-  position:absolute;background:rgba(13,18,45,.85);border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;padding:.4rem .75rem;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);
-  box-shadow:0 6px 18px rgba(0,0,0,.3);backdrop-filter:blur(8px);animation:float-orb 6s ease-in-out infinite
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand-1)}
+.hero h1{
+  font-size:clamp(34px,4.6vw,58px);font-weight:800;line-height:1.18;
+  letter-spacing:-.5px;margin:1.3rem 0 1rem;color:var(--ink)
 }
-.ai-float-1{top:-14px;left:-10px}
-.ai-float-2{bottom:22%;right:-14px;animation-delay:1.2s}
-.ai-float-3{bottom:-14px;left:12%;animation-delay:2.4s}
-@media(prefers-color-scheme:light){
-  .ai-chat{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.06)}
-  .ai-chat-head{color:rgba(26,26,46,.7)}
-  .ai-in{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.18);color:rgba(26,26,46,.8)}
-  .ai-out{background:rgba(8,145,178,.08);border-color:rgba(8,145,178,.18);color:rgba(26,26,46,.8)}
-  .ai-tag{background:rgba(8,145,178,.05);color:#0891b2}
-  .ai-float{background:rgba(255,255,255,.9);border-color:rgba(0,0,0,.08);color:rgba(26,26,46,.8)}
+.hero h1 .grad{
+  background:var(--brand-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-fill-color:transparent
 }
+.hero p.lead{font-size:clamp(16px,1.3vw + 9px,19px);color:var(--ink-2);line-height:1.75;max-width:560px}
+.hero-actions{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:1.9rem}
+.hero-actions .btn{font-size:15.5px;padding:.95rem 1.9rem}
+.hero-note{font-size:14px;color:var(--ink-3);margin-top:1.15rem;line-height:1.6}
 
-/* Sections */
-.section{padding:clamp(2.5rem,4vw,5rem) clamp(1rem,3vw,2rem)}
-.wrap{max-width:1100px;margin:0 auto}
-.section-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(0,212,255,.65);margin-bottom:.6rem;text-align:center;font-weight:600}
-.section-title{font-size:var(--fs-lg);font-weight:700;text-align:center;margin-bottom:.6rem;line-height:1.2}
-.section-sub{text-align:center;color:rgba(255,255,255,.35);margin-bottom:2rem;font-size:var(--fs-sm);max-width:560px;margin-left:auto;margin-right:auto}
+/* Live AI demo — 保留原有 id 與 API 串接 */
+.ai-demo-wrap{width:100%;max-width:480px;margin:0 auto}
+.ai-demo{background:var(--glass-strong);border:1px solid var(--glass-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.ai-demo-head{display:flex;align-items:center;gap:.55rem;padding:.8rem 1rem;border-bottom:1px solid var(--glass-border);font-size:13.5px;font-weight:700;color:var(--ink)}
+.ai-chat-dot{width:9px;height:9px;border-radius:50%;background:#0f9d76;box-shadow:0 0 0 3px rgba(15,157,118,.16)}
+.ai-demo-body{height:260px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;scrollbar-width:thin}
+.ai-demo-msg{max-width:86%;font-size:14px;line-height:1.6;padding:.65rem .85rem;border-radius:14px}
+.ai-demo-msg.bot{background:rgba(109,40,217,.08);border:1px solid rgba(109,40,217,.16);color:var(--ink);align-self:flex-start}
+.ai-demo-msg.you{background:rgba(14,116,144,.1);border:1px solid rgba(14,116,144,.2);color:var(--ink);align-self:flex-end}
+.ai-demo-msg.typing{opacity:.75;font-style:italic}
+.ai-demo-chip-row{display:flex;gap:.45rem;padding:.6rem .8rem;border-top:1px solid var(--glass-border);flex-wrap:wrap}
+.ai-demo-chip{background:#eef5fb;border:1px solid rgba(14,116,144,.22);color:var(--link);font-size:12.5px;font-weight:600;padding:.3rem .7rem;border-radius:999px;cursor:pointer;transition:background .2s}
+.ai-demo-chip:hover{background:#dff0fb}
+.ai-demo-form{display:flex;border-top:1px solid var(--glass-border);background:#fff}
+.ai-demo-form input{flex:1;background:transparent;border:none;outline:none;color:var(--ink);padding:.85rem 1rem;font-size:14px}
+.ai-demo-form input::placeholder{color:var(--ink-3)}
+.ai-demo-form button{background:var(--brand-grad);border:none;color:#fff;padding:.85rem 1.25rem;cursor:pointer;font-weight:700;font-size:14px}
+.hero-entry{font-size:13px;color:var(--ink-3);margin-top:.85rem;text-align:center;line-height:1.6}
 
-/* Pain → bento glass */
-.pain-bento{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:740px;margin:0 auto}
-.pain-bento .pain-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(0,212,255,.09);border-radius:var(--radius-md);padding:1.5rem 1.6rem;transition:all .4s;position:relative;overflow:hidden;backdrop-filter:blur(10px);display:flex;flex-direction:column;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 24px rgba(0,0,0,.2)}
-.pain-bento .pain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00d4ff,transparent);opacity:0;transition:opacity .4s}
-.pain-bento .pain-card:hover::before{opacity:1}
-.pain-bento .pain-card:hover{background:linear-gradient(160deg,rgba(0,212,255,.09),rgba(123,104,238,.05));border-color:rgba(0,212,255,.22);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,212,255,.08),inset 0 1px 0 rgba(255,255,255,.08)}
-.pain-bento .pain-card:first-child{grid-column:1/-1}
-.pain-icon{font-size:1.4rem;margin-bottom:.6rem;display:block}
-.pain-card h3{font-size:var(--fs-base);font-weight:600;margin-bottom:.3rem;color:#e8ecf4}
-.pain-card p{font-size:var(--fs-sm);color:rgba(255,255,255,.4);line-height:1.6}
-.pain-card .sol{display:inline-block;margin-top:.5rem;color:#00d4ff;font-size:var(--fs-xs);font-weight:500}
-
-/* Solutions → Bento Grid (Apple style) */
-.svcs-bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(140px,auto);gap:.9rem;max-width:960px;margin:0 auto}
-.svcs-bento .svc-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(123,104,238,.12);border-radius:var(--radius-lg);padding:1.5rem;transition:all .4s;position:relative;overflow:hidden;display:flex;flex-direction:column;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 24px rgba(0,0,0,.2)}
-.svcs-bento .svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#7b68ee,transparent);opacity:0;transition:opacity .4s}
-.svcs-bento .svc-card:hover::before{opacity:1}
-.svcs-bento .svc-card:hover{background:linear-gradient(160deg,rgba(123,104,238,.1),rgba(0,212,255,.05));border-color:rgba(123,104,238,.28);transform:translateY(-3px);box-shadow:0 8px 30px rgba(123,104,238,.1),inset 0 1px 0 rgba(255,255,255,.08)}
-.svc-card.featured{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,rgba(0,212,255,.07),rgba(123,104,238,.05));border-color:rgba(0,212,255,.16)}
-.svc-card h3{font-size:var(--fs-base);font-weight:600;margin-bottom:.4rem}
-.svc-card .svc-icon{font-size:1.5rem;margin-bottom:.6rem;display:block}
-.svc-card p{font-size:var(--fs-sm);color:rgba(255,255,255,.4);line-height:1.5;flex-grow:1}
-.svc-card .svc-meta{font-size:11px;color:rgba(255,255,255,.28);margin-top:.6rem;letter-spacing:.8px;text-transform:uppercase}
-
-/* Bento mini-graphics */
-.svc-graphic{display:flex;align-items:flex-end;gap:.5rem;height:110px;margin:1rem 0 .6rem;padding:.8rem;border:1px solid rgba(0,212,255,.1);border-radius:12px;background:rgba(0,0,0,.12)}
-.svc-graph-line{flex:1;background:linear-gradient(180deg,#00d4ff,#7b68ee);border-radius:4px 4px 0 0;opacity:.85;transition:transform .3s}
-.svc-graph-line:nth-child(2n){background:linear-gradient(180deg,#7b68ee,#00d4ff)}
-.svc-card.featured:hover .svc-graph-line{transform:scaleY(1.04)}
-.svc-pipeline{display:flex;align-items:center;gap:.4rem;margin:1rem 0 .4rem;font-size:1.1rem}
-.svc-pipeline span{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);border-radius:10px;padding:.3rem .5rem;font-size:1rem}
-.svc-pipeline em{font-style:normal;color:rgba(0,212,255,.5)}
-.svc-bubbles{display:flex;gap:.35rem;margin:1rem 0 .4rem}
-.svc-bub{border-radius:12px;opacity:.9}
-.svc-bub.b1{width:52px;height:20px;background:linear-gradient(135deg,rgba(123,104,238,.5),rgba(123,104,238,.15))}
-.svc-bub.b2{width:38px;height:20px;background:linear-gradient(135deg,rgba(0,212,255,.5),rgba(0,212,255,.15));border-radius:12px}
-.svc-bub.b3{width:26px;height:20px;background:linear-gradient(135deg,rgba(123,104,238,.35),rgba(0,212,255,.2))}
-.svc-wide{grid-column:span 3;flex-direction:row;align-items:center;gap:1rem;padding:1.2rem 1.5rem}
-.svc-wide .svc-icon{font-size:2rem;margin:0;flex-shrink:0}
-.svc-wide-copy{flex:1}
-.svc-wide-copy h3{margin-bottom:.2rem}
-.svc-wide-copy p{margin:0}
-.svc-wide .svc-meta{margin:0;flex-shrink:0}
-
-/* Plans — 接案服務方案 (project pricing) */
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;max-width:960px;margin:0 auto}
-.plan-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(0,212,255,.12);border-radius:var(--radius-lg);padding:1.6rem;display:flex;flex-direction:column;position:relative;overflow:hidden;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 24px rgba(0,0,0,.2);transition:all .4s}
-.plan-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00d4ff,transparent);opacity:0;transition:opacity .4s}
-.plan-card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.28);box-shadow:0 8px 30px rgba(0,212,255,.1),inset 0 1px 0 rgba(255,255,255,.08)}
-.plan-card:hover::before{opacity:1}
-.plan-card.featured{border-color:rgba(0,212,255,.32);background:linear-gradient(160deg,rgba(0,212,255,.08),rgba(123,104,238,.05))}
-.plan-badge{position:absolute;top:0;right:1.2rem;background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:.3rem .8rem;border-radius:0 0 10px 10px}
-.plan-icon{font-size:1.6rem;margin-bottom:.6rem;display:block}
-.plan-name{font-size:var(--fs-base);font-weight:600;margin-bottom:.3rem}
-.plan-price{font-size:var(--fs-hero);font-weight:800;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.2rem;line-height:1.1}
-.plan-price small{font-size:var(--fs-sm);-webkit-text-fill-color:rgba(255,255,255,.35);font-weight:400}
-.plan-desc{font-size:var(--fs-sm);color:rgba(255,255,255,.4);margin-bottom:1rem;line-height:1.6}
-.plan-feats{list-style:none;margin:0 0 1.4rem;flex-grow:1}
-.plan-feats li{font-size:var(--fs-sm);color:rgba(255,255,255,.45);padding:.32rem 0;display:flex;gap:.45rem;line-height:1.4}
-.plan-feats li::before{content:'✓';color:#00d4ff;font-weight:700}
-.plan-card .btn{justify-content:center}
-.plan-note{text-align:center;color:rgba(255,255,255,.3);font-size:var(--fs-xs);margin-top:1.2rem;letter-spacing:.3px}
-
-/* Results — concrete metrics */
-.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;max-width:800px;margin:0 auto}.result-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(0,212,255,.09);border-radius:var(--radius-md);padding:1.5rem;text-align:center;transition:all .3s;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.result-card:hover{background:linear-gradient(160deg,rgba(0,212,255,.08),rgba(123,104,238,.04));border-color:rgba(0,212,255,.2);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,212,255,.08)}
-.result-num{font-size:var(--fs-hero);font-weight:800;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.3rem}
-.result-label{font-size:var(--fs-xs);color:rgba(255,255,255,.3);letter-spacing:.5px}
-
-/* Founder */
-.founder-wrap{position:relative;max-width:740px;margin:0 auto}
-.founder-wrap::before{content:'';position:absolute;top:-2rem;left:-2rem;right:-2rem;bottom:-2rem;background:radial-gradient(ellipse at 30% 50%,var(--glow-blue),transparent 60%);pointer-events:none}
-.founder-section{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:clamp(1.5rem,3vw,2.5rem);display:grid;grid-template-columns:auto 1fr;gap:1.8rem;align-items:start;position:relative;backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(0,0,0,.1)}
-.founder-avatar{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#00d4ff,#7b68ee);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;flex-shrink:0;transform:rotate(-4deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 25px rgba(0,212,255,.15)}
-.founder-avatar:hover{transform:rotate(0deg) scale(1.08)}
-.founder-info h3{font-size:var(--fs-base);font-weight:700;margin-bottom:.3rem}
-.founder-info .title{font-size:var(--fs-xs);color:rgba(255,255,255,.25);margin-bottom:.6rem;letter-spacing:.5px}
-.founder-info p{font-size:var(--fs-sm);color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:.8rem}
-.founder-chips{display:flex;gap:.35rem;flex-wrap:wrap}
-.founder-chips .chip{display:inline-flex;align-items:center;gap:3px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:6px;padding:.3rem .8rem;font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.3px;backdrop-filter:blur(4px);transition:all .2s}
-.founder-chips .chip:hover{background:var(--glass-hover);border-color:rgba(0,212,255,.12);color:#fff}
-
-/* ─── Personal Brand Showcase ─── */
-/* Achievement metric strip */
-.achieve-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;max-width:960px;margin:1.2rem auto 0}
-.achieve-item{background:linear-gradient(160deg,rgba(0,212,255,.07),rgba(123,104,238,.04));border:1px solid rgba(0,212,255,.12);border-radius:var(--radius-md);padding:1.1rem 1.2rem;text-align:center;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:all .3s}
-.achieve-item:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.28)}
-.achieve-num{font-size:1.7rem;font-weight:800;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1.1}
-.achieve-label{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.3px;margin-top:.25rem;display:block}
-/* Case study cards */
-.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem;max-width:960px;margin:0 auto}
-.case-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:1.5rem;display:flex;flex-direction:column;position:relative;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:all .3s}
-.case-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.25);box-shadow:0 8px 30px rgba(0,212,255,.08)}
-.case-industry{font-size:11px;font-weight:700;letter-spacing:1px;color:#00d4ff;text-transform:uppercase;margin-bottom:.4rem}
-.case-title{font-size:var(--fs-base);font-weight:600;margin-bottom:.3rem}
-.case-prob{font-size:var(--fs-xs);color:rgba(255,255,255,.35);margin-bottom:.8rem;line-height:1.5}
-.case-sol{font-size:var(--fs-xs);color:rgba(255,255,255,.45);margin-bottom:1rem;line-height:1.6;flex-grow:1}
-.case-sol strong{color:#7b68ee}
-.case-metric{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,rgba(0,212,255,.12),rgba(123,104,238,.1));border:1px solid rgba(0,212,255,.15);border-radius:8px;padding:.35rem .7rem;font-size:12px;color:#00d4ff;font-weight:700;margin-right:.4rem;margin-bottom:.3rem}
-/* Work / portfolio cards */
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;max-width:960px;margin:0 auto}
-.work-card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(0,212,255,.1);border-radius:var(--radius-md);padding:1.3rem;display:flex;flex-direction:column;gap:.5rem;backdrop-filter:blur(8px);transition:all .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.work-card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.28);background:linear-gradient(160deg,rgba(0,212,255,.07),rgba(123,104,238,.04))}
-.work-icon{font-size:1.6rem}
-.work-title{font-size:var(--fs-sm);font-weight:600}
-.work-desc{font-size:var(--fs-xs);color:rgba(255,255,255,.35);line-height:1.5;flex-grow:1}
-.work-link{font-size:var(--fs-xs);color:#00d4ff;font-weight:600;text-decoration:none}
-.work-link:hover{text-decoration:underline}
-/* Verified credential chips */
-.cred-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
-.cred{display:inline-flex;align-items:center;gap:5px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.14);border-radius:6px;padding:.28rem .7rem;font-size:12px;color:#00d4ff;font-weight:600;letter-spacing:.3px}
-.cred svg{width:13px;height:13px}
-/* Profile links row */
-.profile-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
-.profile-links a{display:inline-flex;align-items:center;gap:6px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:8px;padding:.4rem .9rem;font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;transition:all .2s}
-.profile-links a:hover{background:var(--glass-hover);color:#fff;border-color:rgba(0,212,255,.2)}
-/* Hero personalities — my one-liner subhead */
-.hero-persona{margin-top:.9rem;text-align:center;font-size:var(--fs-base);font-weight:600;background:linear-gradient(135deg,#7b68ee,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-
-/* Process — 3 steps */
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;max-width:800px;margin:0 auto}
-.process-step{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(123,104,238,.12);border-radius:var(--radius-md);padding:1.5rem;text-align:center;backdrop-filter:blur(8px);transition:all .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.process-step:hover{background:linear-gradient(160deg,rgba(123,104,238,.09),rgba(0,212,255,.04));border-color:rgba(123,104,238,.24);transform:translateY(-3px)}
-.process-num{font-size:var(--fs-lg);font-weight:800;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem}
-.process-step h3{font-size:var(--fs-base);font-weight:600;margin-bottom:.3rem}
-.process-step p{font-size:var(--fs-xs);color:rgba(255,255,255,.35);line-height:1.5}
-
-/* FAQ */
-.faq-list{max-width:680px;margin:0 auto}
-.faq-item{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);margin-bottom:.5rem;overflow:hidden;backdrop-filter:blur(8px);transition:all .3s}
-.faq-item:hover{background:var(--glass-hover)}
-.faq-q{padding:1rem 1.4rem;font-size:var(--fs-base);font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.faq-q::after{content:'＋';font-size:18px;color:rgba(255,255,255,.2);transition:transform .3s}
-.faq-item.open .faq-q::after{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;padding:0 1.4rem;font-size:var(--fs-sm);color:rgba(255,255,255,.4);line-height:1.6}
-.faq-item.open .faq-a{max-height:200px;padding:0 1.4rem 1rem}
-
-/* CTA */
-.cta-form-wrap{max-width:500px;margin:0 auto;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:clamp(1.8rem,3vw,2.5rem) clamp(1.2rem,2.5vw,2.5rem);text-align:center;backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(0,0,0,.08)}
-.cta-form-wrap h2{font-size:var(--fs-lg);font-weight:700;margin-bottom:.4rem}
-.cta-form-wrap .desc{font-size:var(--fs-sm);color:rgba(255,255,255,.35);margin-bottom:1.8rem}
-.contact-form{text-align:left}
-.contact-form label{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:.3rem;letter-spacing:.8px;text-transform:uppercase}
-.contact-form input,.contact-form select{width:100%;padding:.65rem .85rem;border-radius:var(--radius-sm);background:var(--glass-bg);border:1px solid var(--glass-border);color:inherit;font-size:var(--fs-sm);outline:none;transition:border .3s,background .3s;font-family:inherit;margin-bottom:.6rem}
-.contact-form select option{background:#1a1f3a;color:#fff}
-.contact-form input:focus,.contact-form select:focus{border-color:#00d4ff;background:var(--glass-hover)}
-.contact-form input::placeholder{color:rgba(255,255,255,.15)}
-.contact-form .btn{width:100%;justify-content:center;margin-top:.3rem}
-.contact-result{margin-top:.6rem;text-align:center;font-size:var(--fs-sm);display:none}
-
-/* Footer */
-footer{border-top:1px solid rgba(255,255,255,.03);padding:clamp(1.5rem,2.5vw,2.5rem) clamp(1rem,3vw,2rem);background:var(--glass-bg);backdrop-filter:blur(12px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:start;width:100%}
-.footer-main{flex:1;min-width:200px}
-.footer-info{font-size:var(--fs-xs);color:rgba(255,255,255,.2);line-height:1.6}
-.footer-info a{color:rgba(255,255,255,.25);transition:color .2s}
-.footer-info a:hover{color:#00d4ff}
-.footer-links{display:flex;gap:1rem}
-.footer-links a{color:rgba(255,255,255,.25);font-size:12px;transition:color .2s;letter-spacing:.5px}
-.footer-links a:hover{color:#00d4ff}
-.footer-labs{min-width:180px;text-align:right}
-.footer-labs-title{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:.4rem}
-.footer-labs a{display:block;font-size:11px;color:rgba(255,255,255,.18);padding:.15rem 0;transition:color .2s}
-.footer-labs a:hover{color:#00d4ff}
-.footer-copy{width:100%;font-size:11px;color:rgba(255,255,255,.1);text-align:center;margin-top:.8rem;letter-spacing:.5px}
-
-/* Chat */
-.chat-bubble{position:fixed;bottom:1.2rem;right:1.2rem;z-index:99;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#fff;font-size:1.3rem;border:none;cursor:pointer;box-shadow:0 4px 25px rgba(0,212,255,.25);transition:transform .2s;backdrop-filter:blur(8px)}
-.chat-bubble:hover{transform:scale(1.1)}
-.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:rgba(0,212,255,.8);color:#fff;padding:.6rem 1.4rem;border-radius:var(--radius-sm);font-size:var(--fs-sm);opacity:0;transition:opacity .5s;pointer-events:none;z-index:200}
-.toast.show{opacity:1}
-
-/* Responsive */
-@media(max-width:900px){.hero h1{font-size:clamp(36px,8vw,60px)}.pain-bento{grid-template-columns:1fr}.pain-bento .pain-card:first-child{grid-column:auto}.results-grid,.process-grid{grid-template-columns:1fr 1fr}.result-card:first-child{grid-column:1/-1}}
-@media(max-width:768px){
-  .hero{padding-top:5rem;padding-bottom:1.8rem}
-  .svcs-bento{grid-template-columns:1fr}
-  .svcs-bento .svc-card.featured{grid-column:auto;grid-row:auto}
-  .plans-grid{grid-template-columns:1fr}
-  .svc-wide{grid-column:auto;flex-direction:column;align-items:flex-start}
-  .svc-wide .svc-meta{margin-left:auto}
-  .founder-section{grid-template-columns:1fr;text-align:center;justify-items:center}
-  .founder-avatar{margin:0 auto}
-  .founder-chips{justify-content:center}
-  .nav-links{gap:.3rem;overflow-x:auto;-webkit-overflow-scrolling:touch;-ms-overflow-style:none;scrollbar-width:none;padding-bottom:3px}
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{font-size:11px;white-space:nowrap;letter-spacing:.5px}
-  .bento-stats{grid-template-columns:1fr 1fr;max-width:260px}
-  .bento-stat:first-child{grid-column:1/-1}
+/* ── 4 大功能 ── */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.feature-card{
+  display:flex;flex-direction:column;gap:.55rem;padding:1.5rem 1.4rem;
+  position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s
 }
-@media(max-width:500px){
-  .hero-actions{gap:.6rem;flex-direction:column}
-  .btn{padding:.65rem 1.2rem;width:100%;justify-content:center;font-size:13px}
-  .results-grid,.process-grid{grid-template-columns:1fr}
-  .result-card:first-child{grid-column:auto}
-  .footer-labs{text-align:left;min-width:auto;width:100%}
-  .footer-wrap{flex-direction:column}
-}
-.feed-mini{max-width:760px;margin:0 auto}
-.feed-mini .feed-item{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:.9rem;transition:all .2s}
-.feed-mini .feed-item:hover{background:rgba(255,255,255,.06);border-color:rgba(0,212,255,.25)}
-.feed-mini .feed-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;font-size:13px;color:rgba(255,255,255,.45)}
-.feed-mini .feed-head .autor{font-weight:700;color:rgba(255,255,255,.75)}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--brand-grad)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:rgba(29,78,216,.3)}
+.feature-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:rgba(14,116,144,.1);font-size:1.35rem;margin-bottom:.35rem}
+.feature-card h3{font-size:17.5px;font-weight:700;color:var(--ink)}
+.feature-card p{font-size:14.5px;line-height:1.7;color:var(--ink-2);flex-grow:1}
+.feature-link{font-size:14px;font-weight:700;color:var(--link);margin-top:.35rem}
+.feature-card:hover .feature-link{text-decoration:underline}
+
+/* ── 企業情境 + 導入流程 ── */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.scenario-card{padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:.55rem;transition:transform .2s,box-shadow .2s}
+.scenario-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.scenario-tag{font-size:12px;font-weight:700;letter-spacing:.8px;color:var(--brand-1);text-transform:uppercase}
+.scenario-card h3{font-size:18px;font-weight:700;color:var(--ink)}
+.scenario-card p{font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.scenario-card .scenario-need{font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--glass-border);padding-top:.7rem;margin-top:.3rem}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.process-step{padding:1.4rem;text-align:center}
+.process-num{font-size:22px;font-weight:800;background:var(--brand-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-fill-color:transparent;margin-bottom:.4rem}
+.process-step h3{font-size:16px;font-weight:700;margin-bottom:.4rem;color:var(--ink)}
+.process-step p{font-size:14px;color:var(--ink-2);line-height:1.65}
+
+/* ── 個人 AI 工具與開放體驗 ── */
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tool-card{display:flex;flex-direction:column;gap:.45rem;padding:1.4rem;transition:transform .2s,box-shadow .2s}
+.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.tool-card h3{font-size:16px;font-weight:700;color:var(--ink)}
+.tool-card p{font-size:14px;color:var(--ink-2);line-height:1.65;flex-grow:1}
+.tool-card .play-go{font-size:13.5px;font-weight:700;color:var(--link)}
+.ticker{display:flex;align-items:center;gap:.75rem;width:min(760px,94vw);margin:1.8rem auto 0;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-strong);box-shadow:var(--shadow)}
+.ticker-tag{flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--brand-grad);border-radius:999px;padding:.25rem .75rem;white-space:nowrap}
+.ticker-track{font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-mini{max-width:820px;margin:1.8rem auto 0}
+.feed-mini .feed-item{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.feed-mini .feed-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:13px;color:var(--ink-3)}
+.feed-mini .feed-head .autor{font-weight:700;color:var(--ink)}
 .feed-mini .feed-head .ago{margin-left:auto}
-.feed-mini .feed-body{font-size:15px;line-height:1.7;color:#e8ecf4;white-space:pre-wrap;word-break:break-word}
-.feed-mini .feed-foot{display:flex;gap:1.2rem;margin-top:.9rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:rgba(255,255,255,.4)}
-.feed-empty{text-align:center;padding:2rem;color:rgba(255,255,255,.25);font-size:14px}
+.feed-mini .feed-body{font-size:14.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.feed-mini .feed-foot{display:flex;gap:1.2rem;margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--glass-border);font-size:13px;color:var(--ink-3)}
+.feed-empty{text-align:center;padding:1.5rem;color:var(--ink-3);font-size:14px}
+.hero-live{text-align:center;font-size:13.5px;color:var(--ink-3);margin-top:1.1rem}
 
-/* ============ 首頁改版：信任區 / hero demo / 精簡 CTA ============ */
-.hero-entry{font-size:12px;letter-spacing:.5px;color:rgba(255,255,255,.45);margin-top:1.2rem}
-.hero-cta-single{display:flex;flex-direction:column;align-items:center;gap:.7rem;margin-top:1.6rem}
-.hero-cta-single .btn-primary{font-size:15px;padding:.9rem 2.2rem}
-.hero-cta-single .sub-line{font-size:12.5px;color:rgba(255,255,255,.45);letter-spacing:.3px;text-align:center;line-height:1.9}
-.hero-cta-single .sub-line a{color:#00d4ff;text-decoration:none}
-.hero-cta-single .sub-line a:hover{text-decoration:underline}
-.hero-secondary{font-size:13px;padding:.7rem 1.6rem}
-.hero-live{font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.2px;margin-top:.3rem}
-
-/* 浮動 emoji 粒子：讓首頁有「活著」的感覺（純 CSS，不吃效能） */
-.hero-float{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.hero-float span{position:absolute;font-size:20px;opacity:.16;animation:float-up linear infinite;will-change:transform}
-@keyframes float-up{
-  0%{transform:translateY(20px) rotate(0deg);opacity:0}
-  12%{opacity:.18}
-  88%{opacity:.14}
-  100%{transform:translateY(-160px) rotate(220deg);opacity:0}
-}
-/* 卡片跟隨滑鼠輕微傾斜（play-card） */
-.play-card{transform:perspective(600px)}
-.play-card.tilting{transition:transform .12s ease-out}
-@media(prefers-reduced-motion:reduce){.hero-float{display:none}}
-
-/* ═══ 首頁「好玩優先」改版：跑馬燈 + 玩什麼卡片 + 導覽精簡 ═══ */
-.ticker{display:flex;align-items:center;gap:.7rem;width:min(720px,92vw);margin:1.2rem auto 0;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--accent-glow);background:var(--accent-soft);text-decoration:none;overflow:hidden}
-.ticker-tag{flex:none;font-size:11px;letter-spacing:.6px;color:var(--accent);border-right:1px solid var(--accent-glow);padding-right:.7rem}
-.ticker-track{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:ticker-in .5s ease}
-html[data-mood="light"] .ticker-track{color:rgba(26,26,46,.7)}
-@keyframes ticker-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.ticker:hover .ticker-track{color:#fff}
-html[data-mood="light"] .ticker:hover .ticker-track{color:#0e7490}
-.play-section{padding-top:2.5rem}
-.play-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.play-card{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:1.15rem 1.2rem 1.05rem;border-radius:18px;text-decoration:none;color:inherit;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--nav-line);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.play-card::after{content:'';position:absolute;inset:-1px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity .18s ease;z-index:-1}
-.play-card:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 10px 34px rgba(0,0,0,.28)}
-.play-card:hover::after{opacity:.55}
-.play-card:hover .play-go{color:#fff;letter-spacing:.5px}
-html[data-mood="light"] .play-card:hover .play-go{color:#042f4a}
-.play-ic{font-size:1.7rem;line-height:1}
-.play-card h3{font-size:15.5px;font-weight:700}
-.play-card p{font-size:13px;line-height:1.65;opacity:.65}
-.play-go{font-size:12px;color:var(--accent);letter-spacing:.3px;margin-top:.35rem;transition:all .18s ease}
-.quick-toys{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;margin:.8rem auto 0;max-width:min(820px,92vw)}
-.toy-btn{border:1px solid var(--nav-line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:inherit;padding:.45rem .85rem;border-radius:999px;font-size:12.5px;cursor:pointer;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
-.toy-btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.26)}
-.prompt-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;padding:.35rem .45rem;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--nav-line)}
-.prompt-chip{padding:.25rem .55rem;font-size:11.5px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.08);transition:all .12s ease}
-.prompt-chip:hover{background:rgba(0,212,255,.25);transform:translateY(-1px)}
-@media(max-width:560px){.quick-toys{gap:.4rem}.toy-btn{font-size:12px;padding:.42rem .72rem}.prompt-strip{max-width:96vw;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;scrollbar-width:none;-ms-overflow-style:none}.prompt-strip::-webkit-scrollbar{display:none}.prompt-chip{white-space:nowrap}}
-.play-carousel{position:relative;margin:0 auto;max-width:min(980px,94vw)}
-.play-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scroll-padding-inline:.5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
-.play-track::-webkit-scrollbar{display:none}
-.play-track .play-card{flex:0 0 min(240px,78vw);scroll-snap-align:center;scroll-snap-stop:always}
-@media(min-width:900px){.play-track .play-card{flex:0 0 calc((100% - 5rem)/6)}}
-.carousel-dots{display:flex;justify-content:center;gap:.35rem;margin-top:.25rem}
-.carousel-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.25);transition:all .16s ease;cursor:pointer}
-.carousel-dot.active{background:#00d4ff;width:18px}
-html[data-mood="light"] .carousel-dot{background:rgba(14,116,144,.25)}
-html[data-mood="light"] .carousel-dot.active{background:#0e7490}
-@media(prefers-reduced-motion:reduce){.play-track{scroll-snap-type:none}}
-.mini-game{margin:1.2rem auto 0;max-width:min(760px,92vw);border-radius:18px;border:1px solid var(--nav-line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.mg-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .85rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+/* 保留既有互動體驗（小遊戲 / 提問條 / 輪播） */
+.play-zone{margin-top:2.4rem;padding-top:2rem;border-top:1px solid var(--glass-border)}
+.play-zone-title{text-align:center;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.play-zone-sub{text-align:center;font-size:13.5px;color:var(--ink-3);margin-bottom:1.2rem}
+.mini-game{max-width:min(720px,94vw);margin:0 auto;border-radius:var(--radius-md);border:1px solid var(--glass-border);background:var(--glass-strong);box-shadow:var(--shadow)}
+.mg-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem 1rem;border-bottom:1px solid var(--glass-border);font-size:14px;color:var(--ink)}
 .mg-title{display:flex;align-items:center;gap:.45rem}
-.mg-board{position:relative;height:clamp(190px,36vw,240px);overflow:hidden;touch-action:none}
-.mg-bubble{position:absolute;bottom:-40px;width:clamp(40px,6vw,56px);height:clamp(40px,6vw,56px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,3.2vw,24px);cursor:pointer;user-select:none;-webkit-user-select:none;will-change:transform,opacity;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease,opacity .16s ease;backdrop-filter:blur(2px)}
+.mg-title small{color:var(--ink-3);font-size:12px}
+.mg-board{position:relative;height:clamp(180px,34vw,230px);overflow:hidden;touch-action:none}
+.mg-bubble{position:absolute;bottom:-40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,3vw,24px);cursor:pointer;user-select:none;-webkit-user-select:none;will-change:transform,opacity;box-shadow:0 8px 20px rgba(29,78,216,.16),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s ease,opacity .16s ease;background:linear-gradient(135deg,rgba(14,116,144,.18),rgba(109,40,217,.22))}
 .mg-bubble.pop{transform:scale(1.4);opacity:0}
 .mg-bubble.float{animation:mg-float linear forwards}
 @keyframes mg-float{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-150vh) rotate(360deg)}}
-.mg-foot{display:flex;align-items:center;justify-content:center;gap:.8rem;padding:.45rem .7rem;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.65)}
-html[data-mood="light"] .mg-foot{color:rgba(26,26,46,.65)}
-.mg-btn{border:1px solid var(--nav-line);background:rgba(255,255,255,.1);color:inherit;padding:.25rem .6rem;border-radius:999px;font-size:11.5px;cursor:pointer}
-.mg-btn:hover{background:rgba(255,255,255,.16)}
-@media(prefers-reduced-motion:reduce){.mg-bubble.float{animation:none;transform:translateY(-40px)}}
-@media(max-width:600px){.play-track .play-card{padding:.95rem 1rem}.play-card h3{font-size:14px}.play-card p{font-size:12px}}
+.mg-foot{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.55rem .8rem;border-top:1px solid var(--glass-border);font-size:13px;color:var(--ink-2)}
+.mg-btn{border:1px solid rgba(14,116,144,.28);background:#eef5fb;color:var(--link);padding:.3rem .75rem;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer}
+.mg-btn:hover{background:#dff0fb}
+.quick-toys{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem;margin:1rem auto 0;max-width:min(860px,94vw)}
+.toy-btn{border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--ink-2);padding:.45rem .9rem;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s,border-color .12s}
+.toy-btn:hover{transform:translateY(-2px);border-color:var(--brand-1);color:var(--brand-1)}
+.prompt-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;padding:.4rem .5rem;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-border)}
+.prompt-chip{padding:.28rem .65rem;font-size:12.5px;border-radius:999px;cursor:pointer;background:#eef5fb;color:var(--ink-2);transition:background .12s}
+.prompt-chip:hover{background:#dff0fb;color:var(--link)}
+.play-carousel{position:relative;margin:1.6rem auto 0;max-width:min(980px,94vw)}
+.play-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scroll-padding-inline:.5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.play-track::-webkit-scrollbar{display:none}
+.play-track .play-card{flex:0 0 min(240px,78vw);scroll-snap-align:center;scroll-snap-stop:always}
+@media(min-width:900px){.play-track .play-card{flex:0 0 calc((100% - 4rem)/4)}}
+.play-card{display:flex;flex-direction:column;gap:.4rem;padding:1.2rem;border-radius:var(--radius-md);text-decoration:none;color:inherit;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.play-card:hover{transform:translateY(-3px);border-color:rgba(29,78,216,.3)}
+.play-ic{font-size:1.6rem;line-height:1}
+.play-card h3{font-size:15px;font-weight:700;color:var(--ink)}
+.play-card p{font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.play-go{font-size:13px;font-weight:700;color:var(--link);margin-top:.3rem}
+.carousel-dots{display:flex;justify-content:center;gap:.4rem;margin-top:.25rem}
+.carousel-dot{width:7px;height:7px;border-radius:999px;background:rgba(14,116,144,.28);transition:all .16s;cursor:pointer;border:none;padding:0}
+.carousel-dot.active{background:var(--brand-2);width:20px}
 
-.hero-partchip{display:inline-block;font-size:11.5px;letter-spacing:.6px;padding:.28rem .7rem;border-radius:999px;margin-bottom:.9rem;border:1px solid var(--accent-glow);color:var(--accent);background:var(--accent-soft)}
-html[data-mood="light"] .hero-partchip{color:#0e7490;border-color:rgba(2,132,199,.3);background:rgba(2,132,199,.07)}
-.ai-demo-wrap{width:min(460px,92vw);margin:1.6rem auto 0;position:relative;z-index:1}
-.ai-demo{background:rgba(10,15,38,.82);border:1px solid rgba(0,212,255,.2);border-radius:16px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.35),0 0 0 1px rgba(0,212,255,.06)}
-.ai-demo-head{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem;border-bottom:1px solid rgba(0,212,255,.12);font-size:12px;font-weight:600;color:rgba(255,255,255,.7)}
-.ai-demo-body{height:236px;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.55rem;scrollbar-width:thin}
-.ai-demo-msg{max-width:82%;font-size:13px;line-height:1.55;padding:.5rem .75rem;border-radius:12px}
-.ai-demo-msg.bot{background:rgba(123,104,238,.16);border:1px solid rgba(123,104,238,.22);color:rgba(255,255,255,.9);align-self:flex-start}
-.ai-demo-msg.you{background:rgba(0,212,255,.14);border:1px solid rgba(0,212,255,.28);color:rgba(255,255,255,.92);align-self:flex-end}
-.ai-demo-msg.typing{opacity:.65;font-style:italic}
-.ai-demo-form{display:flex;border-top:1px solid rgba(0,212,255,.14);background:rgba(0,0,0,.2)}
-.ai-demo-form input{flex:1;background:transparent;border:none;outline:none;color:rgba(255,255,255,.88);padding:.75rem .9rem;font-size:13px}
-.ai-demo-form input::placeholder{color:rgba(255,255,255,.3)}
-.ai-demo-form button{background:rgba(0,212,255,.14);border:none;color:#00d4ff;padding:.75rem 1.1rem;cursor:pointer;font-weight:700;font-size:13px;transition:background .2s}
-.ai-demo-form button:hover{background:rgba(0,212,255,.26)}
-.ai-demo-chip-row{display:flex;gap:.4rem;padding:.55rem .7rem;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap}
-.ai-demo-chip{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.14);color:rgba(255,255,255,.6);font-size:11px;padding:.22rem .55rem;border-radius:999px;cursor:pointer;transition:all .2s}
-.ai-demo-chip:hover{background:rgba(0,212,255,.18);color:#fff}
-.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
-.trust-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1.1rem 1.2rem;backdrop-filter:blur(8px)}
-.trust-card .t-ic{font-size:1.5rem;opacity:.9}
-.trust-card h3{font-size:14.5px;font-weight:700;margin:.5rem 0 .35rem}
-.trust-card p{font-size:12.5px;line-height:1.6;opacity:.65}
-.trust-card .t-tag{display:inline-block;margin-top:.6rem;font-size:11px;color:#00d4ff;letter-spacing:.5px}
-.link-strip{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem;justify-content:center}
-.link-strip a{font-size:13px;color:rgba(255,255,255,.55);border:1px solid rgba(0,212,255,.18);border-radius:999px;padding:.32rem .85rem;transition:all .2s}
-.link-strip a:hover{color:#fff;border-color:rgba(0,212,255,.5);background:rgba(0,212,255,.08)}
-.plan-card.plan-chat{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(0,212,255,.05);border:1px dashed rgba(0,212,255,.35)}
-.plan-card.plan-chat .plan-icon{font-size:1.8rem}
-.plan-card.plan-chat h3{font-size:15.5px}
-.plan-card.plan-chat p{font-size:13px;line-height:1.7;opacity:.75;max-width:240px}
-.contact-form.compact{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;max-width:560px;margin:0 auto}
-.contact-form.compact label{grid-column:1/-1}
-.contact-form.compact .full{grid-column:1/-1}
-@media(max-width:640px){
-  .trust-grid{grid-template-columns:1fr}
-  .contact-form.compact{grid-template-columns:1fr}
-  .ai-demo-body{height:200px}
-}
-@media(prefers-color-scheme:light){
-  .hero-cta-single .sub-line{color:rgba(26,26,46,.5)!important}
-  .hero-entry{color:rgba(26,26,46,.5)!important}
-  .trust-card{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.06);color:#1a1a2e}
-  .trust-card h3{color:#1a1a2e}
-  .trust-card p{color:rgba(26,26,46,.6)!important}
-  .link-strip a{color:rgba(26,26,46,.55);border-color:rgba(0,212,255,.35)}
-  .link-strip a:hover{color:#1a1a2e;background:rgba(0,212,255,.08)}
-  .plan-card.plan-chat{border-color:rgba(0,212,255,.5)}
-  .plan-card.plan-chat h3{color:#1a1a2e}
-}
-/* ════════════════════════════════════════════════════════════════
-   Mood System 3.0 — 色調隨「一天24小時 × 季節 × 節日」自動變換
-   由 <script id="moodEngine"> 依時段注入 --accent/--bg-top/... 變數
-   ════════════════════════════════════════════════════════════════ */
-:root{
-  --accent:#00d4ff;--accent2:#7b68ee;
-  --bg-top:rgba(123,104,238,.16);--bg-mid:rgba(0,212,255,.08);
-  --bg-deep:#0a0e27;--bg-light-deep:#f3f6fc;
-  --orb:rgba(0,212,255,.1);
-  --grid:rgba(0,212,255,.045);
-  --nav-line:rgba(0,212,255,.12);--nav-glow:rgba(0,212,255,.05);
-  --accent-glow:rgba(0,212,255,.5);--accent2-glow:rgba(123,104,238,.5);--accent2-soft:rgba(123,104,238,.15);
-  --btn-glow:rgba(0,212,255,.15);
-  --badge-bg:rgba(0,212,255,.06);--badge-bc:rgba(0,212,255,.22);--badge-txt:rgba(255,255,255,.6);
-  --badge-bg-l:rgba(0,212,255,.1);--badge-bc-l:rgba(0,212,255,.3);--badge-txt-l:rgba(26,26,46,.6);
-  --beam1:rgba(0,212,255,.12);--beam2:rgba(123,104,238,.08);
-  --moon-a:#f5f7ff;--moon-b:#8fa0ff;--moon-glow:rgba(160,175,255,.5);--moon-in:rgba(200,180,255,.35);
-  --muted:rgba(255,255,255,.5);
-  --chip-bg:rgba(0,212,255,.05);--chip-bc:rgba(0,212,255,.18);--chip-txt:rgba(255,255,255,.65);--chip-glow:rgba(0,212,255,.14);
-  --chip-bg-l:rgba(255,255,255,.6);--chip-bc-l:rgba(0,0,0,.07);--chip-txt-l:rgba(26,26,46,.6);--chip-glow-l:rgba(0,212,255,.12);
-  --nav-sub-bg-d:rgba(9,13,34,.96);--nav-sub-bg-l:rgba(255,255,255,.97)
-}
-html[data-mood="dark"]{color-scheme:dark}
-html[data-mood="light"]{color-scheme:light}
-html[data-mood="dark"] body{
-  background:
-    radial-gradient(ellipse 60% 45% at 50% -5%,var(--bg-top),transparent 70%),
-    radial-gradient(ellipse 45% 35% at 85% 15%,var(--bg-mid),transparent 70%),
-    radial-gradient(ellipse 50% 40% at 8% 40%,var(--bg-mid),transparent 70%),
-    var(--bg-deep);
-  color:#e8ecf4}
-html[data-mood="light"] body{
-  background:
-    radial-gradient(ellipse 60% 45% at 50% -5%,var(--bg-top-l,var(--bg-top)),transparent 70%),
-    radial-gradient(ellipse 45% 35% at 85% 15%,var(--bg-mid),transparent 70%),
-    var(--bg-light-deep);
-  color:#1a1a2e}
-html[data-mood="dark"] body::before{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
-html[data-mood="light"] body::before{background-image:linear-gradient(rgba(8,145,178,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(8,145,178,.06) 1px,transparent 1px)}
-body::after{background:radial-gradient(circle,var(--orb),transparent 60%)}
-html[data-mood="dark"] nav{background:rgba(9,13,34,.78);backdrop-filter:blur(32px) saturate(1.4);-webkit-backdrop-filter:blur(32px) saturate(1.4);border-bottom-color:var(--nav-line)!important;box-shadow:0 1px 0 var(--nav-glow),0 8px 30px rgba(0,0,0,.25)!important}
-html[data-mood="light"] nav{background:rgba(255,255,255,.85)!important;border-bottom-color:var(--nav-line)!important;box-shadow:0 8px 30px rgba(0,0,0,.08)!important}
-html[data-mood="dark"] nav::before{background:linear-gradient(90deg,transparent,var(--accent-glow),var(--accent2-glow),transparent)!important}
-html[data-mood="light"] nav::before{background:linear-gradient(90deg,transparent,var(--accent-glow),var(--accent2-glow),transparent)!important}
-html[data-mood="dark"] .nav-brand{color:rgba(255,255,255,.8)}
-html[data-mood="light"] .nav-brand{color:rgba(26,26,46,.5)}
-.nav-brand em{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-fill-color:transparent}
-html[data-mood="dark"] .nav-links a{color:rgba(255,255,255,.55)}
-html[data-mood="light"] .nav-links a{color:rgba(26,26,46,.55)}
-.nav-links a::after{background:var(--accent)}
-.nav-links a:hover{color:var(--accent)}
-.nav-hot{color:var(--accent)!important;font-weight:600}
-/* 主排連結 + CTA 鈕不爆版 */
-.nav-more{position:relative}
-.nav-more summary{list-style:none;cursor:pointer;font-size:12.5px;color:rgba(255,255,255,.55);padding:.5rem .6rem}
-.nav-more summary::-webkit-details-marker{display:none}
-.nav-more[open] summary{color:#fff}
-.nav-more-menu{position:absolute;right:0;top:110%;min-width:150px;max-width:min(180px,42vw);background:#111740;border:1px solid var(--nav-line);border-radius:12px;padding:.4rem;display:grid;box-shadow:0 12px 32px rgba(0,0,0,.4);z-index:60}
-.nav-more-menu a{font-size:13px;color:rgba(255,255,255,.75);padding:.45rem .6rem;border-radius:8px;white-space:nowrap}
-.nav-more-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
-@media(max-width:760px){.nav-more-menu{right:0;left:auto;min-width:132px}}
-.nav-cta{font-size:12.5px;padding:.5rem 1.05rem;border-radius:100px;align-items:center;gap:.35rem;display:inline-flex;width:auto!important;white-space:nowrap}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 20px var(--btn-glow),0 0 0 1px var(--accent-glow),0 0 30px var(--accent2-soft)}
-.btn-primary:hover{box-shadow:0 8px 30px var(--btn-glow),0 0 0 1px var(--accent),0 0 40px var(--accent2-soft)}
-/* 第二排入口：遊戲 / 知識 / AI 配對 / 社群 */
-.nav-sub-links{position:absolute;left:50%;top:100%;transform:translateX(-50%);display:flex;gap:.9rem;align-items:center;padding:.55rem 1.2rem;border:1px solid var(--glass-border);border-top:none;border-radius:0 0 14px 14px;backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);white-space:nowrap;z-index:99;font-size:12.5px;letter-spacing:.3px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
-html[data-mood="dark"] .nav-sub-links{background:var(--nav-sub-bg-d)}
-html[data-mood="light"] .nav-sub-links{background:var(--nav-sub-bg-l)}
-@media(max-width:1024px){.nav-sub-links{display:none}}
-.nav-sub-label{color:var(--muted);letter-spacing:1px;font-weight:500;text-transform:uppercase;font-size:11px}
-.nav-sub-links a{color:var(--muted);transition:.25s;padding:.28rem .5rem;border-radius:8px}
-.nav-sub-links a:hover{color:var(--accent);background:var(--chip-bg)}
-html[data-mood="light"] .nav-sub-links a:hover{background:rgba(0,0,0,.05)}
-/* Hero 熱門內容入口磁貼 */
-.portal-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:-.5rem 0 1.5rem;position:relative;z-index:1;max-width:860px}
-.portal-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .8rem;border:1px solid var(--chip-bc);border-radius:100px;background:var(--chip-bg);backdrop-filter:blur(6px);color:var(--chip-txt);font-size:12.5px;letter-spacing:.3px;transition:transform .25s,border-color .25s,box-shadow .25s,color .25s;cursor:pointer}
-.portal-chip span{font-size:14px;line-height:1}
-.portal-chip b{font-weight:700}
-.portal-chip small{opacity:.55;margin-left:.1rem}
-.portal-chip:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 18px var(--chip-glow);color:var(--accent)}
-html[data-mood="light"] .portal-chip{background:var(--chip-bg-l);border-color:var(--chip-bc-l);color:var(--chip-txt-l)}
-html[data-mood="light"] .portal-chip:hover{border-color:var(--accent);box-shadow:0 6px 18px var(--chip-glow-l);color:var(--accent)}
-/* 重點數值／光暈跟著色調走 */
-.bento-stat-num{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-fill-color:transparent}
-.hero-badge{color:var(--badge-txt);border-color:var(--badge-bc);background:var(--badge-bg)}
-html[data-mood="light"] .hero-badge{color:var(--badge-txt-l)!important;background:var(--badge-bg-l)!important;border-color:var(--badge-bc-l)!important}
-.hero-glow{background:radial-gradient(circle at 35% 35%,var(--moon-a) 0%,var(--moon-b) 40%,var(--accent2-soft) 62%,transparent 75%);box-shadow:0 0 40px var(--moon-glow),0 0 120px var(--accent2-soft),inset -8px -6px 18px var(--moon-in)}
-.hero::before{background:radial-gradient(ellipse 50% 60% at 50% 0%,var(--beam1),transparent 70%),radial-gradient(ellipse 40% 50% at 50% 0%,var(--beam2),transparent 70%)}
-/* 亮色模式的互動元件同步 */
-html[data-mood="light"] .trust-card{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.06);color:#1a1a2e}
-html[data-mood="light"] .trust-card p{color:rgba(26,26,46,.6)}
-html[data-mood="light"] .link-strip a{color:rgba(26,26,46,.55);border-color:var(--badge-bc-l)}
-html[data-mood="light"] .link-strip a:hover{color:#1a1a2e;background:rgba(0,212,255,.08)}
-html[data-mood="light"] .hero-cta-single .sub-line{color:rgba(26,26,46,.5)}
-html[data-mood="light"] .hero-entry{color:rgba(26,26,46,.5)}
-html[data-mood="light"] .ai-demo{background:rgba(255,255,255,.55);border-color:var(--chip-bc-l);box-shadow:0 16px 50px rgba(0,0,0,.1)}
-html[data-mood="light"] .ai-demo-head{color:rgba(26,26,46,.72);border-bottom-color:var(--chip-bc-l)}
-html[data-mood="light"] .ai-demo-msg.bot{background:rgba(123,104,238,.12);color:rgba(26,26,46,.85);border-color:rgba(123,104,238,.2)}
-html[data-mood="light"] .ai-demo-msg.you{background:rgba(0,212,255,.12);color:rgba(26,26,46,.9);border-color:rgba(0,212,255,.25)}
-html[data-mood="light"] .ai-demo-form{background:rgba(0,0,0,.02);border-top-color:var(--chip-bc-l)}
-html[data-mood="light"] .ai-demo-form input{color:rgba(26,26,46,.85)}
-html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)}
+/* ── 企業導入洽詢 ── */
+.cta-form-wrap{max-width:640px;margin:0 auto;padding:clamp(1.6rem,3vw,2.4rem);text-align:center}
+.cta-form-wrap h2{font-size:var(--fs-lg);font-weight:800;margin-bottom:.5rem;color:var(--ink)}
+.cta-form-wrap .desc{font-size:var(--fs-sm);color:var(--ink-2);margin-bottom:1.6rem;line-height:1.7}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;text-align:left}
+.contact-form label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:.35rem}
+.contact-form input,.contact-form select{width:100%;padding:.7rem .9rem;border-radius:var(--radius-sm);background:#fff;border:1px solid rgba(14,116,144,.26);color:var(--ink);font-size:15px;outline:none;font-family:inherit}
+.contact-form input:focus,.contact-form select:focus{border-color:var(--brand-2)}
+.contact-form input::placeholder{color:var(--ink-3)}
+.contact-form .full{grid-column:1/-1}
+.contact-form .btn{width:100%}
+.contact-result{margin-top:.6rem;text-align:center;font-size:14px;font-weight:700;display:none}
+.contact-hint{font-size:13px;color:var(--ink-3);margin-top:.7rem}
+.contact-hint a{color:var(--link);font-weight:700;text-decoration:underline}
+
+/* ── 價格方案 ── */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.plan-card{padding:1.6rem 1.5rem;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.plan-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--brand-grad)}
+.plan-card.featured{border-color:rgba(29,78,216,.34);box-shadow:var(--shadow-hover)}
+.plan-badge{position:absolute;top:0;right:1.1rem;background:var(--brand-grad);color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;padding:.3rem .75rem;border-radius:0 0 9px 9px}
+.plan-name{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.plan-price{font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--brand-2);line-height:1.2;margin-bottom:.35rem}
+.plan-price small{font-size:14px;font-weight:600;color:var(--ink-3)}
+.plan-desc{font-size:14px;color:var(--ink-2);line-height:1.65;margin-bottom:.9rem}
+.plan-feats{list-style:none;margin:0 0 1.2rem;flex-grow:1}
+.plan-feats li{font-size:14px;color:var(--ink-2);padding:.28rem 0;display:flex;gap:.5rem;line-height:1.5}
+.plan-feats li::before{content:'✓';color:var(--brand-1);font-weight:800}
+.plan-card .btn{width:100%}
+.plan-note{text-align:center;color:var(--ink-2);font-size:14px;line-height:1.7;margin-top:1.4rem;background:rgba(14,116,144,.07);border:1px solid rgba(14,116,144,.2);border-radius:var(--radius-sm);padding:.85rem 1rem}
+
+/* ── FAQ ── */
+.faq-list{max-width:780px;margin:0 auto}
+.faq-item{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);margin-bottom:.65rem;overflow:hidden}
+.faq-q{padding:1rem 1.3rem;font-size:var(--fs-base);font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q::after{content:'＋';font-size:19px;color:var(--brand-1);transition:transform .25s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;padding:0 1.3rem;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.75}
+.faq-item.open .faq-a{max-height:320px;padding:0 1.3rem 1.1rem}
+
+/* ── Footer ── */
+footer{border-top:1px solid var(--glass-border);padding:clamp(2rem,3vw,3rem) clamp(1rem,3vw,2rem) 1rem;background:rgba(255,255,255,.8)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:start;width:100%}
+.footer-main{flex:1;min-width:240px}
+.footer-brand{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:.45rem}
+.footer-info{font-size:14px;color:var(--ink-2);line-height:1.7}
+.footer-info a{color:var(--link);font-weight:600}
+.footer-info a:hover{text-decoration:underline}
+.footer-links{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.8rem}
+.footer-links a{color:var(--ink-2);font-size:13.5px;font-weight:600}
+.footer-links a:hover{color:var(--brand-1);text-decoration:underline}
+.footer-copy{width:100%;font-size:13px;color:var(--ink-3);text-align:center;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--glass-border)}
+.footer-counter{text-align:center;padding:.4rem 1rem .8rem;font-size:12.5px;color:var(--ink-3)}
+
+/* ── WebChat widget（widget.js 掛載，深底白字高對比） ── */
+.chat-bubble{position:fixed;bottom:1.2rem;right:1.2rem;z-index:99;width:50px;height:50px;border-radius:50%;background:var(--brand-grad);color:#fff;font-size:1.25rem;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(29,78,216,.28);transition:transform .2s}
+.chat-bubble:hover{transform:scale(1.08)}
+.chat-panel{position:fixed;bottom:5rem;right:1.2rem;z-index:98;width:min(360px,calc(100vw - 2rem));height:min(520px,74vh);background:#14243c;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-md);box-shadow:0 18px 50px rgba(10,25,50,.3);display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-header{padding:.85rem 1.1rem;background:linear-gradient(120deg,rgba(14,116,144,.35),rgba(109,40,217,.35));border-bottom:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center}
+.chat-header h3{font-size:15px;color:#fff}
+.chat-close{background:none;border:none;color:#e6f0ff;font-size:18px;cursor:pointer}
+.chat-login-prompt{padding:2.5rem 1.5rem;text-align:center;color:#e6f0ff;font-size:14.5px;line-height:1.7;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btn-login-local{background:var(--brand-grad);color:#fff;border:none;border-radius:999px;padding:.6rem 1.3rem;font-size:14px;font-weight:700;cursor:pointer}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;color:#eef5ff;font-size:14px;line-height:1.6}
+.chat-suggestions{display:flex;gap:.4rem;flex-wrap:wrap;padding:.5rem .75rem;border-top:1px solid rgba(255,255,255,.12)}
+.chat-suggestions button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#eef5ff;border-radius:999px;padding:.3rem .65rem;font-size:12.5px;cursor:pointer}
+.chat-input-area{display:flex;border-top:1px solid rgba(255,255,255,.14)}
+.chat-input-area input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:.75rem .9rem;font-size:14px}
+.chat-input-area input::placeholder{color:#c2d2e8}
+.chat-send{background:var(--brand-grad);border:none;color:#fff;font-weight:700;padding:.75rem 1rem;cursor:pointer}
+.login-modal{background:#14243c;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-md);padding:2rem;width:340px;max-width:90vw;position:relative;color:#eef5ff;box-shadow:0 20px 60px rgba(10,25,50,.4)}
+.login-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:#e6f0ff;font-size:1.2rem;cursor:pointer}
+
 @media(max-width:1024px){
-  .nav-links{gap:.6rem}
-  .nav-links a{font-size:12px;letter-spacing:.3px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{gap:.9rem}
+  .nav-links a{font-size:13.5px}
 }
 @media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero{padding-top:6.5rem}
+  .scenario-grid,.tool-grid,.plans-grid,.process-grid{grid-template-columns:1fr}
+  .nav-links{gap:.75rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .nav-links::-webkit-scrollbar{display:none}
   .lang-select{display:none}
-  .nav-cta{padding:.45rem .75rem;font-size:11.5px}
-  .portal-chip small{display:none}
-  .portal-chip{padding:.38rem .7rem}
+}
+@media(max-width:560px){
+  .feature-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .contact-form{grid-template-columns:1fr}
+  .nav-brand{font-size:1.05rem}
+  .nav-right{gap:.6rem}
+  .prompt-strip{max-width:94vw;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;scrollbar-width:none}
+  .prompt-strip::-webkit-scrollbar{display:none}
+  .prompt-chip{white-space:nowrap}
 }
 </style>
-
-<!-- seo-geo:auto:start -->
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-<link rel="sitemap" type="application/xml" href="https://lewislunora.onrender.com/sitemap.xml">
-<meta property="og:locale" content="zh_TW">
-<script type="application/ld+json" data-seo-geo="auto">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://lewislunora.onrender.com/#website",
-      "url": "https://lewislunora.onrender.com",
-      "name": "翔川 Neo",
-      "description": "專為一人公司與超級個體設計的 AI 自動化系統：AI 智能客服、行銷自動化、技術架構與內容生成，每天幫你省下 4 小時。",
-      "inLanguage": "zh-TW",
-      "publisher": {
-        "@id": "https://lewislunora.onrender.com/#organization"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://lewislunora.onrender.com/#organization",
-      "name": "翔川 Neo",
-      "url": "https://lewislunora.onrender.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://lewislunora.onrender.com/assets/og-image.png"
-      },
-      "sameAs": [
-        "https://github.com/lewislunora",
-        "https://t.me/lewislunora"
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://lewislunora.onrender.com/#webpage",
-      "url": "https://lewislunora.onrender.com/",
-      "name": "翔川 Neo｜AI 自動化幫一人公司每天省 4 小時",
-      "description": "專為一人公司與超級個體設計的 AI 自動化解決方案。AI 智能客服 24/7 秒回、行銷自動化一鍵發文、技術架構穩定不當機。免費預約 30 分鐘 AI 盤點。",
-      "isPartOf": {
-        "@id": "https://lewislunora.onrender.com/#website"
-      },
-      "inLanguage": "zh-TW",
-      "dateModified": "2026-12-"
-    }
-  ]
-}
-</script>
-<!-- seo-geo:auto:end -->
 </head>
 <body>
-<script id="moodEngine">
-/* Mood System 3.0 — 色調隨「一天24小時 × 季節 × 節日」自動變換 */
-(function(){
-  var hexA=function(hex,a){
-    if(!/^#/.test(hex))return hex;
-    var h=hex.replace('#','');
-    return 'rgba('+parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16)+','+a+')';
-  };
-  var d=new Date(), mm=d.getMonth()+1;
-  var h=d.getHours();
-  /* 24 小時：6:00–17:59 亮色，其餘深色 */
-  var mood=(h>=6&&h<18)?'light':'dark';
-  document.documentElement.setAttribute('data-mood',mood);
-
-  /* 時段配色：清晨／上午／中午／下午／傍晚／夜晚各有色調，讓「一天的變化」看得見 */
-  var dayparts=[
-    {k:'dawn',      label:'清晨', accent:'#38bdf8', accent2:'#a5b4fc'},
-    {k:'morning',   label:'上午', accent:'#22d3ee', accent2:'#34d399'},
-    {k:'noon',      label:'中午', accent:'#facc15', accent2:'#fb923c'},
-    {k:'afternoon', label:'下午', accent:'#60a5fa', accent2:'#818cf8'},
-    {k:'evening',   label:'傍晚', accent:'#fb7185', accent2:'#c084fc'},
-    {k:'night',     label:'夜晚', accent:'#818cf8', accent2:'#22d3ee'}
-  ];
-  var partKey=h<5?'night':h<8?'dawn':h<12?'morning':h<14?'noon':h<18?'afternoon':h<21?'evening':'night';
-  var part=dayparts.filter(function(p){return p.k===partKey})[0];
-
-  /* 季節 */
-  var seasons=[
-    {m:[3,4,5],label:'春季',accent:'#2dd4bf',accent2:'#a7f3d0'},
-    {m:[6,7,8],label:'夏季',accent:'#22d3ee',accent2:'#4ade80'},
-    {m:[9,10,11],label:'秋季',accent:'#f59e0b',accent2:'#fb923c'},
-    {m:[12,1,2],label:'冬季',accent:'#818cf8',accent2:'#38bdf8'}
-  ];
-  var season=seasons.filter(function(s){return s.m.indexOf(mm)>=0})[0]||seasons[0];
-
-  /* 節日（台灣／重要節日，以 2026 近似日期） */
-  var holidays=[
-    {d:[1,1],    icon:'🎊',label:'元旦',   accent:'#fbbf24',accent2:'#f59e0b',msg:'新年快樂，今年穩穩起步'},
-    {d:[2,17],   icon:'🧧',label:'農曆新年',accent:'#ef4444',accent2:'#f59e0b',msg:'新年快樂，開工大吉'},
-    {d:[5,10],   icon:'🌷',label:'母親節', accent:'#f472b6',accent2:'#fb7185',msg:'把時間還給媽媽，AI 顧店'},
-    {d:[6,19],   icon:'🐲',label:'端午',   accent:'#22c55e',accent2:'#a3e635',msg:'端午安康，系統照常值班'},
-    {d:[8,8],    icon:'🦸',label:'父親節', accent:'#60a5fa',accent2:'#38bdf8',msg:'爸爸節快樂'},
-    {d:[9,25],   icon:'🌕',label:'中秋',   accent:'#fbbf24',accent2:'#f97316',msg:'中秋連假，AI 替你看家'},
-    {d:[10,10],  icon:'🇹🇼',label:'雙十',   accent:'#ef4444',accent2:'#fbbf24',msg:'雙十連假，AI 不放假'},
-    {d:[12,25],  icon:'🎄',label:'聖誕',   accent:'#f87171',accent2:'#fbbf24',msg:'Merry Christmas'},
-    {d:[12,31],  icon:'🎆',label:'跨年',   accent:'#c084fc',accent2:'#fbbf24',msg:'跨年倒數，AI 陪你守夜'}
-  ];
-  var today=new Date(2026,mm-1,d.getDate());
-  var holiday=null;
-  for(var i=0;i<holidays.length;i++){
-    var H=holidays[i],Hd=new Date(2026,H.d[0]-1,H.d[1]);
-    var diff=Math.round((today-Hd)/86400000);
-    if(diff>=-1&&diff<=0){holiday=H;break;}   /* 節日當天與前一天就切換 */
-  }
-  var accent=holiday?holiday.accent:part.accent;
-  var accent2=holiday?holiday.accent2:part.accent2;
-
-  /* 時段問候 */
-  var greetMsg=
-    (holiday?holiday.msg+' ':(''))+
-    [ '晨起一杯咖啡，AI 先幫你把站點跑著',
-      '白天正忙，瑣事丟給 AI',
-      '下午茶時間，AI 繼續盯哨',
-      '下班了，客戶交給 AI，你休息',
-      '夜貓子的系統，AI 徹夜守護',
-      '夜深了 AI 在，0 點不當機'
-    ][h<6?5:h<11?0:h<14?1:h<17?2:h<19?3:h<23?4:5];
-  var badgeText=((holiday?(holiday.icon+' '+holiday.label+' · '):'')
-      +greetMsg
-      +(season.label==='夏季'||season.label==='冬季'?'':' · '+season.label)).replace(/undefined|NaN/g,'');
-  /* 時段指示（固定顯示，讓人看得出現在是早/中/晚哪一段） */
-  var partChip=document.createElement('div');
-  partChip.className='hero-partchip';
-  partChip.textContent=part.label+'時段 · 每天 '+dayparts.map(function(d){return d.label;}).join('／');
-  function updateBadge(){
-    var badge=document.getElementById('heroBadge');
-    if(!badge)return;
-    badge.textContent=badgeText;
-    var old=document.querySelector('.hero-partchip');
-    if(old)old.remove();
-    var hero=document.querySelector('.hero');
-    if(hero)hero.insertBefore(partChip,hero.firstChild.nextSibling);
-  }
-  if(document.readyState!=='loading')updateBadge();
-  else document.addEventListener('DOMContentLoaded',updateBadge);
-
-  /* 注入配色變數 */
-  var css=document.createElement('style');css.id='moodVars';css.textContent=':root{'+
-    '--accent:'+accent+';--accent2:'+accent2+';'+
-    '--accent-glow:'+hexA(accent,.5)+';--accent2-glow:'+hexA(accent2,.5)+';--accent2-soft:'+hexA(accent2,.16)+';'+
-    '--btn-glow:'+hexA(accent,.2)+';'+
-    '--badge-bg:'+hexA(accent,.06)+';--badge-bc:'+hexA(accent,.22)+';--badge-txt:'+(mood==='dark'?'rgba(255,255,255,.6)':'rgba(26,26,46,.65)')+';'+
-    '--badge-bg-l:'+hexA(accent,.1)+';--badge-bc-l:'+hexA(accent,.3)+';--badge-txt-l:rgba(26,26,46,.65);'+
-    '--bg-top:'+hexA(accent2,mood==='dark'?.18:.12)+';--bg-mid:'+hexA(accent,mood==='dark'?.08:.06)+';'+
-    '--orb:'+hexA(accent,.1)+';--grid:'+hexA(accent,mood==='dark'?.045:.05)+';'+
-    '--nav-line:'+hexA(accent,.2)+';--nav-glow:'+hexA(accent,.06)+';'+
-    '--beam1:'+hexA(accent,.12)+';--beam2:'+hexA(accent2,.08)+';'+
-    '--moon-a:'+(mood==='dark'?'#f5f7ff':'#ffffff')+';--moon-b:'+accent2+';--moon-glow:'+hexA(accent2,.4)+';--moon-in:'+hexA(accent2,.3)+';'+
-    '--chip-bg:'+hexA(accent,mood==='dark'?.05:.06)+';--chip-bc:'+hexA(accent,.22)+';--chip-txt:'+(mood==='dark'?'rgba(255,255,255,.65)':'rgba(26,26,46,.6)')+';--chip-glow:'+hexA(accent,.14)+';'+
-    '--muted:'+(mood==='dark'?'rgba(255,255,255,.5)':'rgba(26,26,46,.55)')+';'+
-    '}';
-  document.head.appendChild(css);
-
-  /* 每 15 分鐘重算（跨時段／午夜自動換色），不重載網頁 */
-  setInterval(function(){
-    var nh=new Date().getHours();
-    var nm=(nh>=6&&nh<18)?'light':'dark';
-    if(nm!==mood){location.reload();return;}
-    /* 時段切換（清晨→上午…）只換色與指示，不重載頁面 */
-    var nk=nh<5?'night':nh<8?'dawn':nh<12?'morning':nh<14?'noon':nh<18?'afternoon':nh<21?'evening':'night';
-    if(nk!==partKey){location.reload();}
-  },60*1000);
-})();
-</script>
-<div class="cursor" id="cursor"></div>
-
+<!-- Header：品牌 / 產品 / 企業服務 / 登入（登入由 widget.js 掛載，保留原流程） -->
 <nav>
-  <div class="nav-brand"><em>翔川 Neo</em></div>
+  <div class="nav-brand">Lewis <em>Lunora</em></div>
   <div class="nav-right">
     <div class="nav-links">
-      <a href="#play">玩什麼</a>
-      <a href="#achievements">成效</a>
-      <a href="novels.html" class="nav-hot">📖 小說</a>
-      <a href="thoughts/">🧰 筆記</a>
-      <details class="nav-more">
-        <summary>更多 ▾</summary>
-        <div class="nav-more-menu">
-          <a href="#results">案例</a><a href="product/">方案</a>
-          <a href="ai-code-review/">AI 審碼</a><a href="social/">🔥 短內容</a>
-          <a href="matching.html">⚡ AI 配對</a><a href="guides/">🗂 知識庫</a>
-          <a href="play.html">🎲 今日角色卡</a><a href="showcase.html">🎬 短劇實驗室</a><a href="community/">💬 社群串</a><a href="money.html">💰 創業・賺錢資訊</a><a href="jobs.html">💼 找工作・找人才</a><a href="tasks.html">🎯 任務牆</a><a href="calendar.html">📅 行事曆</a><a href="shop.html">🛍 全球電商選物</a><a href="affiliate.html">🛠 夥伴計畫</a>
-        </div>
-      </details>
-      <a href="#contact" class="btn btn-primary nav-cta">🎯 免費聊聊 30 分</a>
+      <a href="#services">產品</a>
+      <a href="#enterprise">企業服務</a>
+      <a href="#personal">個人工具</a>
+      <a href="#plans">價格方案</a>
     </div>
-    <select class="lang-select" onchange="switchLang(this.value)">
+    <select class="lang-select" onchange="switchLang(this.value)" aria-label="語言">
       <option value="zh-TW">繁中</option>
       <option value="en">EN</option>
     </select>
     <div class="gsi-container" id="gsi-user-area"></div>
   </div>
-  <div class="nav-sub-links">
-    <span class="nav-sub-label">不知道逛哪？</span>
-    <a href="games/">🎮 遊戲</a>
-    <a href="govdata">🏛 開放資料</a>
-    <a href="ai-chat.html">🤖 AI 客服</a>
-    <a href="ai-tools.html">🧰 AI 工具箱</a>
-    <a href="personal-tools.html">🧮 個人工具</a>
-    <a href="support.html">☕ 支持翔川</a>
-  </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-float" id="heroFloat" aria-hidden="true"></div>
-  <div class="oc-announce" data-oc="announcement">🕐 先把下面的客服玩一玩 · 真的會回你</div>
-  <div class="hero-badge" id="heroBadge">🕐 先把下面的客服玩一玩 · 真的會回你</div>
-  <h1><span class="line1" data-oc="hero_line1">員工下班了，客戶沒下班</span><span class="line2" data-oc="hero_line2">AI 幫你值這班機</span></h1>
-  <p data-oc-html="hero_desc">我是 <b>Lewis Lunora</b> — 10+ 年 DevOps 架構師 × AI 整合。下面這個客服你打一句話它就會回，這就是我幫一人公司裝的系統：24/7 不漏單、能查價格、能發文。</p>
-  <a class="ticker" href="/thoughts/" id="ticker">
-    <span class="ticker-tag">今日自動更新</span>
-    <span class="ticker-track" id="tickerTrack">載入中…</span>
-  </a>
-  <div class="hero-cta-single">
-    <a href="#demo" class="btn btn-primary">🤖 立刻試用（免費、不用註冊）</a>
-    <div class="sub-line">
-      不想聊天也行，直接用：<a href="ai-chat.html" style="color:#00d4ff">AI 助理</a> ・
-      <a href="govdata" style="color:#00d4ff">政府開放資料問答</a> ・
-      <a href="novels.html" style="color:#00d4ff">每日連載小說</a>
+<!-- Hero：主標 + 雙 CTA + 真後端 AI 客服示範 -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-badge" id="heroBadge" data-oc="announcement">AI 助理 · 智慧客服 · 企業自動化</div>
+      <h1><span data-oc="hero_line1">讓 AI 成為你的</span><span class="grad" data-oc="hero_line2">工作夥伴。</span></h1>
+      <p class="lead" data-oc-html="hero_desc">從智慧客服到企業自動化，讓 <b>Lewis Lunora</b> 幫你把工作做得更快、更好。</p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary" data-i18n="hero_btn">立即免費體驗 AI</a>
+        <a href="#enterprise" class="btn btn-outline" data-i18n="hero_btn2">探索企業 AI 方案</a>
+      </div>
+      <p class="hero-note" data-i18n="hero_note">先免費試用，再決定是否導入；不需信用卡，也不會中斷你原本的服務。</p>
     </div>
-    <a href="#contact" class="btn btn-outline hero-secondary">📩 免費聊聊 30 分鐘（要我幫你裝）</a>
-    <div class="hero-live" id="heroLive">本站的內容每天由 AI 自動產生 ↓</div>
-  </div>
-  <div class="ai-demo-wrap" id="demo" aria-label="AI 客服即時示範">
-    <div class="ai-demo">
-      <div class="ai-demo-head"><span class="ai-chat-dot"></span>翔川 AI 客服 · 真後端在回你，不是動畫</div>
-      <div class="ai-demo-body" id="demoBody"></div>
-      <div class="ai-demo-chip-row">
-        <button class="ai-demo-chip" data-q="客服方案要多少錢">💲 問價格</button>
-        <button class="ai-demo-chip" data-q="AI 客服能做什麼">⚙️ 問功能</button>
-        <button class="ai-demo-chip" data-q="怎麼開始使用">🚀 問開始</button>
+    <div class="ai-demo-wrap" id="demo" aria-label="AI 客服即時示範">
+      <div class="ai-demo">
+        <div class="ai-demo-head"><span class="ai-chat-dot"></span>Lewis Lunora AI 客服 · 真後端即時回覆</div>
+        <div class="ai-demo-body" id="demoBody"></div>
+        <div class="ai-demo-chip-row">
+          <button class="ai-demo-chip" data-q="客服方案要多少錢" type="button">💲 問價格</button>
+          <button class="ai-demo-chip" data-q="AI 客服能做什麼" type="button">⚙️ 問功能</button>
+          <button class="ai-demo-chip" data-q="怎麼開始使用" type="button">🚀 問開始</button>
+        </div>
+        <form class="ai-demo-form" id="demoForm">
+          <input id="demoInput" placeholder="打一句話，AI 客服會回你…" autocomplete="off">
+          <button type="submit">送出</button>
+        </form>
       </div>
-      <form class="ai-demo-form" id="demoForm">
-        <input id="demoInput" placeholder="打一句話，客服會回你…" autocomplete="off">
-        <button type="submit">送出</button>
-      </form>
-    </div>
-    <div class="hero-entry">↑ 你現在玩的，就是我要幫你裝進官網 / LINE / Telegram 的那個客服</div>
-  </div>
-</section>
-
-<!-- 玩什麼：hero 下方第一屏，讓「好玩」比「方案」先被看到 -->
-<section class="section play-section" id="play">
-  <div class="wrap">
-    <div class="section-sub" style="text-align:center;margin-bottom:1rem">不用註冊，點了就玩。這站上大部分東西是公開的 ↓</div>
-    <div class="mini-game" id="miniGame" aria-label="10 秒泡泡小挑戰">
-      <div class="mg-head">
-        <div class="mg-title"><span>🎯</span><b>10 秒小挑戰：點泡泡</b><small style="opacity:.65">純前端、小巧好玩</small></div>
-        <button class="mg-btn" id="mgToggle" type="button">開始</button>
-      </div>
-      <div class="mg-board" id="mgBoard"></div>
-      <div class="mg-foot">
-        <span>得分：<b id="mgScore">0</b></span>
-        <span>剩餘：<b id="mgLeft">10</b>s</span>
-        <span>最高：<b id="mgBest">0</b></span>
-        <button class="mg-btn" id="mgRestart" type="button" style="display:none">再玩一次</button>
-      </div>
-    </div>
-    <div class="quick-toys" aria-label="首頁小玩意">
-      <button class="toy-btn" id="btnRandGame" type="button">🎲 隨機玩一個遊戲</button>
-      <div class="prompt-strip" id="promptStrip">
-        <span class="prompt-chip" data-q="這個網站能幫我做什麼？">網站是幹嘛的？</span>
-        <span class="prompt-chip" data-q="政府開放資料怎麼用？">政府資料怎麼查？</span>
-        <span class="prompt-chip" data-q="有免費的 AI 工具嗎？">免費 AI 工具</span>
-        <span class="prompt-chip" data-q="怎麼開始用 AI 客服？">怎麼用 AI 客服？</span>
-        <span class="prompt-chip" data-q="推薦一篇今天的職人筆記">看今天筆記</span>
-      </div>
-      <button class="toy-btn" id="btnInspire" type="button">✨ 今日靈感</button>
-    </div>
-  <div class="bento-stats">
-    <div class="bento-stat"><div class="bento-stat-num">24/7</div><div class="bento-stat-label">不休息的客服</div></div>
-    <div class="bento-stat"><div class="bento-stat-num">&lt;3s</div><div class="bento-stat-label">平均回覆</div></div>
-    <div class="bento-stat"><div class="bento-stat-num">4 hr</div><div class="bento-stat-label">每天省下的工</div></div>
-  </div>
-
-    <div class="play-carousel" id="playCarousel" aria-label="立即可玩的功能（可左右滑動）">
-      <div class="play-track">
-        <a class="play-card" href="ai-chat.html"><span class="play-ic">🤖</span><h3>AI 客服／助理</h3><p>問價格、問功能、問怎麼開始，秒回。</p><span class="play-go">開始玩 →</span></a>
-        <a class="play-card" href="novels.html"><span class="play-ic">📖</span><h3>每日連載小說</h3><p>AI 自己寫、自己接續，每天一章。</p><span class="play-go">追最新章 →</span></a>
-        <a class="play-card" href="games/"><span class="play-ic">🎮</span><h3>20 款小遊戲</h3><p>猜題、心測、邏輯挑戰，手機也能玩。</p><span class="play-go">挑一個 →</span></a>
-        <a class="play-card" href="govdata"><span class="play-ic">🏛️</span><h3>政府開放資料問答</h3><p>用自然語言問全台開放資料，AI 幫你算。</p><span class="play-go">問一句 →</span></a>
-        <a class="play-card" href="ai-tools.html"><span class="play-ic">🌐</span><h3>AI 工具箱</h3><p>翻譯、生圖、查資料；網站和 Telegram 都能用。</p><span class="play-go">開始用 →</span></a>
-        <a class="play-card" href="personal-tools.html"><span class="play-ic">🧮</span><h3>個人工具箱</h3><p>計算、筆記、提醒、語音轉文字，登入就能用。</p><span class="play-go">開始用 →</span></a>
-        <a class="play-card" href="thoughts/"><span class="play-ic">🧰</span><h3>每日職人筆記</h3><p>真實維運經驗，每天一篇，寫得像人話。</p><span class="play-go">看今天這篇 →</span></a>
-        <a class="play-card" href="community/"><span class="play-ic">💬</span><h3>誰都能發的社群串</h3><p>不用註冊就能留言，回覆別人的想法。</p><span class="play-go">去講一句 →</span></a>
-      </div>
-      <div class="carousel-dots" id="playDots"></div>
+      <div class="hero-entry">↑ 你現在操作的，就是可串接官網／LINE／Telegram 的同一套 AI 客服</div>
     </div>
   </div>
 </section>
 
-<!-- Achievements → Trust (verifiable) -->
-<section class="section" id="achievements" style="padding-top:1.4rem">
-  <div class="wrap">
-    <div class="section-label">先驗證，再談合作</div>
-    <h2 class="section-title">這網站上的東西，全部是真的</h2>
-    <p class="section-sub" style="max-width:640px;margin:0 auto 1.4rem;text-align:center">我沒有員工、沒有部門——下面每一樣你都能當場驗證。</p>
-    <div class="trust-grid">
-      <div class="trust-card">
-        <span class="t-ic">🔓</span>
-        <h3>程式碼全程公開</h3>
-        <p>從零到上線的每個 commit 都在 GitHub 上。你現在看得到的這套系統，原始碼全部攤開給你。</p>
-        <a class="t-tag" href="https://github.com/lewislunora" target="_blank" rel="noopener">github.com/lewislunora →</a>
-      </div>
-      <div class="trust-card">
-        <span class="t-ic">🧪</span>
-        <h3>你剛剛已經驗證過</h3>
-        <p>上面的 AI 客服你打一句話就會回——這就是系統在運作，不是展示影片或截圖。</p>
-        <span class="t-tag">↑ 你現在就在操作它</span>
-      </div>
-      <div class="trust-card">
-        <span class="t-ic">⚡</span>
-        <h3>有結果的過去</h3>
-        <p>前職實績：12 個月上線時程縮短到 6 個月、故障 30 分鐘內復原。這些做法我每天都在用，也會用在你的系統上。</p>
-        <span class="t-tag">11+ 年 DevOps 實戰</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Give first — live content (第3屏) -->
-<section class="section" id="feed">
-  <div class="wrap">
-    <div class="section-label">先給你一點好處</div>
-    <h2 class="section-title">這個網站每天都在長東西，不用等</h2>
-    <p class="section-sub" style="max-width:640px;margin:0 auto 1.4rem;text-align:center">AI 客服、小說、維運長文——全部是系統自己跑的。先滑一滑看今天的內容，對你有用再談。</p>
-    <div class="feed-mini" id="homeFeed"><div class="feed-empty">載入中…</div></div>
-    <div style="text-align:center;margin-top:1.2rem">
-      <a class="work-link" href="social/" style="font-size:14px">✨ 去整頁短內容流刷刷 →</a>
-      <a class="work-link" href="novels.html" style="font-size:14px">📖 追小說 →</a>
-      <a class="work-link" href="thoughts/" style="font-size:14px">🧰 看今天寫的維運筆記 →</a>
-    </div>
-  </div>
-</section>
-
-<!-- Pain Points -->
-<section class="section" id="pain">
-  <div class="wrap">
-    <div class="section-label">你是否也遇到這些瓶頸？</div>
-    <h2 class="section-title">一人公司的三大時間殺手</h2>
-    <div class="pain-bento">
-      <div class="pain-card reveal">
-        <span class="pain-icon">💬</span>
-        <h3>客服回不完，漏單不斷？</h3>
-        <p>凌晨三點還有客戶在問問題，你睡了就漏單，不睡就崩潰。AI 客服 24/7 秒回，從不休息。</p>
-        <span class="sol">→ AI 智能客服解決方案</span>
-      </div>
-      <div class="pain-card reveal">
-        <span class="pain-icon">📝</span>
-        <h3>想做內容行銷卻沒時間？</h3>
-        <p>知道要發文但每天被庶務淹沒，三天打魚兩天曬網。AI 幫你一鍵生成、自動排程發布。</p>
-        <span class="sol">→ 行銷自動化系統</span>
-      </div>
-      <div class="pain-card reveal">
-        <span class="pain-icon">🔧</span>
-        <h3>系統不穩，常常當機？</h3>
-        <p>網站慢、系統掛、資料丟，你不是在修 bug 就是在怕 bug。10+ 年 DevOps 專家幫你搞定。</p>
-        <span class="sol">→ 技術架構顧問服務</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Solutions -->
+<!-- 4 大 AI 產品功能 -->
 <section class="section" id="services">
   <div class="wrap">
-    <div class="section-label">解決方案</div>
-    <h2 class="section-title">從 AI 客服到行銷自動化，一次到位</h2>
-    <p class="section-sub">不賣你用不到的功能，只給你真正省時間的系統</p>
-    <div class="svcs-bento">
-      <a href="product/" class="svc-card featured reveal">
-        <span class="svc-icon">🚀</span>
-        <h3>AI 全自動營運系統</h3>
-        <p>一人公司的終極自動化大腦。AI 排程、客服、行銷、數據分析全部整合，你只需要專注決策與創作。</p>
-        <div class="svc-graphic">
-          <div class="svc-graph-line" style="height:30%"></div>
-          <div class="svc-graph-line" style="height:55%"></div>
-          <div class="svc-graph-line" style="height:42%"></div>
-          <div class="svc-graph-line" style="height:78%"></div>
-          <div class="svc-graph-line" style="height:60%"></div>
-          <div class="svc-graph-line" style="height:92%"></div>
-          <div class="svc-graph-line" style="height:70%"></div>
-        </div>
-        <span class="svc-meta">核心方案</span>
+    <div class="section-label" data-i18n="svc_label">AI 產品功能</div>
+    <h2 class="section-title" data-i18n="svc_title">從客服到自動化，一套 AI 幫你分擔工作</h2>
+    <p class="section-sub" data-i18n="svc_sub">企業優先、個人兼顧；每一項都可直接點開體驗或查看既有功能。</p>
+    <div class="feature-grid">
+      <a href="ai-chat.html" class="glass-card feature-card reveal">
+        <span class="feature-ic">💬</span>
+        <h3 data-i18n="feat_1_title">智慧客服</h3>
+        <p data-i18n="feat_1_desc">24/7 自動回覆常見問題、查詢知識庫，減少漏單與重複回覆；可串接官網與既有管道。</p>
+        <span class="feature-link">體驗 AI 客服 →</span>
       </a>
-      <a href="product/" class="svc-card reveal">
-        <span class="svc-icon">⚙️</span>
-        <h3>行銷自動化</h3>
-        <p>一篇貼文 → 自動轉 4 國語言 → 排程發布 FB、IG、LINE、官網。</p>
-        <div class="svc-pipeline"><span>✏️</span><em>→</em><span>🌐</span><em>→</em><span>🚀</span></div>
-        <span class="svc-meta">核心方案</span>
+      <a href="product/" class="glass-card feature-card reveal">
+        <span class="feature-ic">⚙️</span>
+        <h3 data-i18n="feat_2_title">工作自動化</h3>
+        <p data-i18n="feat_2_desc">把重複的內容處理、排程與流程串接交給系統，讓團隊把時間留給需要判斷的事。</p>
+        <span class="feature-link">查看自動化方案 →</span>
       </a>
-      <a href="product/" class="svc-card reveal">
-        <span class="svc-icon">🤖</span>
-        <h3>AI 客服虛擬助手</h3>
-        <p>專屬知識庫的 24 小時線上接待員，串接官網、LINE、Telegram。</p>
-        <div class="svc-bubbles"><span class="svc-bub b1"></span><span class="svc-bub b2"></span><span class="svc-bub b3"></span></div>
-        <span class="svc-meta">核心方案</span>
+      <a href="guides/" class="glass-card feature-card reveal">
+        <span class="feature-ic">📚</span>
+        <h3 data-i18n="feat_3_title">知識助理</h3>
+        <p data-i18n="feat_3_desc">將產品與維運資料整理成可查詢的知識庫，讓 AI 依據既有資料回答，而不是憑空猜測。</p>
+        <span class="feature-link">瀏覽知識庫 →</span>
       </a>
-      <a href="ai-code-review/" class="svc-card reveal svc-wide">
-        <span class="svc-icon">🔍</span>
-        <div class="svc-wide-copy">
-          <h3>AI Code Review — 自動化審碼系統</h3>
-          <p>Jira + GitLab + SonarQube + AI 審查全自動串接。人工 review 時間從 30 分 → 10 分。</p>
-        </div>
-        <span class="svc-meta">新服務</span>
+      <a href="personal-tools.html" class="glass-card feature-card reveal">
+        <span class="feature-ic">🧰</span>
+        <h3 data-i18n="feat_4_title">個人 AI 工具</h3>
+        <p data-i18n="feat_4_desc">對話助理、工具箱與個人實用小工具，讓個人使用者也能立刻把 AI 放進日常。</p>
+        <span class="feature-link">打開個人工具 →</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- 接案服務方案 -->
+<!-- 企業應用情境 + 導入流程 -->
+<section class="section" id="enterprise">
+  <div class="wrap">
+    <div class="section-label" data-i18n="ent_label">企業服務</div>
+    <h2 class="section-title" data-i18n="ent_title">依照你的業務規模，把 AI 放對位置</h2>
+    <p class="section-sub" data-i18n="ent_sub">不推銷用不到的模組；先盤點流程，再決定要從哪一環開始。</p>
+    <div class="scenario-grid">
+      <div class="glass-card scenario-card reveal">
+        <span class="scenario-tag">中小企業</span>
+        <h3>客服與內部查詢不再卡在個人身上</h3>
+        <p>把產品資訊、常見問題與標準作業整理成知識助理，讓客戶與新進成員都能快速得到一致回覆。</p>
+        <div class="scenario-need">適合：回覆量大、負責人同時兼客服與業務的團隊</div>
+      </div>
+      <div class="glass-card scenario-card reveal">
+        <span class="scenario-tag">電商</span>
+        <h3>尖峰時段也能即時回覆訂單與商品問題</h3>
+        <p>針對運費、庫存、退換貨等高頻問題建立自動回覆，搭配既有官網與訊息管道，降低漏單。</p>
+        <div class="scenario-need">適合：促銷期間訊息暴增、需要延長服務時間的店家</div>
+      </div>
+      <div class="glass-card scenario-card reveal">
+        <span class="scenario-tag">工作室</span>
+        <h3>把重複行政與內容流程自動化</h3>
+        <p>整理提案、文件與排程等重複步驟，讓工作室把心力集中在創作與交付。</p>
+        <div class="scenario-need">適合：人力精簡、需要一人兼多職的創作與顧問團隊</div>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="glass-card process-step reveal">
+        <div class="process-num">01</div>
+        <h3>需求盤點</h3>
+        <p>先了解你的客服、知識與重複工作流程，找出最適合優先導入的環節。</p>
+      </div>
+      <div class="glass-card process-step reveal">
+        <div class="process-num">02</div>
+        <h3>實作與驗證</h3>
+        <p>依確認範圍建置與串接，用真實問題測試回覆與流程，再交給你驗收。</p>
+      </div>
+      <div class="glass-card process-step reveal">
+        <div class="process-num">03</div>
+        <h3>上線與調整</h3>
+        <p>上線後依實際使用狀況微調知識庫與規則，讓系統持續貼合業務。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 個人 AI 工具與免費體驗 -->
+<section class="section" id="personal">
+  <div class="wrap">
+    <div class="section-label" data-i18n="personal_label">個人 AI 工具</div>
+    <h2 class="section-title" data-i18n="personal_title">一個人也能用的 AI 工具箱</h2>
+    <p class="section-sub" data-i18n="personal_sub">下方列出的都是站上既有、可點擊的功能；免費試用不綁卡。</p>
+    <div class="tool-grid">
+      <a href="ai-chat.html" class="glass-card tool-card reveal">
+        <span class="play-ic">🤖</span>
+        <h3>AI 助理對話</h3>
+        <p>直接與 AI 對話，問功能、問價格、試試各種提問方式。</p>
+        <span class="play-go">開始對話 →</span>
+      </a>
+      <a href="ai-tools.html" class="glass-card tool-card reveal">
+        <span class="play-ic">🌐</span>
+        <h3>AI 工具箱</h3>
+        <p>翻譯、整理與生成等常用工具，個人使用也能立刻上手。</p>
+        <span class="play-go">打開工具箱 →</span>
+      </a>
+      <a href="personal-tools.html" class="glass-card tool-card reveal">
+        <span class="play-ic">🧮</span>
+        <h3>個人工具</h3>
+        <p>計算、筆記與日常小工具，登入後可使用會員功能。</p>
+        <span class="play-go">查看個人工具 →</span>
+      </a>
+      <a href="novels.html" class="glass-card tool-card reveal">
+        <span class="play-ic">📖</span>
+        <h3>AI 連載小說</h3>
+        <p>每天自動更新的 AI 創作內容，直接線上閱讀。</p>
+        <span class="play-go">開始閱讀 →</span>
+      </a>
+      <a href="guides/" class="glass-card tool-card reveal">
+        <span class="play-ic">🗂</span>
+        <h3>實戰筆記與指南</h3>
+        <p>系統維運、備份與雲端架構的實作記錄。</p>
+        <span class="play-go">瀏覽指南 →</span>
+      </a>
+      <a href="community/" class="glass-card tool-card reveal">
+        <span class="play-ic">💬</span>
+        <h3>社群交流</h3>
+        <p>不用註冊就能參與討論，分享想法與回覆他人。</p>
+        <span class="play-go">去聊一句 →</span>
+      </a>
+    </div>
+
+    <!-- 保留既有即時-content / 小遊戲 / 輪播功能 -->
+    <a class="ticker" href="/thoughts/" id="ticker">
+      <span class="ticker-tag">今日自動更新</span>
+      <span class="ticker-track" id="tickerTrack">載入中…</span>
+    </a>
+    <div class="feed-mini" id="homeFeed"><div class="feed-empty">載入中…</div></div>
+    <div class="hero-live" id="heroLive">本站的內容每天由 AI 自動產生</div>
+
+    <div class="play-zone">
+      <div class="play-zone-title">順手玩一下 · 全部不用註冊</div>
+      <div class="play-zone-sub">下方保留站上原有的互動小體驗，點了就能用。</div>
+      <div class="mini-game" id="miniGame" aria-label="10 秒泡泡小挑戰">
+        <div class="mg-head">
+          <div class="mg-title"><span>🎯</span><b>10 秒小挑戰：點泡泡</b><small>純前端、小巧好玩</small></div>
+          <button class="mg-btn" id="mgToggle" type="button">開始</button>
+        </div>
+        <div class="mg-board" id="mgBoard"></div>
+        <div class="mg-foot">
+          <span>得分：<b id="mgScore">0</b></span>
+          <span>剩餘：<b id="mgLeft">10</b>s</span>
+          <span>最高：<b id="mgBest">0</b></span>
+          <button class="mg-btn" id="mgRestart" type="button" style="display:none">再玩一次</button>
+        </div>
+      </div>
+      <div class="quick-toys" aria-label="首頁小玩意">
+        <button class="toy-btn" id="btnRandGame" type="button">🎲 隨機玩一個遊戲</button>
+        <div class="prompt-strip" id="promptStrip">
+          <span class="prompt-chip" data-q="這個網站能幫我做什麼？">網站是幹嘛的？</span>
+          <span class="prompt-chip" data-q="政府開放資料怎麼用？">政府資料怎麼查？</span>
+          <span class="prompt-chip" data-q="有免費的 AI 工具嗎？">免費 AI 工具</span>
+          <span class="prompt-chip" data-q="怎麼開始用 AI 客服？">怎麼用 AI 客服？</span>
+          <span class="prompt-chip" data-q="推薦一篇今天的職人筆記">看今天筆記</span>
+        </div>
+        <button class="toy-btn" id="btnInspire" type="button">✨ 今日靈感</button>
+      </div>
+      <div class="play-carousel" id="playCarousel" aria-label="立即可玩的功能（可左右滑動）">
+        <div class="play-track">
+          <a class="play-card" href="ai-chat.html"><span class="play-ic">🤖</span><h3>AI 客服／助理</h3><p>問價格、問功能、問怎麼開始，秒回。</p><span class="play-go">開始用 →</span></a>
+          <a class="play-card" href="novels.html"><span class="play-ic">📖</span><h3>每日連載小說</h3><p>AI 自己寫、自己接續，每天一章。</p><span class="play-go">追最新章 →</span></a>
+          <a class="play-card" href="games/"><span class="play-ic">🎮</span><h3>20 款小遊戲</h3><p>猜題、心測、邏輯挑戰，手機也能玩。</p><span class="play-go">挑一個 →</span></a>
+          <a class="play-card" href="ai-tools.html"><span class="play-ic">🌐</span><h3>AI 工具箱</h3><p>翻譯、整理、生成，網站上直接試。</p><span class="play-go">開始用 →</span></a>
+          <a class="play-card" href="personal-tools.html"><span class="play-ic">🧮</span><h3>個人工具箱</h3><p>計算、筆記、提醒，登入就能用。</p><span class="play-go">開始用 →</span></a>
+          <a class="play-card" href="community/"><span class="play-ic">💬</span><h3>社群串</h3><p>不用註冊就能留言，回覆別人的想法。</p><span class="play-go">去講一句 →</span></a>
+        </div>
+        <div class="carousel-dots" id="playDots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 企業導入服務及洽詢入口（沿用既有 /api/contact，不新增假 API） -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="glass-card cta-form-wrap reveal">
+      <div class="section-label">導入洽詢</div>
+      <h2>30 分鐘，聊聊你的狀況就夠了</h2>
+      <p class="desc">不推銷、不收費，先盤點需求與卡點，再討論合適的導入範圍。或直接透過 Telegram 聯絡。</p>
+      <form class="contact-form" id="contactForm" onsubmit="return handleContact(event)">
+        <div>
+          <label for="f_contact">Line ID 或 手機號碼 *</label>
+          <input type="text" id="f_contact" name="聯絡方式" required placeholder="方便即時聯絡你">
+        </div>
+        <div>
+          <label for="f_need">目前最想解決的問題</label>
+          <select id="f_need" name="需求">
+            <option value="客服回覆太慢">客服回覆太慢</option>
+            <option value="想自動化工作流程">想自動化工作流程</option>
+            <option value="想建置企業知識庫">想建置企業知識庫</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="full">
+          <button type="submit" class="btn btn-primary" id="contactBtn">📩 免費聊聊 · 我先回你</button>
+          <div class="contact-result" id="contactResult"></div>
+          <p class="contact-hint">或直接 Telegram：<a href="https://t.me/lewislunora" target="_blank" rel="noopener">@lewislunora</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 價格方案：僅呈現既有已公告方案，明確標註測試／尚未啟用付款 -->
 <section class="section" id="plans">
   <div class="wrap">
-    <div class="section-label">接案服務 · 透明定價</div>
-    <h2 class="section-title">三大服務方案，免費診斷後報價</h2>
-    <p class="section-sub">每個專案都先免費 30 分鐘盤點需求，再給明確報價與時程，不賣你用不到的功能</p>
+    <div class="section-label" data-i18n="plan_label">價格方案</div>
+    <h2 class="section-title" data-i18n="plan_title">先免費試用，再選擇適合的方案</h2>
+    <p class="section-sub" data-i18n="plan_sub">以下為既有公告之測試／參考定價；線上付款尚未啟用，不會要求你在此輸入付款資訊。</p>
     <div class="plans-grid">
-      <div class="plan-card reveal">
-        <span class="plan-icon">🌐</span>
-        <div class="plan-name">品牌網站建置</div>
-        <div class="plan-price">NT$30K<small> 起</small></div>
-        <p class="plan-desc">響應式官網或高轉換落地頁，2 週內上線。</p>
+      <div class="glass-card plan-card reveal">
+        <div class="plan-name">免費試用</div>
+        <div class="plan-price">NT$0<small> / 不用綁卡</small></div>
+        <p class="plan-desc">先直接在站上體驗 AI 客服、創作與工具功能。</p>
         <ul class="plan-feats">
-          <li>RWD 官網 / 落地頁設計</li>
-          <li>SEO 基礎設定</li>
-          <li>Google Analytics 追蹤</li>
-          <li>SSL 與穩定部署</li>
+          <li>AI 客服即時對話體驗</li>
+          <li>個人 AI 工具試用</li>
+          <li>無須輸入信用卡資料</li>
         </ul>
-        <a href="#contact" class="btn btn-outline">免費診斷 →</a>
+        <a href="ai-chat.html" class="btn btn-outline">立即免費體驗</a>
       </div>
-      <div class="plan-card featured reveal">
-        <div class="plan-badge">最受歡迎</div>
-        <span class="plan-icon">🤖</span>
-        <div class="plan-name">AI 智能客服建置</div>
-        <div class="plan-price">NT$50K<small> 起</small></div>
-        <p class="plan-desc">把品牌知識灌進 AI，官網 / LINE / Telegram 24/7 自動回覆不漏單。</p>
+      <div class="glass-card plan-card featured reveal">
+        <div class="plan-badge">測試定價</div>
+        <div class="plan-name">工具訂閱（尚未啟用付款）</div>
+        <div class="plan-price">NT$0–5,990<small> / 月</small></div>
+        <p class="plan-desc">入門版 NT$0/月、專業版 NT$890/月、企業版 NT$5,990/月；金流串接完成前僅供方案參考。</p>
         <ul class="plan-feats">
-          <li>串接官網、LINE、Telegram</li>
-          <li>知識庫建置與訓練</li>
-          <li>24/7 自動回覆</li>
-          <li>後台管理與分析報表</li>
-          <li>1-2 週上線</li>
+          <li>入門版：AI 客服 50 次/天、10 條知識庫</li>
+          <li>專業版：無限對話、500 條知識庫、Web 後台</li>
+          <li>企業版：私有部署（k3s）、無限知識庫</li>
         </ul>
-        <a href="#contact" class="btn btn-primary">免費診斷 →</a>
+        <a href="pricing.html" class="btn btn-primary">查看完整方案與說明</a>
       </div>
-      <div class="plan-card plan-chat reveal">
-        <span class="plan-icon">🤝</span>
-        <h3>不確定該從哪裡開始？</h3>
-        <p>先別下決定——花 30 分鐘跟我聊聊你的狀況，我幫你判斷哪一套對你最有感。聊完沒價值，你隨時可以走。</p>
-        <a href="#contact" class="btn btn-outline">免費聊聊 →</a>
-      </div>
-    </div>
-    <p class="plan-note">* 以上為參考區間，實際依需求免費診斷後報價 · 月費代操方案另議</p>
-  </div>
-</section>
-
-<!-- Founder -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="section-label">關於我</div>
-    <div class="founder-wrap reveal">
-      <div class="founder-section">
-        <div class="founder-avatar">L</div>
-        <div class="founder-info">
-          <h3>Lewis Lunora — 你的技術後盾</h3>
-          <div class="title">創辦人 · 首席架構師 · 一人公司實戰者</div>
-          <p>10+ 年 DevOps、Kubernetes、GCP 雲端架構與 AI 系統整合經驗。我不只懂技術，更懂如何把複雜的技術轉化為一人公司的變現工具 — 因為我自己就是把「技術 → 產品 → 內容 → 收入」整條路走一遍的實戰者。</p>
-          <div class="cred-row">
-            <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 3 3-3 1.5 4 4 1.5-3 3 3 3-4 1.5-1.5 4-3-3-3 3-1.5-4-4-1.5 3-3-3-3 4-1.5 1.5-4z"/><circle cx="12" cy="12" r="3"/></svg>Kubernetes</span>
-            <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 3 3-3 1.5 4 4 1.5-3 3 3 3-4 1.5-1.5 4-3-3-3 3-1.5-4-4-1.5 3-3-3-3 4-1.5 1.5-4z"/><circle cx="12" cy="12" r="3"/></svg>GCP Cloud Architect</span>
-            <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 3 3-3 1.5 4 4 1.5-3 3 3 3-4 1.5-1.5 4-3-3-3 3-1.5-4-4-1.5 3-3-3-3 4-1.5 1.5-4z"/><circle cx="12" cy="12" r="3"/></svg>Docker / CI/CD</span>
-            <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 3 3-3 1.5 4 4 1.5-3 3 3 3-4 1.5-1.5 4-3-3-3 3-1.5-4-4-1.5 3-3-3-3 4-1.5 1.5-4z"/><circle cx="12" cy="12" r="3"/></svg>AI 系統整合</span>
-          </div>
-          <div class="founder-chips">
-            <span class="chip">☸️ Kubernetes</span>
-            <span class="chip">🐳 Docker</span>
-            <span class="chip">☁️ GCP</span>
-            <span class="chip">⚙️ CI/CD</span>
-            <span class="chip">🤖 AI 整合</span>
-            <span class="chip">🏗️ 一人公司實戰</span>
-          </div>
-          <div class="profile-links">
-            <a href="https://github.com/lewislunora" target="_blank" rel="noopener">GitHub ▸</a>
-            <a href="https://t.me/lewislunora" target="_blank" rel="noopener">Telegram ▸</a>
-            <a href="mailto:lewislunora@gmail.com">Email ▸</a>
-          </div>
-        </div>
+      <div class="glass-card plan-card reveal">
+        <div class="plan-name">客製服務（尚未啟用付款）</div>
+        <div class="plan-price">NT$30,000<small> 起</small></div>
+        <p class="plan-desc">把 AI 客服直接植入你的業務；依串接範圍分為入門款、成長款與客製款。</p>
+        <ul class="plan-feats">
+          <li>入門款：NT$30,000 起（串 1 平台）</li>
+          <li>成長款：NT$60,000 起（多平台、完整知識庫）</li>
+          <li>客製款：NT$120,000 起（串訂單／金流）</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">洽詢導入範圍</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Work — portfolio / output showcase -->
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="section-label">線上跑著的作品</div>
-    <h2 class="section-title">全部點得開，不是截圖</h2>
-    <p class="section-sub" style="max-width:640px;margin:0 auto 1.4rem;text-align:center">這些系統和內容現在就在線上運行，你隨時可以打開驗證。</p>
-    <div class="work-grid">
-      <div class="work-card">
-        <span class="work-icon">💬</span>
-        <div class="work-title">AI 智能客服系統</div>
-        <div class="work-desc">24/7 自動回覆、知識庫自增長、串接 LINE/Telegram/網站。</div>
-        <a class="work-link" href="ai-chat.html">立即體驗 →</a>
-      </div>
-      <div class="work-card">
-        <span class="work-icon">🧰</span>
-        <div class="work-title">職人筆記・SEO 長文</div>
-        <div class="work-desc">伺服器維運、備份、雲端帳單自保—真實做過的人寫的實戰文，每天自動更新一篇。</div>
-        <a class="work-link" href="thoughts/">閱讀筆記 →</a>
-      </div>
-      <div class="work-card">
-        <span class="work-icon">📖</span>
-        <div class="work-title">AI 連載小說・每天新一章</div>
-        <div class="work-desc">重生、都市、玄幻三連載。每天自動更新一章，追更者看完在底下留言討論。</div>
-        <a class="work-link" href="novels.html">追更 →</a>
-      </div>
-    </div>
-    <div class="link-strip">
-      <a href="matching.html">💞 AI 配對</a>
-      <a href="games/">🎮 遊戲</a>
-      <a href="guides/">📚 知識庫</a>
-      <a href="ai-story.html">🎬 短劇腳本</a>
-      <a href="ai-tools.html">🧰 AI 工具箱</a>
-      <a href="social/">🔥 短內容</a>
-      <a href="product/">🔧 產品</a>
-      <a href="pricing.html">💰 價格</a>
-    </div>
-  </div>
-</section>
-
-<!-- Process -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-label">合作流程</div>
-    <h2 class="section-title">三步啟動你的 AI 自動化</h2>
-    <div class="process-grid">
-      <div class="process-step reveal">
-        <div class="process-num">01</div>
-        <h3>免費 AI 盤點</h3>
-        <p>30 分鐘線上諮詢，了解你的業務痛點，評估哪些環節適合導入 AI 自動化。</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="process-num">02</div>
-        <h3>客製化藍圖</h3>
-        <p>根據你的需求，設計專屬的自動化系統架構與執行計畫，明確交付範圍。</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="process-num">03</div>
-        <h3>上線運行</h3>
-        <p>系統建置完成、測試通過後正式上線，持續優化確保穩定運行。</p>
-      </div>
-    </div>
+    <p class="plan-note">⚠️ 線上付款尚未啟用：方案與價格為測試／參考用途，目前不提供線上刷卡或自動扣款；付費開通與金流狀態請見 <a href="pricing.html" style="color:var(--link);font-weight:700;text-decoration:underline">pricing.html</a>。</p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section">
+<section class="section" id="faq">
   <div class="wrap">
-    <div class="section-label">常見問題</div>
-    <h2 class="section-title">你可能想問</h2>
+    <div class="section-label" data-i18n="faq_label">常見問題</div>
+    <h2 class="section-title" data-i18n="faq_title">你可能想問</h2>
     <div class="faq-list">
       <div class="faq-item reveal">
-        <div class="faq-q">導入 AI 自動化需要多少預算？</div>
-        <div class="faq-a">每位客戶的需求不同，我們先透過免費 30 分鐘諮詢了解你的狀況，再提供客製化方案與報價。從小規模開始，逐步擴大也是可行的策略。</div>
+        <div class="faq-q">可以先免費試用嗎？需要綁卡嗎？</div>
+        <div class="faq-a">可以。首頁的 AI 客服示範與個人工具都能直接試用，不需要信用卡；會員註冊與登入也維持既有流程。</div>
       </div>
       <div class="faq-item reveal">
-        <div class="faq-q">我完全不懂技術，可以導入嗎？</div>
-        <div class="faq-a">完全可以。我們的服務就是幫你處理所有技術問題，你只需要告訴我你的業務需求，剩下的交給我們。</div>
+        <div class="faq-q">目前可以直接線上付款開通付費方案嗎？</div>
+        <div class="faq-a">尚未啟用。網站上呈現的訂閱與客製服務價格為測試／參考資訊，金流尚未串接；若有付費或開通需求，請先透過洽詢表單或 Telegram 聯絡。</div>
       </div>
       <div class="faq-item reveal">
-        <div class="faq-q">導入後系統出問題怎麼辦？</div>
-        <div class="faq-a">我們提供技術支援與維護服務，確保系統穩定運行。所有系統都建立在高可用架構上，最大限度避免當機風險。</div>
+        <div class="faq-q">企業導入大概要怎麼開始？</div>
+        <div class="faq-a">先填寫導入洽詢表單或聯絡 Telegram，我們會先盤點客服、知識與重複工作流程，再確認範圍與報價，不推銷用不到的功能。</div>
       </div>
       <div class="faq-item reveal">
-        <div class="faq-q">需要多久才能看到效果？</div>
-        <div class="faq-a">視系統複雜度而定，簡單的 AI 客服通常 1-2 週可以上線；完整的自動化系統約需 4-8 週。上線後立即開始節省時間。</div>
+        <div class="faq-q">個人使用者可以找到哪些工具？</div>
+        <div class="faq-a">在「個人 AI 工具」區可直接進入 AI 助理對話、AI 工具箱、個人工具、連載小說、實戰筆記與社群交流，部分功能需註冊登入後使用。</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="cta-form-wrap reveal">
-      <h2>30 分鐘，聊聊你的狀況就夠了</h2>
-      <p class="desc">不推銷、不收費，先搞清楚你的現狀與卡點。聊完沒價值，你不用承諾任何事。</p>
-      <form class="contact-form compact" id="contactForm" onsubmit="return handleContact(event)">
-        <label for="f_contact">Line ID 或 手機號碼 *</label>
-        <input type="text" id="f_contact" name="聯絡方式" required placeholder="方便即時聯絡你">
-        <label for="f_need">目前最想解決的問題</label>
-        <select id="f_need" name="需求">
-          <option value="客服回覆太慢">客服回覆太慢</option>
-          <option value="想自動化發文">想自動化發文</option>
-          <option value="想建置品牌網站">想建置品牌網站</option>
-          <option value="其他">其他</option>
-        </select>
-        <div class="full">
-          <button type="submit" class="btn btn-primary" id="contactBtn">📩 免費聊聊 · 我先回你</button>
-          <div class="contact-result" id="contactResult"></div>
-          <p style="font-size:12px;opacity:.5;margin-top:.4rem">這裡只給我自己看，不會發垃圾信。或直接 Telegram：<a href="https://t.me/lewislunora" style="color:#00d4ff">@lewislunora</a></p>
-        </div>
-      </form>
     </div>
   </div>
 </section>
@@ -1383,28 +693,21 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
 <footer>
   <div class="wrap">
     <div class="footer-main">
+      <div class="footer-brand">Lewis Lunora</div>
       <div class="footer-info">
-        技術顧問 · 系統整合 · AI 自動化 · 專案合作<br>
-        <a href="https://t.me/lewislunora">✈️ Telegram</a> · <a href="mailto:lewislunora@gmail.com">📧 Email</a>
+        AI 助理 · 智慧客服 · 企業知識庫 · 工作流程自動化<br>
+        聯絡：<a href="https://t.me/lewislunora" target="_blank" rel="noopener">✈️ Telegram @lewislunora</a> ·
+        <a href="mailto:lewislunora@gmail.com">📧 lewislunora@gmail.com</a>
       </div>
-      <div class="footer-links" style="margin-top:.6rem">
-        <a href="service-terms.html">服務流程與條款</a>
-        <a href="security-portfolio.html">紅帽滲透測試</a>
-        <a href="shop.html">🛍 全球電商選物</a>
-        <a href="links.html">🔗 所有入口</a>
-        <a href="affiliate.html">🛠 工具夥伴</a>
-        <a href="privacy.html">隱私政策</a>
+      <div class="footer-links">
+        <a href="service-terms.html">服務條款與流程</a>
         <a href="tos.html">服務條款</a>
+        <a href="privacy.html">隱私權政策</a>
+        <a href="pricing.html">價格方案</a>
+        <a href="links.html">所有入口</a>
       </div>
     </div>
-    <div class="footer-labs">
-      <div class="footer-labs-title">Labs</div>
-      <a href="games/">20 款互動遊戲</a>
-      <a href="stock-trading/">ETF 投資預測</a>
-      <a href="student/">學生賺分平台</a>
-      <a href="community/">社群討論</a>
-    </div>
-    <div class="footer-copy" data-oc="footer_copy">© 2026 翔川 Neo｜曜科技</div>
+    <div class="footer-copy" data-oc="footer_copy">© 2026 Lewis Lunora｜翔川 Neo</div>
   </div>
   <div class="footer-counter" id="visitCounter"></div>
 </footer>
@@ -1413,13 +716,10 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
 (function(){
   var el=document.getElementById('visitCounter');
   if(!el)return;
-  var api=location.hostname.includes('github.io')?'https://lewislunora.onrender.com/api/analytics/summary?since=24':'/api/analytics/summary?since=24';
-  fetch(api).then(function(r){return r.json()}).then(function(d){
-    el.innerHTML='今日 '+d.total+' 次瀏覽 · 累計 '+d.total_all+' 次';
-    el.style.cssText='text-align:center;padding:.5rem 1rem .8rem;font-size:12px;color:rgba(255,255,255,.15);letter-spacing:.3px;border-top:1px solid rgba(255,255,255,.02)';
-  }).catch(function(){
-    el.innerHTML='';
-  });
+  var base=location.hostname.includes('github.io')?'https://lewislunora.onrender.com':'';
+  fetch(base+'/api/analytics/summary?since=24').then(function(r){return r.json()}).then(function(d){
+    el.textContent='今日 '+d.total+' 次瀏覽 · 累計 '+d.total_all+' 次';
+  }).catch(function(){ el.textContent=''; });
 })();
 </script>
 
@@ -1427,7 +727,7 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
 <div class="chat-panel" id="chatPanel">
   <div class="chat-header"><h3>🤖 AI 客服</h3><button class="chat-close" onclick="toggleChat()">✕</button></div>
   <div class="chat-login-prompt" id="chatLoginPrompt">
-    <div style="font-size:3rem;opacity:0.2">💬</div>
+    <div style="font-size:2.5rem">💬</div>
     <p>請先註冊/登入<br>即可開始與 AI 客服對話</p>
     <button class="btn-login-local" onclick="showLocalLogin()" style="margin-top:0.5rem">🔑 註冊/登入</button>
   </div>
@@ -1461,8 +761,6 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
   var dev=getDevice();
   d.documentElement.setAttribute('data-device',dev);
   d.body.setAttribute('data-device',dev);
-  if(dev==='mobile'){d.documentElement.style.setProperty('--fs-mega','clamp(26px,8vw,40px)');d.documentElement.style.setProperty('--fs-lg','clamp(17px,4.5vw,25px)');}
-  if(dev==='tablet'){d.documentElement.style.setProperty('--fs-mega','clamp(30px,6vw,52px)');d.documentElement.style.setProperty('--fs-lg','clamp(19px,3.5vw,30px)');}
   window.addEventListener('resize',function(){
     var nd=getDevice();
     if(nd!==dev){d.documentElement.setAttribute('data-device',nd);d.body.setAttribute('data-device',nd);dev=nd;}
@@ -1470,9 +768,6 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
 })();
 </script>
 <script>
-/* Custom cursor */
-(function(){const c=document.getElementById('cursor');if(!c||matchMedia('(hover:none)').matches)return;document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});document.querySelectorAll('a,button,.pain-card,.svc-card,.bento-stat,.founder-avatar,.chip,.result-card,.process-step,.faq-item').forEach(el=>{el.addEventListener('mouseenter',()=>c.classList.add('hover'));el.addEventListener('mouseleave',()=>c.classList.remove('hover'))})})();
-
 /* Scroll reveal */
 (function(){
   var els=document.querySelectorAll('.reveal');
@@ -1487,70 +782,37 @@ document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('clic
 let currentLang='zh-TW';
 const LANG={
   en:{
-    page_title:'XiangChuan Neo — AI Automation That Saves You 4 Hours Daily',
-    hero_badge:'AI Automation · For Solopreneurs',
-    hero_l1:'Save 4 Hours Every Day',
-    hero_l2:'With AI Automation',
-    hero_desc:'From AI customer service to marketing automation — let the system handle the repetitive work so you can focus on what actually makes money.',
-    hero_btn:'📩 Book Free 30-min AI Audit',
-    hero_btn2:'View Solutions',
-    pain_label:'Are You Facing These Bottlenecks?',
-    pain_title:'Three Time Killers for Solopreneurs',
-    pain_1_title:'Drowning in customer messages?',
-    pain_1_desc:'Customers message at 3 AM — sleep and miss leads, or stay awake and burn out. AI replies 24/7 in seconds.',
-    pain_1_sol:'→ AI Customer Service',
-    pain_2_title:'No time for content marketing?',
-    pain_2_desc:'You know you should post, but daily operations eat all your time. AI generates and schedules posts for you.',
-    pain_2_sol:'→ Marketing Automation',
-    pain_3_title:'Unstable systems that crash?',
-    pain_3_desc:'Slow website, downtime, data loss — 10+ year DevOps expert keeps your systems running reliably.',
-    pain_3_sol:'→ Technical Consulting',
-    svc_label:'Solutions',
-    svc_title:'From AI Customer Service to Marketing — All In One',
-    svc_sub:'No bloated features you won\'t use — just systems that save you time',
-    svc_1_title:'AI Full Automation System',
-    svc_1_desc:'The ultimate automation brain for one-person businesses. AI scheduling, customer service, marketing, analytics — all integrated.',
-    svc_2_title:'Marketing Automation',
-    svc_2_desc:'One post → auto-translate to 4 languages → schedule to FB, IG, LINE, website.',
-    svc_3_title:'AI Virtual Assistant',
-    svc_3_desc:'24/7 receptionist with your brand knowledge base. Connects to website, LINE, Telegram.',
-    result_label:'Actual Results',
-    result_title:'Changes After AI Automation',
-    result_1:'4 hr+',
-    result_1_label:'Time saved daily',
-    result_2:'<3 sec',
-    result_2_label:'Avg AI response time',
-    result_3:'4 langs',
-    result_3_label:'Languages supported',
-    founder_label:'About Me',
-    founder_title:'Lewis Lunora — Your Technical Backbone',
-    founder_role:'Founder · Chief Architect',
-    founder_desc:'10+ years DevOps, Kubernetes, GCP cloud architecture and AI system integration. I don\'t just understand technology — I know how to turn complex tech into monetization tools.',
-    process_label:'How We Work',
-    process_title:'Three Steps to AI Automation',
-    step_1_title:'Free AI Audit',
-    step_1_desc:'30-min online consultation to understand your pain points and evaluate AI automation opportunities.',
-    step_2_title:'Custom Blueprint',
-    step_2_desc:'Design your custom automation architecture and execution plan with clear deliverables.',
-    step_3_title:'Go Live',
-    step_3_desc:'System built, tested, and launched. Continuous optimization for stable operation.',
+    page_title:'Lewis Lunora — Let AI Be Your Work Partner',
+    announcement:'AI Assistant · Smart Customer Service · Automation',
+    hero_line1:'Let AI Be Your ',
+    hero_line2:'Work Partner.',
+    hero_desc:'From smart customer service to enterprise automation, let <b>Lewis Lunora</b> help you work faster and better.',
+    hero_btn:'Try AI Free',
+    hero_btn2:'Explore Business AI',
+    hero_note:'Start with a free trial — no credit card, no disruption to your existing service.',
+    svc_label:'AI PRODUCTS',
+    svc_title:'From Support to Automation, One AI Partner',
+    svc_sub:'Business-first, individual-friendly. Every item below is live and clickable.',
+    feat_1_title:'Smart Customer Service',
+    feat_1_desc:'24/7 replies from your knowledge base, reducing missed inquiries and repetitive answers.',
+    feat_2_title:'Workflow Automation',
+    feat_2_desc:'Automate repetitive content and scheduling so your team focuses on decisions.',
+    feat_3_title:'Knowledge Assistant',
+    feat_3_desc:'Turn product and operations material into a searchable knowledge base for consistent answers.',
+    feat_4_title:'Personal AI Tools',
+    feat_4_desc:'Conversation, utilities and everyday tools you can use right away.',
+    ent_label:'FOR BUSINESS',
+    ent_title:'Put AI Where Your Business Needs It',
+    ent_sub:'Start from the process that matters most — no unused modules.',
+    personal_label:'PERSONAL AI TOOLS',
+    personal_title:'AI Tools for Individuals',
+    personal_sub:'All listed tools already exist on this site; free trial requires no card.',
+    plan_label:'PRICING',
+    plan_title:'Start Free, Then Choose What Fits',
+    plan_sub:'Existing reference pricing only; online payment is not enabled yet.',
     faq_label:'FAQ',
     faq_title:'Common Questions',
-    faq_q1:'How much does AI automation cost?',
-    faq_a1:'Every client is different. We start with a free 30-min consultation to understand your situation, then provide a customized plan and quote.',
-    faq_q2:'I\'m not technical — can I still adopt AI?',
-    faq_a2:'Absolutely. We handle all technical aspects. You just tell us your business needs — we take care of the rest.',
-    faq_q3:'What if something goes wrong after implementation?',
-    faq_a3:'We provide technical support and maintenance. All systems are built on high-availability architecture to minimize downtime.',
-    faq_q4:'How soon will I see results?',
-    faq_a4:'Simple AI customer service can go live in 1-2 weeks; full automation systems take about 4-8 weeks. You start saving time immediately after launch.',
-    cta_title:'Ready to Let AI Work for You?',
-    cta_desc:'Free 30-min online consultation. We\'ll evaluate the best AI automation plan for your business.',
-    form_name:'Your Name *',
-    form_contact:'Line ID or Phone *',
-    form_need:'Biggest Challenge Right Now',
-    form_btn:'📩 Book Free Consultation Now',
-    footer_copy:'© 2026 XiangChuan Neo'
+    footer_copy:'© 2026 Lewis Lunora'
   }
 };
 function switchLang(lang){
@@ -1560,14 +822,21 @@ function switchLang(lang){
   document.title=t.page_title;
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var k=el.getAttribute('data-i18n');
-    if(t[k])el.innerHTML=t[k];
+    if(t[k])el.textContent=t[k];
+  });
+  document.querySelectorAll('[data-oc],[data-oc-html]').forEach(function(el){
+    var k=el.getAttribute('data-oc')||el.getAttribute('data-oc-html');
+    if(t[k]){
+      if(el.hasAttribute('data-oc-html'))el.innerHTML=t[k];
+      else el.textContent=t[k];
+    }
   });
   localStorage.setItem('site_lang',lang);
 }
 (function(){var l=localStorage.getItem('site_lang');if(l&&LANG[l])switchLang(l)})();
 </script>
 <script>
-/* Contact form handler */
+/* Contact form handler — 沿用既有 /api/contact */
 function handleContact(e){
   e.preventDefault();
   var btn=document.getElementById('contactBtn');
@@ -1576,18 +845,18 @@ function handleContact(e){
   var need=document.getElementById('f_need').value;
   var name=(contact||'').slice(0,20)||'訪客';
   btn.disabled=true;btn.textContent='⏳ 發送中...';
-  var api=location.hostname.includes('github.io')?'https://lewislunora.onrender.com/api/contact':'/api/contact';
-  fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({姓名:name,聯絡方式:contact,需求:need})})
+  var base=location.hostname.includes('github.io')?'https://lewislunora.onrender.com':'';
+  fetch(base+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({姓名:name,聯絡方式:contact,需求:need})})
   .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(d){
     btn.textContent='✅ 已送出，我會盡快回你';
-    result.style.display='block';result.style.color='#00d4ff';
+    result.style.display='block';result.style.color='#0e7490';
     result.textContent='收到了！我會在 24 小時內回你，先想想你的問題。';
     setTimeout(function(){btn.disabled=false;btn.textContent='📩 免費聊聊 · 我先回你'},5000);
   })
   .catch(function(){
     btn.textContent='❌ 發送失敗，請直接聯繫我';
-    result.style.display='block';result.style.color='#ff6b6b';
+    result.style.display='block';result.style.color='#b42318';
     result.textContent='發送失敗，請直接 Telegram：@lewislunora';
     setTimeout(function(){btn.disabled=false;btn.textContent='📩 免費聊聊 · 我先回你'},5000);
   });
@@ -1615,12 +884,12 @@ function handleContact(e){
     .then(function(d){
       var rep=(d&&d.reply&&typeof d.reply==='string'&&d.reply.trim())
         ? d.reply
-        : '這題我知識庫還沒收到，先幫你記下了。免費聊聊時我真人直接回你 👉 按下方的按鈕。';
+        : '這題我知識庫還沒收到，先幫你記下了。免費聊聊時我真人直接回你 👉 填下方的洽詢表單。';
       setTimeout(function(){tp.classList.remove('typing');tp.innerHTML=esc(rep).replace(/\n/g,'<br>');body.scrollTop=body.scrollHeight;},400);
     })
     .catch(function(){tp.classList.remove('typing');tp.innerHTML='demo 暫時連不上（在冷啟動），點「免費聊聊」我真人馬上回你。';});
   }
-  add('你好，我是翔川 AI 客服——你打的每一句，都是線上真的系統在回。試試問我：「客服方案多少錢？」', 'bot');
+  add('你好，我是 Lewis Lunora AI 客服——你打的每一句都是線上系統在回。試試問：「客服方案多少錢？」', 'bot');
   form.addEventListener('submit',function(e){e.preventDefault();send(input.value.trim());});
   document.querySelectorAll('.ai-demo-chip').forEach(function(c){
     c.addEventListener('click',function(){send(c.getAttribute('data-q'));});
@@ -1639,13 +908,13 @@ function handleContact(e){
     var items=(d.items||[]).filter(function(p){return p && p.content});
     if(!items.length){ box.innerHTML='<div class="feed-empty">第一篇短文就要誕生了…</div>'; return; }
     box.innerHTML=items.map(function(p){
-      var a=p.author||{name:'翔川'};
-      var name=a.name||'翔川';
+      var a=p.author||{name:'Lewis Lunora'};
+      var name=a.name||'Lewis Lunora';
       var ago=(p.created_at||'').replace('T',' ').slice(0,16);
       return '<div class="feed-item">'+
-        '<div class="feed-head"><span class="autor">'+name.replace(/[<>&"]/g,'')+'</span><span class="tag" style="color:#00d4ff">'+ (p.post_type==='short'?'AI 短想':'短貼文') +'</span><span class="ago">'+ago+'</span></div>'+
+        '<div class="feed-head"><span class="autor">'+name.replace(/[<>&"]/g,'')+'</span><span class="tag">'+ (p.post_type==='short'?'AI 短想':'短貼文') +'</span><span class="ago">'+ago+'</span></div>'+
         '<div class="feed-body">'+p.content.replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})+'</div>'+
-        '<div class="feed-foot"><span>❤ '+(p.like_count||0)+'</span><span>💬 '+(p.comment_count||0)+'</span><span>↻ '+(p.author&&p.id?'可留言':'')+'</span></div>'+
+        '<div class="feed-foot"><span>❤ '+(p.like_count||0)+'</span><span>💬 '+(p.comment_count||0)+'</span></div>'+
       '</div>';
     }).join('');
   })
@@ -1655,59 +924,7 @@ function handleContact(e){
 })();
 </script>
 <script>
-/* 首頁 playful：浮動 emoji 粒子 + 卡片跟隨滑鼠傾斜 */
-(function(){
-  var box=document.getElementById('heroFloat');
-  if(box && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var emo=['🤖','📖','🧰','🏛️','⚡','💬','🛠️','☕','🎮','🌙'];
-    emo.forEach(function(e,i){
-      var sp=document.createElement('span');
-      sp.textContent=e;
-      sp.style.left=(4+i*9.5)+'%';
-      sp.style.bottom='-30px';
-      sp.style.animationDuration=(14+i%5*3)+'s';
-      sp.style.animationDelay=(i*1.7)+'s';
-      box.appendChild(sp);
-    });
-  }
-  if(window.matchMedia('(hover: hover)').matches){
-    document.querySelectorAll('.play-card').forEach(function(card){
-      card.addEventListener('mouseenter',function(){card.classList.add('tilting');});
-      card.addEventListener('mousemove',function(ev){
-        var r=card.getBoundingClientRect();
-        var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
-        card.style.transform='perspective(600px) rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg) translateY(-4px)';
-      });
-      card.addEventListener('mouseleave',function(){
-        card.classList.remove('tilting'); card.style.transform='';
-      });
-    });
-  }
-})();
-
-/* 今日自動更新跑馬燈：顯示真實最新的短文與長文 */
-(function(){
-  var box=document.getElementById('tickerTrack'), ln=document.getElementById('ticker');
-  if(!box) return;
-  Promise.all([
-    fetch('/api/feed?limit=1').then(function(r){return r.json();}).catch(function(){return null;}),
-    fetch('/api/seo-articles?limit=1').then(function(r){return r.json();}).catch(function(){return null;})
-  ]).then(function(res){
-    var f=(res[0]&&(res[0].items||res[0])||[])[0];
-    var a=(res[1]&&(res[1].items||res[1])||[])[0];
-    var parts=[];
-    if(a) parts.push('📝 '+a.title);
-    if(f) parts.push('✍️ '+String(f.content||'').replace(/\s+/g,' ').slice(0,42));
-    if(parts.length){
-      box.textContent=parts.join('　｜　');
-      if(a) ln.href='/thoughts/'+a.slug;
-    }else{ ln.style.display='none'; }
-  });
-})();
-
-
-
-/* 首頁小玩意：隨機遊戲、快速提問填入 AI demo、今日靈感 */
+/* 首頁小玩意：隨機遊戲、快速提問填入 AI demo、今日靈感、輪播、泡泡 */
 (function(){
   var games=['2048','flappy-bird','snake','memory-card','balloon','tetris-lite','chrome-dino','typing-speed','quiz','wordle','math-game','puzzle','whack-a-mole','rps','tower','asteroid','color-match','sequence','catch','mine'];
   var btnGame=document.getElementById('btnRandGame');
@@ -1729,9 +946,8 @@ function handleContact(e){
   var btnIn=document.getElementById('btnInspire');
   if(btnIn){
     btnIn.addEventListener('click',function(){
-      var urls=['/thoughts/','/novels.html','/social/','/govdata','/games/','/guides/','/community/'];
-      var u=urls[~~(Math.random()*urls.length)];
-      location.href=u;
+      var urls=['/thoughts/','/novels.html','/social/','/guides/','/community/'];
+      location.href=urls[~~(Math.random()*urls.length)];
     });
   }
   /* Carousel */
@@ -1760,7 +976,7 @@ function handleContact(e){
     var best=Number(localStorage.getItem('mgBest')||0); mgBest.textContent=best;
     var running=false,timer=null,spawn=null,score=0,left=10,reduceM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function rand(a,b){return a+Math.random()*(b-a)}
-    function spawnBubble(){if(!running)return; var b=document.createElement('div');b.className='mg-bubble'+(reduceM?'':' float'); var size=rand(40,56), cols=Math.max(1,Math.floor(board.clientWidth/size)); b.style.left=rand(6,board.clientWidth-size-6)+'px'; b.style.width=size+'px';b.style.height=size+'px'; var em=['✨','⚡','🎉','🧠','🚀','💡','🎮','🤖','🏆','💎']; b.textContent=em[~~(rand(0,em.length))]; b.style.animationDuration=rand(2.2,3.2)+'s'; b.style.background='radial-gradient(circle at 40% 30%, rgba(255,255,255,.45), rgba(0,212,255,'+~~(rand(16,40))+'), rgba(123,104,238,.55))'; b.addEventListener('pointerdown',function(e){e.preventDefault();if(!running)return;score++;mgScore.textContent=score;b.classList.add('pop');setTimeout(function(){b.remove();},140);},{once:true}); board.appendChild(b); setTimeout(function(){if(b.parentNode)b.remove();},reduceM?600:3600); spawn=setTimeout(spawnBubble,rand(220,520));}
+    function spawnBubble(){if(!running)return; var b=document.createElement('div');b.className='mg-bubble'+(reduceM?'':' float'); var size=rand(40,56), cols=Math.max(1,Math.floor(board.clientWidth/size)); b.style.left=rand(6,board.clientWidth-size-6)+'px'; b.style.width=size+'px';b.style.height=size+'px'; var em=['✨','⚡','🎉','🧠','🚀','💡','🎮','🤖','🏆','💎']; b.textContent=em[~~(rand(0,em.length))]; b.style.animationDuration=rand(2.2,3.2)+'s'; b.addEventListener('pointerdown',function(e){e.preventDefault();if(!running)return;score++;mgScore.textContent=score;b.classList.add('pop');setTimeout(function(){b.remove();},140);},{once:true}); board.appendChild(b); setTimeout(function(){if(b.parentNode)b.remove();},reduceM?600:3600); spawn=setTimeout(spawnBubble,rand(220,520));}
     function tick(){if(!running)return;left--;mgLeft.textContent=left;if(left<=0){end();}}
     function start(){board.innerHTML='';score=0;left=10;mgScore.textContent=0;mgLeft.textContent=10;running=true;mgToggle.style.display='none';mgRestart.style.display='none';spawnBubble();timer=setInterval(tick,1000);}
     function end(){running=false;clearInterval(timer);clearTimeout(spawn);if(score>best){best=score;localStorage.setItem('mgBest',best);}mgBest.textContent=best;mgToggle.style.display='none';mgRestart.style.display='inline-flex';}
@@ -1769,15 +985,35 @@ function handleContact(e){
   }
 })();
 
+/* 今日自動更新跑馬燈：顯示真實最新的短文與長文（Render / GH Pages 通用 Base URL） */
+(function(){
+  var box=document.getElementById('tickerTrack'), ln=document.getElementById('ticker');
+  if(!box) return;
+  var base=location.hostname.includes('github.io')?'https://lewislunora.onrender.com':'';
+  Promise.all([
+    fetch(base+'/api/feed?limit=1').then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch(base+'/api/seo-articles?limit=1').then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(res){
+    var f=(res[0]&&(res[0].items||res[0])||[])[0];
+    var a=(res[1]&&(res[1].items||res[1])||[])[0];
+    var parts=[];
+    if(a) parts.push('📝 '+a.title);
+    if(f) parts.push('✍️ '+String(f.content||'').replace(/\s+/g,' ').slice(0,42));
+    if(parts.length){
+      box.textContent=parts.join('　｜　');
+      if(a) ln.href='/thoughts/'+a.slug;
+    }else{ box.textContent='最新的 AI 內容每天自動更新'; }
+  });
+})();
 
-
-/* 首頁即時數字：證明本站每天真的在自動產出（不用假數字） */
+/* 首頁即時數字：顯示真實排程狀態（Render / GH Pages 通用 Base URL） */
 (function(){
   var el=document.getElementById('heroLive');
   if(!el) return;
+  var base=location.hostname.includes('github.io')?'https://lewislunora.onrender.com':'';
   Promise.all([
-    fetch('/api/status').then(function(r){return r.json();}).catch(function(){return null;}),
-    fetch('/api/novels').then(function(r){return r.json();}).catch(function(){return null;})
+    fetch(base+'/api/status').then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch(base+'/api/novels').then(function(r){return r.json();}).catch(function(){return null;})
   ]).then(function(res){
     var st=res[0], nv=res[1];
     if(!st) return;

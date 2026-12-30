@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "announcement": "🕐 先把下面的客服玩一玩 · 真的會回你",
-  "hero_line1": "員工下班了，客戶沒下班",
-  "hero_line2": "AI 幫你值這班機",
-  "hero_desc": "我是 <b>Lewis Lunora</b> — 10+ 年 DevOps 架構師 × AI 整合。下面這個客服你打一句話它就會回，這就是我幫一人公司裝的系統：24/7 不漏單、能查價格、能發文。",
+  "announcement": "AI 助理 · 智慧客服 · 企業自動化",
+  "hero_line1": "讓 AI 成為你的",
+  "hero_line2": "工作夥伴。",
+  "hero_desc": "從智慧客服到企業自動化，讓 <b>Lewis Lunora</b> 幫你把工作做得更快、更好。",
   "character_intro": "輸入一個名字，馬上知道你今天是什麼角色。<br>每天不同、名字不同也不同——複製給朋友，看誰抽到最扯的。",
   "showcase_captions": [
     "你以為，深夜的店，關了。",
@@ -14,5 +14,5 @@
     "員工下班了，客戶沒下班。"
   ],
   "share_text": "我讓 AI 寫了支 30 秒短劇，最後一格有點戳 😮‍💨\n《凌晨兩點的情書》👉 https://lewislunora.onrender.com/showcase.html\n你猜客人半夜在幹嘛？看完跟我說你喜歡第幾格。",
-  "footer_copy": "© 2026 翔川 Neo｜曜科技"
+  "footer_copy": "© 2026 Lewis Lunora｜翔川 Neo"
 }
