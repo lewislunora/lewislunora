@@ -205,13 +205,19 @@ def _decrypt_private_backup(data: dict) -> dict:
 
 
 def _restore_from_backup():
+    # 缺少 BACKUP_SECRET 時一律拒絕還原：舊格式備份可能含 users / accounts 等
+    # 明文敏感表，且加密區塊也無法解密，partial restore 會造成資料不一致。
+    if not _private_backup_cipher():
+        logger.error("restore refused: BACKUP_SECRET is not set")
+        return
     logger.info("Restoring database from backup JSON...")
     data = json.loads(DATABASE_BACKUP_PATH.read_text("utf-8"))
-    if PRIVATE_BACKUP_FIELD in data and not _private_backup_cipher():
-        # 備份含加密私有區塊但沒有 BACKUP_SECRET：拒絕還原，避免部分還原造成資料不一致。
-        logger.error(
-            "restore refused: backup contains encrypted private data but BACKUP_SECRET is not set"
-        )
+    sensitive_in_backup = (
+        sorted(t for t in PRIVATE_BACKUP_TABLES if isinstance(data.get(t), list) and data[t])
+        if isinstance(data, dict) else []
+    )
+    if sensitive_in_backup:
+        logger.error("restore refused: plaintext sensitive tables %s", sensitive_in_backup)
         return
     private = _decrypt_private_backup(data)
     data.pop(PRIVATE_BACKUP_FIELD, None)
