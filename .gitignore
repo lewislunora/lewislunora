@@ -9,6 +9,9 @@ venv/
 xiangchuan/marketing_system/data/test_backup.json
 xiangchuan/work/
 
+# 備份只經 X-Backup-Token 驗證 downloads，不得進公開靜態目錄（GitHub Pages）
+docs/data/db_backup.json
+
 xiangchuan/marketing_system/data/backup_*.json
 
 # Terraform

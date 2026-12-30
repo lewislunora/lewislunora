@@ -5,36 +5,108 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   backup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Require BACKUP_PULL_TOKEN
+        env:
+          BACKUP_PULL_TOKEN: ${{ secrets.BACKUP_PULL_TOKEN }}
+        run: |
+          if [ -z "$BACKUP_PULL_TOKEN" ]; then
+            echo "::error::BACKUP DISABLED: BACKUP_PULL_TOKEN 未設定，拒絕匯出備份"
+            exit 1
+          fi
       - name: Fetch database backup from Render
         env:
           BACKUP_PULL_TOKEN: ${{ secrets.BACKUP_PULL_TOKEN }}
         run: |
-          # 備份檔只含公開內容；若 Render 設了 BACKUP_PULL_TOKEN，
-          # 這裡也要帶同一組 token，否則 endpoint 會回 404。
-          if ! curl -fsS \
+          curl -fsS \
             -H "X-Backup-Token: ${BACKUP_PULL_TOKEN}" \
             "https://lewislunora.onrender.com/data/db_backup.json" \
-            -o /tmp/db_backup.json; then
-            echo "::warning::無法取得備份（可能是 BACKUP_PULL_TOKEN 尚未同步設定），本次跳過。"
-            exit 0
-          fi
-          python3 -c "import json; json.load(open('/tmp/db_backup.json'))"
-          mv /tmp/db_backup.json docs/data/db_backup.json
-      - name: Commit and push if changed
+            -o /tmp/db_backup.json
+          python3 - <<'PY'
+          import json
+          import sys
+
+          data = json.load(open("/tmp/db_backup.json", encoding="utf-8"))
+          sensitive = (
+              "users", "contacts", "accounts", "social_identities",
+              "conversations", "messages", "follows", "incoming_messages",
+              "schedules", "bot_chat_habits", "ai_bot_actions", "admin_audit",
+              "notes", "reminders", "subscribers", "audience_survey",
+              "secret_vault", "bot_settings", "notify_templates",
+          )
+          leaked = sorted(set(data) & set(sensitive)) if isinstance(data, dict) else []
+          if leaked:
+              sys.exit("::error::BACKUP FAILED: 備份含明文敏感表，拒絕下載: " + ", ".join(leaked))
+          PY
+      - name: Upload to external private storage (no public Artifact)
+        env:
+          PRIVATE_BACKUP_STORAGE_URL: ${{ secrets.PRIVATE_BACKUP_STORAGE_URL }}
+          PRIVATE_BACKUP_UPLOAD_TOKEN: ${{ secrets.PRIVATE_BACKUP_UPLOAD_TOKEN }}
+          BACKUP_PAYLOAD_PATH: /tmp/db_backup.json
         run: |
-          git config user.name "DB Backup Bot"
-          git config user.email "bot@lewislunora.onrender.com"
-          git add docs/data/db_backup.json
-          if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "auto-backup $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-            git push
-          fi
+          # 公開 Repo 的 GitHub Actions Artifact 可被任何人下載，不得當作私人備份。
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          url = os.environ.get("PRIVATE_BACKUP_STORAGE_URL", "").strip()
+          token = os.environ.get("PRIVATE_BACKUP_UPLOAD_TOKEN", "").strip()
+          payload_path = os.environ.get("BACKUP_PAYLOAD_PATH", "/tmp/db_backup.json")
+
+          if not url or not token:
+              print("::error::BACKUP DISABLED: 私人儲存上傳憑證未設定，備份未上傳")
+              sys.exit(1)
+
+          with open(payload_path, "rb") as f:
+              body = f.read()
+          if not body:
+              print("::error::BACKUP FAILED: 備份檔為空，拒絕上傳")
+              sys.exit(1)
+
+          req = urllib.request.Request(
+              url,
+              data=body,
+              method="POST",
+              headers={
+                  "Authorization": "Bearer " + token,
+                  "Content-Type": "application/json",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  status = resp.status
+                  text = resp.read().decode("utf-8", errors="replace").strip()
+          except urllib.error.HTTPError as e:
+              detail = e.read().decode("utf-8", errors="replace").strip()[:300]
+              print(f"::error::BACKUP FAILED: 上傳失敗 HTTP {e.code}: {detail}")
+              sys.exit(1)
+          except Exception as e:
+              print(f"::error::BACKUP FAILED: 上傳失敗 ({type(e).__name__})")
+              sys.exit(1)
+
+          if status not in (200, 201, 202, 204):
+              print(f"::error::BACKUP FAILED: 非預期上傳狀態碼 HTTP {status}")
+              sys.exit(1)
+          if text:
+              try:
+                  parsed = json.loads(text)
+              except ValueError:
+                  print("::error::BACKUP FAILED: 上傳回應非有效 JSON")
+                  sys.exit(1)
+              if isinstance(parsed, dict) and (
+                  parsed.get("error")
+                  or parsed.get("ok") is False
+                  or parsed.get("status") in ("error", "failed")
+              ):
+                  print("::error::BACKUP FAILED: 私人儲存回報錯誤")
+                  sys.exit(1)
+          print(f"::notice::BACKUP OK: 已上傳至私人儲存 HTTP {status}")
+          PY
