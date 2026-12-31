@@ -414,7 +414,7 @@ footer {
       "@type": "WebPage",
       "@id": "https://lewislunora.onrender.com/product/#webpage",
       "url": "https://lewislunora.onrender.com/product/",
-      "name": "翔川 Neo｜曜科技 |Ai_bot - AI 智能客服與行銷自動化平台",
+      "name": "Lewis Lunora｜翔川 Neo 產品（SaaS 規劃中／候補名單）",
       "description": "SaaS 產品規劃中／候補名單（NT$890/月為規劃價格）。企業導入請預約 AI 健檢。",
       "isPartOf": {
         "@id": "https://lewislunora.onrender.com/#website"
@@ -667,11 +667,38 @@ footer {
 
       <button type="submit" class="btn-primary" id="contactBtn" data-i18n="form_btn">📩 加入候補名單</button>
       <div id="contactResult" style="margin-top:0.8rem;text-align:center;font-size:var(--fs-sm);display:none"></div>
-      <p style="margin-top:.8rem;font-size:12px;opacity:.7;text-align:center">LINE 優先：<a id="productLineLink" href="https://line.me/R/ti/p/@YOUR_LINE_OA_ID" style="color:#06c755">加入 LINE（待填 LINE OA）</a> ・ <a href="../#contact" style="color:#00d4ff">企業專案制請預約 AI 健檢</a></p>
+      <p style="margin-top:.8rem;font-size:12px;opacity:.7;text-align:center">LINE 優先：<span id="productLineLink" data-line-placeholder="true" style="color:#9aa0a6">LINE OA 待設定（管理者填入 site-config.json 後啟用）</span> ・ <a href="../#contact" style="color:#00d4ff">企業專案制請預約 AI 健檢</a></p>
       <p style="margin-top:.25rem;font-size:11px;opacity:.55;text-align:center">SaaS 未開賣不收款、不呼叫假 API。待管理者填入 LINE OA / 預約連結（docs/data/site-config.json）。</p>
     </form>
   </div>
 </section>
+<script>
+/* Load LINE OA from site-config.json; keep safe non-clickable placeholder when unset. */
+(function(){
+  function applyLine(cfg){
+    var el=document.getElementById('productLineLink');
+    if(!el) return;
+    var url=(cfg&&((cfg.contact_line_url||'')+'').trim())||'';
+    if(url){
+      var a=document.createElement('a');
+      a.id='productLineLink';
+      a.href=url;
+      a.style.color='#06c755';
+      a.rel='noopener';
+      a.textContent='加入 LINE（官方）';
+      el.replaceWith(a);
+    } else {
+      el.textContent='LINE OA 待設定（管理者填入 site-config.json 後啟用）';
+      el.removeAttribute('href');
+      el.style.color='#9aa0a6';
+    }
+  }
+  fetch('../data/site-config.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(applyLine)
+    .catch(function(){ applyLine({}); });
+})();
+</script>
 <script>document.addEventListener('DOMContentLoaded',()=>{renderShareCTA('shareCTABanner','把這個方案分享給需要的朋友 🚀')})</script>
 
 <footer>

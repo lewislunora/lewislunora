@@ -807,7 +807,7 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
       "@type": "WebPage",
       "@id": "https://lewislunora.onrender.com/#webpage",
       "url": "https://lewislunora.onrender.com/",
-      "name": "翔川 Neo｜AI 自動化幫一人公司每天省 4 小時",
+      "name": "Lewis Lunora｜台灣企業 AI 導入與自動化健檢",
       "description": "Lewis Lunora（翔川 Neo 產品／技術品牌）協助台灣中小企業導入 AI 客服、流程自動化與知識助理。企業優先：免費 AI 健檢、可操作 Demo、明確交付清單。",
       "isPartOf": {
         "@id": "https://lewislunora.onrender.com/#website"
@@ -1413,7 +1413,7 @@ html[data-mood="light"] .ai-demo-form input::placeholder{color:rgba(26,26,46,.3)
         <div class="full">
           <button type="submit" class="btn btn-primary" id="contactBtn">🎯 預約企業 AI 健檢</button>
           <div class="contact-result" id="contactResult"></div>
-          <p style="font-size:12px;opacity:.78;margin-top:.6rem">LINE 優先（台灣企業建議）：<a id="lineContactLink" href="https://line.me/R/ti/p/@YOUR_LINE_OA_ID" style="color:#06c755;font-weight:700">加入 LINE（待填 LINE OA）</a> ・ Email：<a href="mailto:lewislunora@gmail.com" style="color:#00d4ff">lewislunora@gmail.com</a> ・ Telegram（備用）：<a href="https://t.me/lewislunora" style="color:#00d4ff">@lewislunora</a></p>
+          <p style="font-size:12px;opacity:.78;margin-top:.6rem">LINE 優先（台灣企業建議）：<span id="lineContactLink" data-line-placeholder="true" style="color:#9aa0a6;font-weight:700">LINE OA 待設定（管理者填入 site-config.json 後啟用）</span> ・ Email：<a href="mailto:lewislunora@gmail.com" style="color:#00d4ff">lewislunora@gmail.com</a> ・ Telegram（備用）：<a href="https://t.me/lewislunora" style="color:#00d4ff">@lewislunora</a></p>
           <p style="font-size:11px;opacity:.58;margin-top:.25rem">待管理者填入：LINE OA 連結（site-config.json: contact_line_url）／預約連結（site-config.json: booking_url）。未設定前不會呼叫假 API。</p>
         </div>
       </form>
@@ -1847,7 +1847,15 @@ if ('serviceWorker' in navigator) {
 document.addEventListener('oc-config', function(e){
   var c=(e&&e.detail)||{};
   var line=document.getElementById('lineContactLink');
-  if(line && c.contact_line_url){ line.href=c.contact_line_url; line.textContent='加入 LINE（官方）'; }
+  var url=(c&&((c.contact_line_url||'')+'').trim())||'';
+  if(line && url){
+    if(line.tagName==='A'){ line.href=url; line.textContent='加入 LINE（官方）'; }
+    else { var a=document.createElement('a'); a.id='lineContactLink'; a.href=url; a.style.color='#06c755'; a.style.fontWeight='700'; a.rel='noopener'; a.textContent='加入 LINE（官方）'; line.replaceWith(a); }
+  } else if(line && !url){
+    line.textContent='LINE OA 待設定（管理者填入 site-config.json 後啟用）';
+    if(line.tagName==='A'){ line.removeAttribute('href'); line.setAttribute('aria-disabled','true'); line.style.pointerEvents='none'; }
+    line.style.color='#9aa0a6';
+  }
   var book=document.querySelector('a[data-booking-link]');
   if(book && c.booking_url){ book.href=c.booking_url; }
 });
