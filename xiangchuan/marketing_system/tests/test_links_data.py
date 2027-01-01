@@ -52,3 +52,35 @@ def test_master_console_exposes_bio_links():
     assert "bioList" in html
     # 相對路徑，GitHub Pages 的 /lewislunora/ 子路徑才找得到檔案
     assert "../data/links.json" in html
+
+
+def test_threads_entry_has_bio_url_utm_and_safe_pending_url():
+    cfg = load_links()
+    threads = [s for s in cfg["social"] if s.get("id") == "threads"]
+    assert len(threads) == 1
+    t = threads[0]
+
+    # 官方個人/品牌網址欄位存在；未提供正式網址時必須留空，不得編造假連結
+    assert "url" in t
+    assert t["url"] == "" or t["url"].startswith("https://")
+    assert "threads.net" not in t["url"] or t["url"].startswith("https://")  # no invented fake profile
+    if t["url"] == "":
+        # pending placeholder state: no fake handle/url
+        assert t.get("handle", "") == ""
+
+    # bio_url must carry utm_source=threads and match template
+    utm = cfg["utm"]
+    expected = (
+        f"{utm['base']}?utm_source=threads&utm_medium={utm['medium']}&utm_campaign={utm['campaign']}"
+    )
+    assert t["bio_url"] == expected
+    assert "utm_source=threads" in t["bio_url"]
+
+
+def test_links_page_does_not_render_social_without_url():
+    html = (DOCS_DIR / "links.html").read_text(encoding="utf-8")
+    # social links are filtered to entries with a real url before rendering
+    assert "var social = (cfg.social||[]).filter(function(s){return s.url;});" in html
+    # rendered href uses the social url only (not bio_url) so empty url means no wrong traffic
+    assert 'esc(s.url)' in html
+    assert 'noopener me' in html
