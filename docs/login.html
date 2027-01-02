@@ -105,6 +105,7 @@ input:focus{border-color:#f59e0b}
 <!-- seo-geo:auto:end -->
 </head>
 <body>
+<div style="position:fixed;top:14px;left:16px;z-index:10"><a href="index.html" data-home-link style="color:#93c5fd;text-decoration:none;font-size:13px">← 回首頁</a></div>
 <main>
   <div class="card" id="login-card">
     <div data-auth="out">
@@ -171,7 +172,7 @@ input:focus{border-color:#f59e0b}
   </div>
 
   <div class="card sub" data-auth="in" hidden>
-    <a href="index.html" class="back">← 回首頁</a>
+    <a href="index.html" class="back" data-home-link>← 回首頁</a>
   </div>
 
   <div class="legal" data-auth="out">翔川 Neo｜曜科技 · 使用條款 · 隱私權政策</div>
@@ -183,9 +184,12 @@ input:focus{border-color:#f59e0b}
 (function () {
   'use strict';
   var params = new URLSearchParams(location.search);
-  var next = params.get('next') || location.origin + (window.Auth.SITE_BASE || '/');
+  var home = window.location.origin + (window.Auth.HOME_URL || window.Auth.SITE_BASE || '/');
+  var next = window.Auth.safeNext ? window.Auth.safeNext(params.get('next'), home) : home;
   var regMode = false;
   var emailInput = document.getElementById('login-email');
+  var homeLink = document.querySelector('[data-home-link]');
+  if (homeLink) homeLink.href = window.Auth.HOME_URL || '/';
 
   function showMsg(text, ok) {
     var el = document.getElementById('auth-msg');
@@ -206,7 +210,7 @@ input:focus{border-color:#f59e0b}
     var classes = { google: 'btn-google', facebook: 'btn-facebook', instagram: 'btn-instagram', line: 'btn-line', telegram: 'btn-telegram' };
     box.innerHTML = '';
     if (!providers.length) {
-      box.innerHTML = '<div class="hint">社群登入尚未設定（請在後端設定 client id/secret 並填入環境變數）</div>';
+      box.innerHTML = '<div class="hint">社群登入尚未設定（可先用 Email/密碼登入；或由管理者設定 OAuth 環境變數）。</div>';
       return;
     }
     providers.forEach(function (p) {
@@ -306,9 +310,14 @@ input:focus{border-color:#f59e0b}
     });
   });
 
-  Auth.providers().then(renderButtons);
+  Auth.providers().then(renderButtons).catch(function () {
+    renderButtons([]);
+    showMsg('目前無法連線登入服務，請稍後再試。', false);
+  });
   Auth.phoneConfig().then(function (c) {
-    if (!c.enabled) document.getElementById('btn-mode-switch').style.display = 'none';
+    if (!c || !c.enabled) document.getElementById('btn-mode-switch').style.display = 'none';
+  }).catch(function () {
+    document.getElementById('btn-mode-switch').style.display = 'none';
   });
   setRegMode(false);
   Auth.me().then(function (u) {

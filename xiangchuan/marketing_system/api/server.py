@@ -2152,14 +2152,33 @@ def _login_or_register(provider, profile):
 
 
 def _safe_next(next_path: str, request: Request) -> str:
-    """允許站內路徑或本站 / GH Pages 完整網址，避免開放轉址。"""
-    if not next_path or next_path.startswith("//"):
+    """允許站內相對路徑或同源完整網址，避免開放轉址。"""
+    if not next_path:
         return ""
-    if next_path.startswith("/"):
-        return next_path
+    raw = str(next_path).strip()
+    if not raw or raw.startswith("//") or "\\" in raw or "\n" in raw or "\r" in raw:
+        return ""
+    # relative paths (including query/hash), but never protocol-relative
+    if raw.startswith("/") or raw.startswith("?") or raw.startswith("#"):
+        return raw
+    if re.match(r"^[A-Za-z0-9._~\-/]+(?:[?#].*)?$", raw) and ":" not in raw.split("/")[0]:
+        return raw
+    try:
+        from urllib.parse import urlparse
+        p = urlparse(raw)
+    except Exception:
+        return ""
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return ""
+    origin = f"{p.scheme}://{p.netloc}".rstrip("/")
     base = str(request.base_url).rstrip("/")
-    allowed = [u for u in ("https://lewislunora.github.io", base) if u]
-    return next_path if any(next_path.startswith(u) for u in allowed) else ""
+    allowed = {u.rstrip("/") for u in (base, "https://lewislunora.github.io", "https://lewislunora.onrender.com") if u}
+    # allow same-origin and github pages project paths
+    if origin in allowed:
+        return raw
+    if origin == "https://lewislunora.github.io" and p.path.startswith("/lewislunora"):
+        return raw
+    return ""
 
 
 def _set_token_cookie(resp, token, request, max_age=86400 * 90):
@@ -2194,7 +2213,7 @@ def oauth_callback(provider: str, request: Request, code: str = "", state: str =
     except Exception as e:
         raise HTTPException(502, f"取得帳號資料失敗: {e}")
     user = _login_or_register(provider, profile)
-    target = f"{next_path}{'&' if '?' in next_path else '?'}ok=1" if next_path else "/login.html?ok=1"
+    target = f"{next_path}{'&' if '?' in next_path else '?'}ok=1" if next_path else "/"
     resp = RedirectResponse(target)
     resp.delete_cookie("oauth_state", path="/")
     resp.delete_cookie("oauth_next", path="/")
@@ -2246,7 +2265,7 @@ async def telegram_callback(request: Request):
         raise HTTPException(400, str(e))
     user = _login_or_register("telegram", profile)
     next_path = _safe_next(decode_next(request.cookies.get("oauth_next", "")), request)
-    resp = RedirectResponse(next_path or "/login.html?ok=1")
+    resp = RedirectResponse(next_path or "/")
     _set_token_cookie(resp, user["token"], request)
     resp.delete_cookie("oauth_next", path="/")
     return resp
@@ -2256,7 +2275,7 @@ async def telegram_callback(request: Request):
 def auth_set_cookie(request: Request, token: str = "", next: str = ""):
     if not token or not fetch_one("SELECT id FROM users WHERE token=?", (token,)):
         raise HTTPException(401, "Token 無效")
-    resp = RedirectResponse(_safe_next(next, request) or "/login.html?ok=1")
+    resp = RedirectResponse(_safe_next(next, request) or "/")
     _set_token_cookie(resp, token, request)
     return resp
 
@@ -2264,7 +2283,7 @@ def auth_set_cookie(request: Request, token: str = "", next: str = ""):
 @app.get("/api/auth/logout")
 def auth_logout(request: Request, next: str = ""):
     secure = str(request.base_url).startswith("https://")
-    resp = RedirectResponse(_safe_next(next, request) or "/login.html")
+    resp = RedirectResponse(_safe_next(next, request) or "/")
     resp.delete_cookie("token", path="/",
                        samesite="none" if secure else "lax", secure=secure)
     return resp
