@@ -59,8 +59,29 @@
     }
   }
 
+  function homeUrl() {
+    return siteBase();
+  }
+
+  function safeNext(raw, fallback) {
+    var fb = fallback || (window.location.origin + homeUrl());
+    if (!raw) return fb;
+    try {
+      var u = new URL(raw, window.location.origin);
+      if (u.origin !== window.location.origin) return fb;
+      if (!/^(\/|\?|#)/.test(u.pathname + u.search + u.hash) && u.href.indexOf(window.location.origin) !== 0) return fb;
+      return u.href;
+    } catch (e) {
+      if (/^(\/[^\\]|[A-Za-z0-9._~\-]+([?#].*)?$)/.test(String(raw)) && !/^\/\//.test(String(raw))) {
+        return new URL(raw, window.location.origin).href;
+      }
+      return fb;
+    }
+  }
+
   function logout() {
-    window.location.href = AUTH_API + '/logout?next=' + encodeURIComponent(window.location.origin + window.location.pathname);
+    var next = safeNext(window.location.origin + window.location.pathname, window.location.origin + homeUrl());
+    window.location.href = AUTH_API + '/logout?next=' + encodeURIComponent(next);
   }
 
   function updateAuthUI() {
@@ -89,6 +110,8 @@
   window.Auth = {
     API_ORIGIN: apiOrigin(),
     SITE_BASE: siteBase(),
+    HOME_URL: homeUrl(),
+    safeNext: safeNext,
     me: me,
     providers: providers,
     phoneConfig: phoneConfig,

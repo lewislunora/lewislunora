@@ -84,6 +84,7 @@ input:focus{outline:none;border-color:#00d4ff}
 <body>
 <div class="wrap">
   <div class="card">
+    <a class="back" href="index.html" data-home-link style="margin-top:0;margin-bottom:1rem;text-align:left">← 回首頁</a>
     <h1>翔川 Neo 會員</h1>
     <div class="sub" id="cardSub">登入以兌換開通碼、升級方案</div>
 
@@ -98,14 +99,21 @@ input:focus{outline:none;border-color:#00d4ff}
     <button class="btn" id="goBtn">登入</button>
     <div class="switch">沒有帳號？<a id="toggle" onclick="toggleMode()">切換到註冊</a></div>
     <div class="msg" id="msg"></div>
-    <a class="back" href="pricing.html#activate">← 返回兌換開通碼</a>
+    <a class="back" href="pricing.html#activate" id="activateLink">← 返回兌換開通碼</a>
   </div>
 </div>
 
+<script src="js/site-bridge.js"></script>
+<script src="js/auth.js"></script>
 <script>
-const API = 'https://lewislunora.onrender.com/api';
+const API = (window.Auth && window.Auth.API_ORIGIN ? window.Auth.API_ORIGIN : location.origin) + '/api';
 let mode = 'login';
 const $ = id => document.getElementById(id);
+const home = (window.Auth && window.Auth.HOME_URL) ? (location.origin + window.Auth.HOME_URL) : (location.origin + '/');
+const next = (window.Auth && window.Auth.safeNext) ? window.Auth.safeNext(new URLSearchParams(location.search).get('next'), '') : '';
+
+function show(msg, ok){ $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); $('msg').textContent = msg; }
+function setBusy(b){ $('goBtn').disabled = !!b; $('goBtn').style.opacity = b ? '.7' : '1'; }
 
 function toggleMode(){
   mode = (mode==='login') ? 'register' : 'login';
@@ -114,33 +122,50 @@ function toggleMode(){
   $('toggle').textContent = mode==='login' ? '切換到註冊' : '切換到登入';
   $('toggle').parentElement.textContent = mode==='login' ? '沒有帳號？' : '已有帳號？';
   $('toggle').parentElement.appendChild($('toggle'));
-  $('msg').textContent='';
+  show('', true);
 }
 
 $('goBtn').onclick = async () => {
   const email = $('email').value.trim(), password = $('password').value;
-  if(!email || password.length<6){ $('msg').className='msg err'; $('msg').textContent='請填 Email，密碼至少 6 字'; return; }
+  if(!email || password.length<6){ show('請填 Email，密碼至少 6 字', false); return; }
   const ep = mode==='login' ? '/auth/login' : '/auth/register';
-  $('msg').className='msg'; $('msg').textContent='處理中…';
+  setBusy(true); show('處理中…', true);
   try{
     const r = await fetch(API+ep, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, password}), credentials:'include'});
-    const d = await r.json();
-    if(r.ok || d.token){
+    let d = {};
+    try { d = await r.json(); } catch (_) { d = {}; }
+    if((r.ok || d.token) && d.token){
+      try { localStorage.setItem('neo_token', d.token); } catch(e) {}
       document.cookie='token='+(d.token||'')+';path=/;max-age=7776000;SameSite=Lax';
-      $('msg').className='msg ok';
-      $('msg').textContent = mode==='register' ? '✅ 註冊成功！帶開通碼去兌換吧' : '✅ 登入成功！';
-      destination();
-    } else {
-      if(mode==='register' && r.status===400 && /已註冊/.test(d.detail||'')){
-        $('msg').className='msg'; $('msg').textContent=d.detail+' → 已幫你切到登入';
-        mode='login'; toggleMode(); toggleMode();
-      } else { $('msg').className='msg err'; $('msg').textContent=d.detail||'失敗'; }
+      show(mode==='register' ? '✅ 註冊成功！正在前往…' : '✅ 登入成功！正在前往…', true);
+      destination(d.token);
+      return;
     }
-  }catch(e){ $('msg').className='msg err'; $('msg').textContent='網路錯誤：'+e.message; }
+    if(mode==='register' && r.status===400 && /已註冊/.test(d.detail||'')){
+      show((d.detail||'此 Email 已註冊') + '，請改用登入。', false);
+      mode='login'; toggleMode(); toggleMode();
+      return;
+    }
+    show(d.detail || ('登入服務暫時無法使用（HTTP ' + r.status + '）'), false);
+  }catch(e){
+    show('目前無法連線登入服務，請稍後再試。' + (e && e.message ? '（' + e.message + '）' : ''), false);
+  } finally { setBusy(false); }
 };
-function destination(){
-  setTimeout(()=> location.href = 'pricing.html#activate', 800);
+function destination(token){
+  const target = next || (location.origin + (window.Auth && window.Auth.SITE_BASE || '/') + 'pricing.html#activate');
+  const sep = target.indexOf('?') >= 0 ? '&' : '?';
+  const url = (window.Auth && window.Auth.API_ORIGIN)
+    ? (window.Auth.API_ORIGIN + '/api/auth/set-cookie?token=' + encodeURIComponent(token) + '&next=' + encodeURIComponent(target))
+    : target;
+  setTimeout(()=> location.href = url, 500);
 }
+(function init(){
+  const hl = document.querySelector('[data-home-link]');
+  if (hl && window.Auth && window.Auth.HOME_URL) hl.href = window.Auth.HOME_URL;
+  const params = new URLSearchParams(location.search);
+  if (params.get('mode') === 'register') toggleMode();
+  if (params.get('ok')) show('登入成功！', true);
+})();
 </script>
 <script src="analytics-beacon.js" defer></script>
 <script defer src="spirit.js?v=20261129"></script>
