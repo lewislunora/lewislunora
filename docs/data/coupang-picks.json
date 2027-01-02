@@ -1,0 +1,33 @@
+{
+  "updated_at": "2027-01-02",
+  "source": "coupang",
+  "items": [
+    {
+      "id": "coupang-usb-c-hub",
+      "title": "USB-C 多功能轉接器（擴充工作機桌面）",
+      "category": "3C/辦公",
+      "url": "https://www.coupang.com/np/search?q=USB-C+hub+multiport",
+      "note": "外接螢幕/隨身碟/充電一顆搞定，遠端工作常用。",
+      "price": "",
+      "cta": "去 Coupang 看看"
+    },
+    {
+      "id": "coupang-laptop-stand",
+      "title": "筆電支架（可攜折疊款）",
+      "category": "3C/辦公",
+      "url": "https://www.coupang.com/np/search?q=laptop+stand+foldable",
+      "note": "把螢幕抬到視線高度，久坐辦公省脖子。",
+      "price": "",
+      "cta": "去 Coupang 看看"
+    },
+    {
+      "id": "coupang-cable-organizer",
+      "title": "桌面理線收納小物（集線/束線）",
+      "category": "3C/辦公",
+      "url": "https://www.coupang.com/np/search?q=desk+cable+organizer",
+      "note": "把充電線與轉接線收好，桌面清爽好維護。",
+      "price": "",
+      "cta": "去 Coupang 看看"
+    }
+  ]
+}

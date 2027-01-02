@@ -125,6 +125,7 @@
 </div>
 
 <div id="featured"></div>
+<div id="coupangPicks"></div>
 
 <div class="toolbar" id="filters"></div>
 <div class="grid" id="grid"></div>
@@ -221,12 +222,41 @@
       + '</ul></div>';
   }
 
+  function renderCoupangPicks(items){
+    var el = document.getElementById('coupangPicks');
+    if(!el) return;
+    if(!items || !items.length){ el.innerHTML=''; return; }
+    el.innerHTML = '<div class="featured"><strong>🚀 Coupang 精選 3C / 辦公小物</strong>'
+      + '<p style="margin:.35rem 0 .6rem;font-size:.82rem;color:#6b7280">實用小物清單（聯盟連結待管理者設定後會自動轉為可追蹤 /go 連結）。</p>'
+      + '<ul>' + items.map(function(f){
+          var note = f.note ? ' <span style="color:#6b7280">— ' + esc(f.note) + '</span>' : '';
+          var href = esc(f.href || f.url || '#');
+          return '<li><a href="' + href + '" target="_blank" rel="sponsored noopener noreferrer" data-program="coupang">'
+            + esc(f.title) + '</a>' + note + '</li>';
+        }).join('') + '</ul></div>';
+  }
+
+  // Load static Coupang picks (no API/auth dependency). Fails safe to empty.
+  fetch('data/coupang-picks.json', { credentials: 'omit' })
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(d){ renderCoupangPicks((d && d.items) || []); })
+    .catch(function(){ renderCoupangPicks([]); });
+
   fetch(API + '/api/affiliate/shop', { credentials: 'omit' })
     .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function(d){
       programs = d.programs || [];
       if(d.disclosure){ document.getElementById('disclosure').innerHTML = '⚠️ ' + esc(d.disclosure); }
       renderFeatured(d.featured);
+      // If Coupang is partnered, prefer tracked /go link for static picks.
+      try {
+        var coupang = (programs||[]).find(function(p){ return p.id==='coupang' && p.partnered && p.href; });
+        if(coupang){
+          document.querySelectorAll('#coupangPicks a[data-program="coupang"]').forEach(function(a){
+            a.href = coupang.href + (coupang.href.indexOf('?')>=0?'&':'?') + 'c=coupang-picks';
+          });
+        }
+      } catch(e) {}
       if(!programs.length){
         statusEl.textContent = '平台目錄暫時無法載入，請稍後再試。';
         return;
